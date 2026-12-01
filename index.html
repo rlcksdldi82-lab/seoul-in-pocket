@@ -28,6 +28,33 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400&display=swap" rel="stylesheet">
+  <!-- Google tag (gtag.js) — GA4 G-K6P960G6BL (seoulinpocket.com site stream, created 2026-12-01)
+       Off for ?debug=1, and off on a device that opted out: visit /?gaoff=1 once to opt out this
+       browser, /?gaon=1 to put it back. Opt-out and debug loads send nothing at all. -->
+  <script>
+    (function () {
+      var q = location.search || '';
+      var flag = false;
+      try { flag = localStorage.getItem('sip_exclude_ga') === '1'; } catch (e) {}
+      if (q.indexOf('gaon=1') !== -1) {
+        try { localStorage.removeItem('sip_exclude_ga'); } catch (e) {}
+        flag = false;
+      }
+      if (q.indexOf('gaoff=1') !== -1) {
+        try { localStorage.setItem('sip_exclude_ga', '1'); } catch (e) {}
+        flag = true;
+      }
+      if (flag || /[?&]debug=1(&|$)/.test(q)) { window.sipGaOff = true; return; }
+      var g = document.createElement('script');
+      g.async = true;
+      g.src = 'https://www.googletagmanager.com/gtag/js?id=G-K6P960G6BL';
+      document.head.appendChild(g);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', 'G-K6P960G6BL');
+    })();
+  </script>
   <style>
     /* ==========================================================================
        Seoul in Pocket — editorial stylesheet
@@ -5261,7 +5288,7 @@
         <a href="http://xhslink.com/o/4tE6Fn1NFnE" target="_blank" rel="noopener" class="footer-social-link">小红书 ↗</a>
         <button type="button" class="footer-social-link" onclick="openVipModal()" data-en="Seoul Picks ↗" data-zh="首尔精选 ↗">Seoul Picks ↗</button>
       </div>
-      <p class="footer-copy">© 2026 Seoul in Pocket · Affiliate partner of Creatrip &amp; Klook</p>
+      <p class="footer-copy">© 2026 Seoul in Pocket · Affiliate partner of Creatrip &amp; Klook · <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:2px">Google Analytics is used on this site ↗</a></p>
     </div>
   </footer>
 
