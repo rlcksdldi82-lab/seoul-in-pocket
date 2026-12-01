@@ -1200,6 +1200,190 @@
       color: var(--faint);
     }
 
+    /* ── Olive Young checkout pass ──────────────────────────────────────── */
+    .oy-pass {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px var(--pad) 11px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+    .oy-pass-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 auto; }
+    .oy-pass-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: .5rem;
+      font-weight: 700;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .oy-pass-eyebrow::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+    .oy-pass-title {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 1.02rem;
+      line-height: 1.15;
+      letter-spacing: -.01em;
+      color: var(--ink);
+    }
+    .oy-pass-sub { font-size: .64rem; line-height: 1.4; color: var(--muted); }
+    .oy-pass-btn {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 8px 11px;
+      border: 1px solid var(--ink);
+      border-radius: 3px;
+      background: var(--ink);
+      color: #fff;
+      font-family: inherit;
+      font-size: .56rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background .18s ease, border-color .18s ease;
+    }
+    .oy-pass-btn:hover { background: var(--accent); border-color: var(--accent); }
+    @media (min-width: 768px) {
+      .oy-pass { padding: 12px var(--pad); }
+      .oy-pass-title { font-size: 1.2rem; }
+      .oy-pass-sub { font-size: .7rem; }
+      .oy-pass-btn { padding: 10px 16px; font-size: .6rem; letter-spacing: .1em; }
+    }
+
+    /* Checkout pass sheet: three lines to hold up at the register */
+    .cp-sheet {
+      max-width: 560px;
+      max-height: 94vh;
+      padding: 16px 18px calc(20px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+    }
+    .cp-top { display: flex; align-items: center; gap: 10px; }
+    .cp-eyebrow {
+      flex: 1 1 auto;
+      min-width: 0;
+      font-size: .54rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .cp-lead { margin-top: 10px; font-size: .72rem; line-height: 1.5; color: var(--muted); }
+    .cp-stage { margin-top: 12px; display: grid; gap: 9px; }
+    .cp-step {
+      display: grid;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 14px 14px;
+      background: #FBFAF8;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      border-radius: 3px;
+      font-family: inherit;
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: background .18s ease, border-color .18s ease;
+    }
+    .cp-step:active { background: var(--accent-soft); }
+    .cp-step:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .cp-step-head { display: flex; align-items: center; gap: 8px; }
+    .cp-num { font-family: var(--font-mono); font-size: .58rem; letter-spacing: .06em; color: var(--accent); }
+    .cp-tag { font-size: .52rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+    .cp-ko {
+      font-family: 'Noto Sans KR', var(--font-sans);
+      font-weight: 700;
+      font-size: 1.24rem;
+      line-height: 1.34;
+      letter-spacing: -.015em;
+      word-break: keep-all;
+    }
+    .cp-ko em { font-style: normal; color: var(--accent); }
+    .cp-opt { display: grid; gap: 3px; padding: 7px 9px 8px; background: #fff; border: 1px solid var(--line-soft); border-radius: 2px; }
+    .cp-opt-ko { font-family: 'Noto Sans KR', var(--font-sans); font-weight: 600; font-size: .98rem; line-height: 1.34; word-break: keep-all; }
+    .cp-opt-en { font-size: .66rem; line-height: 1.35; color: var(--ink-soft); }
+    .cp-opt-zh { font-size: .64rem; line-height: 1.4; color: var(--muted); }
+    .cp-mean { display: grid; gap: 3px; padding-top: 8px; border-top: 1px solid var(--line-soft); }
+    .cp-en { display: block; font-size: .72rem; line-height: 1.4; color: var(--ink-soft); }
+    .cp-zh {
+      display: block;
+      font-family: 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC', var(--font-sans);
+      font-size: .7rem;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+    .cp-chk { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 12px; }
+    .cp-chk-item { padding: 9px 10px; background: #fff; border: 1px solid var(--line); border-radius: 2px; }
+    .cp-chk-num { display: block; font-family: var(--font-serif); font-size: .96rem; line-height: 1.1; color: var(--ink); }
+    .cp-chk-lab { display: block; margin-top: 3px; font-size: .56rem; line-height: 1.35; color: var(--muted); }
+    .cp-ctas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+    .cp-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 8px;
+      border: 1px solid var(--ink);
+      border-radius: 3px;
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: .56rem;
+      font-weight: 600;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      text-align: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background .18s ease, border-color .18s ease, color .18s ease;
+    }
+    .cp-cta:first-child { background: var(--ink); color: #fff; }
+    .cp-cta:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .cp-hint {
+      margin-top: 10px;
+      text-align: center;
+      font-size: .54rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--faint);
+    }
+    /* One line, enlarged: the rest of the sheet steps aside */
+    .cp-sheet.cp-focus .cp-lead,
+    .cp-sheet.cp-focus .cp-chk,
+    .cp-sheet.cp-focus .cp-ctas,
+    .cp-sheet.cp-focus .cp-hint { display: none; }
+    .cp-sheet.cp-focus .cp-stage { gap: 0; margin-top: 8px; }
+    .cp-sheet.cp-focus .cp-step:not(.is-focus) { display: none; }
+    .cp-sheet.cp-focus .cp-step.is-focus {
+      min-height: 60vh;
+      align-content: center;
+      padding: 20px 16px 22px;
+      background: #fff;
+      border-left-width: 1px;
+    }
+    .cp-sheet.cp-focus .cp-step.is-focus .cp-ko { font-size: clamp(1.9rem, 9.4vw, 2.9rem); line-height: 1.28; }
+    .cp-sheet.cp-focus .cp-step.is-focus .cp-opt-ko { font-size: 1.32rem; line-height: 1.32; }
+    .cp-sheet.cp-focus .cp-step.is-focus .cp-mean { border-top: 0; padding-top: 12px; }
+    .cp-sheet.cp-focus .cp-step.is-focus .cp-en { font-size: .82rem; }
+    .cp-sheet.cp-focus .cp-step.is-focus .cp-zh { font-size: .8rem; }
+    @media (min-height: 720px) {
+      .cp-sheet.cp-focus .cp-step.is-focus { min-height: 64vh; }
+    }
+
     /* ── Partner band ───────────────────────────────────────────────────── */
     .partner-banner {
       margin-top: 48px;
@@ -1684,6 +1868,18 @@
       </a>
     </div>
   </div>
+  <!-- Olive Young checkout pass: the screen to hold up at the register -->
+  <div class="oy-pass">
+    <div class="oy-pass-text">
+      <span class="oy-pass-eyebrow" data-en="Olive Young · at the counter" data-zh="Olive Young · 收银台">Olive Young · at the counter</span>
+      <span class="oy-pass-title" data-en="The Checkout Pass" data-zh="收银台通行证">The Checkout Pass</span>
+      <span class="oy-pass-sub" data-en="One screen to show the staff: tax refund, bag, stock." data-zh="给店员看的一屏：退税、袋子、库存。">One screen to show the staff: tax refund, bag, stock.</span>
+    </div>
+    <button class="oy-pass-btn" type="button" onclick="openCheckoutPass()" aria-haspopup="dialog" aria-controls="checkoutPassModal">
+      <span data-en="Open →" data-zh="打开 →">Open →</span>
+    </button>
+  </div>
+
   <!-- Klook official coupon codes (region-locked, verified 2026-11-16) -->
   <div class="coupon-section" id="klookCoupons">
     <button type="button" class="coupon-head" id="klookCouponToggle" aria-expanded="false" aria-controls="klookCouponBody" aria-label="Show Klook coupon codes" onclick="toggleCouponSection()">
@@ -5132,6 +5328,84 @@
   </div>
 </div>
 
+<!-- Olive Young checkout pass: hold this screen up at the register -->
+<div class="modal-backdrop" id="checkoutPassModal" role="dialog" aria-modal="true" aria-labelledby="cpLead" onclick="closeCheckoutPass(event)">
+  <div class="modal-sheet cp-sheet" onclick="event.stopPropagation()">
+    <div class="modal-handle"></div>
+    <div class="cp-top">
+      <span class="cp-eyebrow" data-en="Olive Young · at the counter" data-zh="Olive Young · 收银台">Olive Young · at the counter</span>
+      <button class="modal-close" type="button" onclick="closeCheckoutPass()" aria-label="Close">✕</button>
+    </div>
+    <div class="cp-lead" id="cpLead" data-en="Hold this screen up to the staff. Tap a line to make it bigger, tap it again to go back." data-zh="把这个屏幕给店员看。点一句可以放大，再点一次恢复。">Hold this screen up to the staff. Tap a line to make it bigger, tap it again to go back.</div>
+
+    <div class="cp-stage">
+      <button type="button" class="cp-step" onclick="focusCheckoutStep(this)">
+        <span class="cp-step-head"><span class="cp-num">01</span><span class="cp-tag">TAX REFUND</span></span>
+        <span class="cp-ko" lang="ko">여권 여기 있어요. <em>즉시 환급</em>(Tax Refund) 부탁드려요.</span>
+        <span class="cp-mean">
+          <span class="cp-en" lang="en">Here is my passport. Immediate tax refund, please.</span>
+          <span class="cp-zh" lang="zh-CN">这是我的护照，请做即时退税。</span>
+        </span>
+      </button>
+
+      <button type="button" class="cp-step" onclick="focusCheckoutStep(this)">
+        <span class="cp-step-head"><span class="cp-num">02</span><span class="cp-tag">THE BAG</span></span>
+        <span class="cp-opt">
+          <span class="cp-opt-ko" lang="ko">기내 반입이라 일반 봉투에 담아 주세요.</span>
+          <span class="cp-opt-en" lang="en">I'm taking it on the plane, a normal bag is fine.</span>
+          <span class="cp-opt-zh" lang="zh-CN">我要带上飞机，用普通袋子装就好。</span>
+        </span>
+        <span class="cp-opt">
+          <span class="cp-opt-ko" lang="ko">바로 쓸 거라 봉투는 필요 없어요.</span>
+          <span class="cp-opt-en" lang="en">I'll use it right away, so no bag needed.</span>
+          <span class="cp-opt-zh" lang="zh-CN">我马上就要用，不需要袋子。</span>
+        </span>
+        <span class="cp-opt">
+          <span class="cp-opt-ko" lang="ko">면세 봉인 포장 부탁드려요.</span>
+          <span class="cp-opt-en" lang="en">Sealed as duty free, please. (Duty-free pickup counters only.)</span>
+          <span class="cp-opt-zh" lang="zh-CN">请做免税密封包装。（仅限免税品提货处）</span>
+        </span>
+        <span class="cp-mean">
+          <span class="cp-en" lang="en">A tax refund is not duty free. At this till nothing gets sealed, and a paper bag costs about ₩100.</span>
+          <span class="cp-zh" lang="zh-CN">退税不等于免税。这里的收银台不做密封包装，纸袋约 100 韩元。</span>
+        </span>
+      </button>
+
+      <button type="button" class="cp-step" onclick="focusCheckoutStep(this)">
+        <span class="cp-step-head"><span class="cp-num">03</span><span class="cp-tag">STOCK</span></span>
+        <span class="cp-ko" lang="ko">이 제품 <em>재고</em> 남아 있나요?</span>
+        <span class="cp-opt">
+          <span class="cp-opt-ko" lang="ko">사진 보여드릴게요. 같은 제품이에요.</span>
+          <span class="cp-opt-en" lang="en">I'll show you the photo. This is the one.</span>
+          <span class="cp-opt-zh" lang="zh-CN">我给您看照片，就是这个。</span>
+        </span>
+        <span class="cp-opt">
+          <span class="cp-opt-ko" lang="ko">다른 지점에도 있나요?</span>
+          <span class="cp-opt-en" lang="en">Is it at any other branch?</span>
+          <span class="cp-opt-zh" lang="zh-CN">其他分店有吗？</span>
+        </span>
+        <span class="cp-mean">
+          <span class="cp-en" lang="en">Ask before you queue. Sold-out items rarely come back the same day.</span>
+          <span class="cp-zh" lang="zh-CN">排队之前先问。卖完的货当天很少补。</span>
+        </span>
+      </button>
+    </div>
+
+    <div class="cp-chk">
+      <div class="cp-chk-item"><span class="cp-chk-num">₩15,000</span><span class="cp-chk-lab" data-en="minimum on one receipt" data-zh="单张小票最低">minimum on one receipt</span></div>
+      <div class="cp-chk-item"><span class="cp-chk-num">₩1,000,000</span><span class="cp-chk-lab" data-en="under this, at the till" data-zh="低于此额·店内直退">under this, at the till</span></div>
+      <div class="cp-chk-item"><span class="cp-chk-num">₩5,000,000</span><span class="cp-chk-lab" data-en="per trip, all shops" data-zh="每趟行程·全店合计">per trip, all shops</span></div>
+      <div class="cp-chk-item"><span class="cp-chk-num" data-en="3 months" data-zh="3 个月">3 months</span><span class="cp-chk-lab" data-en="to take the goods out" data-zh="需带出境">to take the goods out</span></div>
+    </div>
+
+    <div class="cp-ctas">
+      <button class="cp-cta" type="button" onclick="checkoutGo('kbeauty')"><span data-en="K-Beauty picks →" data-zh="美妆推荐 →">K-Beauty picks →</span></button>
+      <button class="cp-cta" type="button" onclick="checkoutGo('klook')"><span data-en="Klook coupons →" data-zh="Klook 优惠码 →">Klook coupons →</span></button>
+    </div>
+    <div class="cp-hint" data-en="Refund limits · Korea Customs and VisitKorea, checked Nov 2026" data-zh="退税限额 · 韩国关税厅·韩国观光公社，2026 年 11 月确认">Refund limits · Korea Customs and VisitKorea, checked Nov 2026</div>
+  </div>
+</div>
+
 <!-- Show-to-staff Korean phrase card -->
 <div class="modal-backdrop" id="phraseModal" role="dialog" aria-modal="true" aria-labelledby="phraseModalKo" onclick="closeModalOnBackdrop(event, this)">
   <div class="modal-sheet phrase-sheet" onclick="event.stopPropagation()">
@@ -5658,9 +5932,63 @@
     }
   }
 
+  // ── Olive Young checkout pass ─────────────────────────────────────────
+  // One sheet the traveller holds up at the till. Tapping a line enlarges it and
+  // sets the rest of the sheet aside; tapping it again brings the sheet back.
+  function resetCheckoutFocus() {
+    const sheet = document.querySelector('.cp-sheet');
+    if (!sheet) return;
+    sheet.classList.remove('cp-focus');
+    sheet.querySelectorAll('.cp-step').forEach(s => s.classList.remove('is-focus'));
+  }
+
+  function openCheckoutPass() {
+    resetCheckoutFocus();
+    const modal = document.getElementById('checkoutPassModal');
+    if (modal) modal.classList.add('show');
+  }
+
+  function closeCheckoutPass(e) {
+    const modal = document.getElementById('checkoutPassModal');
+    if (!modal) return;
+    if (e && e.target !== modal) return;
+    modal.classList.remove('show');
+    resetCheckoutFocus();
+  }
+
+  function focusCheckoutStep(step) {
+    if (!step) return;
+    const sheet = document.querySelector('.cp-sheet');
+    if (!sheet) return;
+    const enlarge = !step.classList.contains('is-focus');
+    sheet.querySelectorAll('.cp-step').forEach(s => s.classList.remove('is-focus'));
+    sheet.classList.toggle('cp-focus', enlarge);
+    if (enlarge) step.classList.add('is-focus');
+  }
+
+  // The two buttons under the sheet: stay on this site, never leave it.
+  function checkoutGo(target) {
+    closeCheckoutPass();
+    if (target === 'kbeauty') {
+      const chip = Array.from(document.querySelectorAll('.chip'))
+        .find(c => (c.getAttribute('onclick') || '').indexOf("'kbeauty'") !== -1);
+      filterCategory('kbeauty', chip || null);
+      const list = document.getElementById('cardsList');
+      if (list) list.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    if (target === 'klook') {
+      setCouponOpen(true);
+      const coupons = document.getElementById('klookCoupons');
+      if (coupons) coupons.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
   // Escape closes the show-to-staff card; the other sheets close on backdrop tap.
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' || e.key === 'Esc') {
+      const pass = document.getElementById('checkoutPassModal');
+      if (pass && pass.classList.contains('show')) closeCheckoutPass();
       const modal = document.getElementById('phraseModal');
       if (modal && modal.classList.contains('show')) closeModal('phraseModal');
     }
