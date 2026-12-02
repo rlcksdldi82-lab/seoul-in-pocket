@@ -1860,11 +1860,11 @@
 
   <!-- The issue in numbers -->
   <div class="quick-stats">
-    <button class="stat-pill" type="button" onclick="showToast('100 picks: 48 Creatrip places, 32 Klook tickets and tours, 20 Trip.com hotels and tours.')">
-      <span class="stat-num">100</span>
+    <button class="stat-pill" type="button" onclick="showToast('100+ picks: 49 Creatrip places, 32 Klook tickets and tours, 20 Trip.com hotels and tours.')">
+      <span class="stat-num">100+</span>
       <span class="stat-label"><span class="lbl-short" data-en="Picks" data-zh="推荐">Picks</span><span class="lbl-full" data-en="Places &amp; tickets" data-zh="地点与门票">Places &amp; tickets</span></span>
     </button>
-    <button class="stat-pill" type="button" onclick="showToast('The rated picks average 4.78 stars — 48 Creatrip places, 32 Klook tickets and tours, 20 Trip.com hotels and tours.')">
+    <button class="stat-pill" type="button" onclick="showToast('The rated picks average 4.78 stars — 49 Creatrip places, 32 Klook tickets and tours, 20 Trip.com hotels and tours.')">
       <span class="stat-num">★ 4.78</span>
       <span class="stat-label"><span class="lbl-short" data-en="Avg rating" data-zh="平均评分">Avg rating</span><span class="lbl-full" data-en="Average rating, all rated picks" data-zh="所有有评分的推荐平均分">Average rating, all rated picks</span></span>
     </button>
@@ -2425,6 +2425,35 @@
             <span class="price-value">₩10,000 (~$7)</span>
           </div>
           <button class="btn-book" onclick="openBookingModal('Abijou Clinic Global Myeongdong', 'https://creatrip.com/en/spot/14592?utm_source=AFF-dt27gjl&aff_id=AFF-dt27gjl', 'Myeongdong, Jung-gu · ₩10,000 (~$7) · ★ 4.9 (4,477 reviews)')" data-en="Book Pass →" data-zh="立即预订 →">Book Pass →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Creatrip · 2027 Korean New Year’s Fortune (winter pre-order, PDF) -->
+    <div class="spot-card" data-category="ticket">
+      <div class="spot-image-box">
+        <img src="images/creatrip/13771.jpg" alt="2027 Korean New Year’s Fortune — Creatrip saju report delivered as a PDF" loading="lazy">
+        <span class="tag-badge" data-en="Fortune Reading" data-zh="新年运势"> Fortune Reading</span>
+        <span class="discount-badge" data-en="50% Off · Pre-order" data-zh="5 折 · 冬季预购">50% Off · Pre-order</span>
+      </div>
+      <div class="spot-body">
+        <div class="spot-meta">
+          <span class="area" data-en="Online · Seoul" data-zh="线上 · 首尔">Online · Seoul</span>
+          <span>•</span>
+          <span class="rating" data-en="★ 4.9 (313 reviews)" data-zh="★ 4.9（313 条评价）">★ 4.9 (313 reviews)</span>
+        </div>
+        <h3 class="spot-title" data-en="2027 Korean New Year’s Fortune" data-zh="2027 韩国新年运势">2027 Korean New Year’s Fortune</h3>
+        <p class="spot-desc" data-en="A Korean saju reading for 2027, the Year of the Fire Goat — month-by-month luck plus love, career and money, lucky colours and numbers." data-zh="韩国四柱八字算出的 2027 丁未年运势 —— 逐月走势，加上爱情、事业、财运与幸运色、幸运数字。">A Korean saju reading for 2027, the Year of the Fire Goat — month-by-month luck plus love, career and money, lucky colours and numbers.</p>
+        <p class="spot-note" data-en="No Korea trip needed — the PDF arrives by email within 24 hours." data-zh="无需来韩 —— 24 小时内 PDF 发到你的邮箱。">No Korea trip needed — the PDF arrives by email within 24 hours.</p>
+        <div class="spot-features">
+          <span class="feat-tag" data-en="PDF in 24h" data-zh="24 小时内 PDF">PDF in 24h</span> <span class="feat-tag" data-en="Month by Month" data-zh="逐月运势">Month by Month</span> <span class="feat-tag" data-en="English · 中文" data-zh="中英双语">English · 中文</span>
+        </div>
+        <div class="spot-action">
+          <div class="price-wrap">
+            <span class="price-label" data-en="Pre-order" data-zh="预购价">Pre-order</span>
+            <span class="price-value">₩20,000 (~$15)</span><span class="price-was">₩40,000</span>
+          </div>
+          <button class="btn-book" onclick="openBookingModal('2027 Korean New Year’s Fortune', 'https://creatrip.com/en/spot/13771?utm_source=AFF-dt27gjl&amp;aff_id=AFF-dt27gjl', 'Online · ₩20,000 (50% off) · ★ 4.9 (313 reviews)')" data-en="Get Reading →" data-zh="立即获取 →">Get Reading →</button>
         </div>
       </div>
     </div>
@@ -5471,7 +5500,7 @@
         card.classList.add('hidden');
       }
     });
-    showToast(cat === 'all' ? 'Showing all 100 picks' : `Filtered: ${element ? element.innerText : cat}`);
+    showToast(cat === 'all' ? `Showing all ${document.querySelectorAll('.spot-card').length} picks` : `Filtered: ${element ? element.innerText : cat}`);
   }
 
 
@@ -5610,7 +5639,10 @@
     "Josun Palace, Seoul Gangnam": 'https://www.trip.com/hotels/seoul-hotel-detail-76113894/josun-palace-a-luxury-collection-hotel-seoul-gangnam/?Allianceid=11432968&SID=336551307&trip_sub1=&trip_sub3=D21497723',
     "Four Seasons Hotel Seoul": 'https://www.trip.com/hotels/seoul-hotel-detail-3644044/four-seasons-hotel-seoul/?Allianceid=11432968&SID=336551307&trip_sub1=&trip_sub3=D21497723',
     "The GRAND LOTTE SEOUL": 'https://www.trip.com/hotels/seoul-hotel-detail-988396/the-grand-lotte-seoul/?Allianceid=11432968&SID=336551307&trip_sub1=&trip_sub3=D21497723',
-    "Novotel Ambassador Seoul Dongdaemun": 'https://www.trip.com/hotels/seoul-hotel-detail-18055967/novotel-ambassador-seoul-dongdaemun-hotels-and-residences/?Allianceid=11432968&SID=336551307&trip_sub1=&trip_sub3=D21497723'
+    "Novotel Ambassador Seoul Dongdaemun": 'https://www.trip.com/hotels/seoul-hotel-detail-18055967/novotel-ambassador-seoul-dongdaemun-hotels-and-residences/?Allianceid=11432968&SID=336551307&trip_sub1=&trip_sub3=D21497723',
+
+    //  Seasonal · added 2 Dec 2026 (Creatrip winter pre-order, spot/13771)
+    "2027 Korean New Year’s Fortune": 'https://creatrip.com/en/spot/13771?utm_source=AFF-dt27gjl&aff_id=AFF-dt27gjl'
   };
 
   // Every link out of this site carries the partner code of the shop it opens.
