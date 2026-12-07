@@ -932,6 +932,66 @@
       .btn-map-dl { padding: 9px 14px; font-size: .6rem; letter-spacing: .07em; }
     }
 
+    /* ── Official Seoul map: the saved Google map of 23 spots ──────────── */
+    .gmap-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px var(--pad) 11px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      text-decoration: none;
+      color: inherit;
+    }
+    .gmap-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 auto; }
+    .gmap-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: .5rem;
+      font-weight: 700;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .gmap-eyebrow::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+    .gmap-title {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: .96rem;
+      line-height: 1.18;
+      letter-spacing: -.005em;
+      color: var(--ink);
+    }
+    .gmap-sub { font-size: .64rem; line-height: 1.4; color: var(--muted); }
+    .gmap-btn {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 8px 11px;
+      border: 1px solid var(--ink);
+      border-radius: 3px;
+      background: var(--ink);
+      color: #fff;
+      font-size: .56rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: background .18s ease, border-color .18s ease;
+    }
+    .gmap-card:hover .gmap-btn,
+    .gmap-card:focus-visible .gmap-btn { background: var(--accent); border-color: var(--accent); }
+    .gmap-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    @media (min-width: 768px) {
+      .gmap-card { padding: 12px var(--pad); }
+      .gmap-title { font-size: 1.2rem; }
+      .gmap-sub { font-size: .7rem; }
+      .gmap-btn { padding: 10px 16px; font-size: .6rem; letter-spacing: .1em; }
+    }
+
     /* ── Klook coupon section ───────────────────────────────────────────── */
     .coupon-section {
       max-width: none;
@@ -1889,8 +1949,17 @@
     </button>
   </div>
 
-  <!-- Top tool rail: free map · Klook codes · metro guide -->
+  <!-- Top tool rail: official map · free map · Klook codes · metro guide -->
   <div class="tool-rail" id="toolRail">
+  <!-- Official Seoul map: the 23 saved spots, in one Google My Map -->
+  <a class="gmap-card" id="gmapCard" href="https://www.google.com/maps/d/view?mid=1W3JnpUntWlXX0SJvivt2pc-sXQGxFTE" target="_blank" rel="noopener noreferrer" onclick="trackGoogleMapOpen(this)" aria-label="SEOUL IN POCKET — Official Seoul Map 2026">
+    <span class="gmap-text">
+      <span class="gmap-eyebrow" data-en="Saved Google map" data-zh="谷歌收藏地图">Saved Google map</span>
+      <span class="gmap-title" data-en="SEOUL IN POCKET — Official Seoul Map 2026" data-zh="SEOUL IN POCKET — 2026 首尔官方地图">SEOUL IN POCKET — Official Seoul Map 2026</span>
+      <span class="gmap-sub" data-en="23 spots saved in one map — open it in Google Maps." data-zh="23 个地点收进一张地图，点击在谷歌地图打开。">23 spots saved in one map — open it in Google Maps.</span>
+    </span>
+    <span class="gmap-btn" data-en="Open map →" data-zh="打开地图 →">Open map →</span>
+  </a>
   <!-- Free 4K pocket map (lead magnet) -->
   <div class="tool-map">
     <div class="tool-map-text">
@@ -6143,6 +6212,94 @@
       closeModal('bookingModal');
     }, 600);
   }
+
+  // ── GA4 click tracking (G-K6P960G6BL) ────────────────────────────────
+  // One door for every measurement call: nothing is sent when the tag never loaded (or this
+  // browser opted out with /?gaoff=1), so ?debug=1 pages and our own link checks stay out of GA.
+  function sipTrack(eventName, params) {
+    if (window.sipGaOff) return;
+    if (typeof window.gtag !== 'function') return;
+    try { window.gtag('event', eventName, params); } catch (e) {}
+  }
+
+  function sipHostOf(url) {
+    if (!url) return '';
+    try { return new URL(url, location.href).hostname.toLowerCase(); } catch (e) { return ''; }
+  }
+
+  // Which partner a URL belongs to: 'creatrip' | 'klook' | 'trip' | ''
+  function sipPartnerFromUrl(url) {
+    var host = sipHostOf(url);
+    if (!host) return '';
+    if (host === 'creatrip.com' || /\.creatrip\.com$/.test(host)) return 'creatrip';
+    if (host === 'klook.com' || /\.klook\.com$/.test(host)) return 'klook';
+    if (host === 'trip.com' || /\.trip\.com$/.test(host)) return 'trip';
+    return '';
+  }
+
+  // The product name shown on the card that was clicked (English label, so the GA report
+  // keeps one name per spot whatever language the visitor was reading).
+  function sipSpotName(el) {
+    try {
+      var card = el.closest('.spot-card');
+      if (card) {
+        var t = card.querySelector('.spot-title');
+        if (t) return (t.getAttribute('data-en') || t.textContent || '').trim();
+      }
+      var hub = el.closest('.hub-spot-item');
+      if (hub) {
+        var ht = hub.querySelector('.hub-spot-title');
+        if (ht) return (ht.getAttribute('data-en') || ht.textContent || '').trim();
+      }
+    } catch (e) {}
+    return '';
+  }
+
+  // The partner URL a card hands to openBookingModal('name', 'url', 'benefit').
+  function sipUrlFromOnclick(el) {
+    var attr = el && el.getAttribute ? el.getAttribute('onclick') : '';
+    if (!attr) return '';
+    var m = attr.match(/openBookingModal\(\s*'((?:[^'\\]|\\.)*)'\s*,\s*'((?:[^'\\]|\\.)*)'/);
+    return m ? m[2] : '';
+  }
+
+  // Official Seoul map button.
+  function trackGoogleMapOpen(el) {
+    sipTrack('google_map_open', {
+      link_url: (el && el.href) || 'https://www.google.com/maps/d/view?mid=1W3JnpUntWlXX0SJvivt2pc-sXQGxFTE'
+    });
+  }
+
+  // Partner clicks, caught once for the whole page: a product card button that carries a
+  // Creatrip / Klook / Trip.com link, or any plain link straight to one of them. Each card
+  // click fires one affiliate_click; the booking sheet's own "continue" link is skipped so one
+  // product choice is not counted twice.
+  document.addEventListener('click', function (e) {
+    if (window.sipGaOff || typeof window.gtag !== 'function') return;
+    var node = e.target && e.target.closest ? e.target : null;
+    if (!node) return;
+
+    var url = '';
+    var link = node.closest('a[href]');
+    if (link && !node.closest('#bookingModal')) {
+      var href = link.getAttribute('href') || '';
+      if (sipPartnerFromUrl(href)) url = link.href || href;
+    }
+    if (!url) {
+      var cardBtn = node.closest('.btn-book, .hub-spot-item, [onclick*="openBookingModal"]');
+      if (cardBtn) {
+        var candidate = sipUrlFromOnclick(cardBtn);
+        if (sipPartnerFromUrl(candidate)) url = candidate;
+      }
+    }
+    if (!url) return;
+
+    sipTrack('affiliate_click', {
+      partner: sipPartnerFromUrl(url),
+      spot_name: sipSpotName(node) || '(not set)',
+      link_url: url
+    });
+  }, true);
 
 
   // Toast Notification
