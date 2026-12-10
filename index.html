@@ -57,6 +57,9 @@
       window.gtag('config', 'G-K6P960G6BL');
     })();
   </script>
+  <!-- GA4 click events (affiliate_click, category_click, map_download) and the utm_*
+       campaign capture: one shared file, used by the home page and every generated page. -->
+  <script src="/sip-track.js?v=20261210" defer></script>
   <style>
     /* ==========================================================================
        Seoul in Pocket — editorial stylesheet
@@ -1960,8 +1963,28 @@
     }
     .tools-jump:hover { color: var(--accent); border-color: var(--accent); }
 
+    .guides-strip {
+      display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
+      padding: 0 0 12px; margin-bottom: 2px; scroll-snap-type: x proximity;
+      -webkit-overflow-scrolling: touch;
+    }
+    .guides-strip::-webkit-scrollbar { display: none; }
+    .gs-item {
+      flex: 0 0 64%; max-width: 240px; scroll-snap-align: start;
+      display: flex; flex-direction: column; gap: 3px; text-decoration: none;
+      border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
+      padding: 10px 12px 11px;
+    }
+    .gs-item:hover { border-color: var(--accent); }
+    .gs-num { font-size: .52rem; font-weight: 700; letter-spacing: .16em; color: var(--accent); }
+    .gs-title { font-family: var(--font-serif); font-size: 1.02rem; line-height: 1.15; color: var(--ink); }
+    .gs-sub { font-size: .64rem; line-height: 1.42; color: var(--muted); }
+    @media (min-width: 768px) {
+      .guides-strip { flex-wrap: wrap; overflow: visible; gap: 10px; }
+      .gs-item { flex: 1 1 175px; max-width: none; }
+    }
+
     .tool-mapcard {
-      display: flex; flex-direction: column; gap: 12px; background: var(--surface);
       border: 1px solid var(--line); border-radius: var(--radius); padding: 14px;
     }
     .tm-eyebrow {
@@ -2149,6 +2172,8 @@
     <a class="chip" href="/tickets/" data-chip="ticket" data-en="Tickets &amp; Tours" data-zh="门票与一日游">Tickets &amp; Tours</a>
     <a class="chip" href="/deals/" data-chip="deals" data-en="Deals" data-zh="优惠">Deals</a>
     <a class="chip" href="/map/" data-chip="map" data-en="Map" data-zh="地图">Map</a>
+    <a class="chip" href="/guides/" data-chip="guides" data-en="Guides" data-zh="攻略">Guides</a>
+    <a class="chip" href="/itinerary/3-days/" data-chip="itinerary" data-en="3-day plan" data-zh="三日路线">3-day plan</a>
   </nav>
 
   <!-- List head -->
@@ -5084,6 +5109,35 @@
         <a class="tools-jump" href="#list" data-en="Back to picks ↑" data-zh="回到清单 ↑">Back to picks ↑</a>
       </div>
 
+      <!-- Guides: the long answers, one page each (built by build_pages.py) -->
+      <div class="guides-strip" id="guidesStrip" aria-label="Guides">
+        <a class="gs-item" href="/guides/tax-refund/">
+          <span class="gs-num">01</span>
+          <span class="gs-title" data-en="Tax refund" data-zh="退税">Tax refund</span>
+          <span class="gs-sub" data-en="The ₩15,000 rule — at the till, in town, at the airport" data-zh="1.5 万韩元起 —— 柜台、市区、机场">The ₩15,000 rule — at the till, in town, at the airport</span>
+        </a>
+        <a class="gs-item" href="/guides/airport-exchange/">
+          <span class="gs-num">02</span>
+          <span class="gs-title" data-en="Airport money" data-zh="机场换钱">Airport money</span>
+          <span class="gs-sub" data-en="Exchange counters, WOWPASS, T-money, how much cash" data-zh="换钱窗口、WOWPASS、T-money、带多少现金">Exchange counters, WOWPASS, T-money, how much cash</span>
+        </a>
+        <a class="gs-item" href="/guides/palace-hours/">
+          <span class="gs-num">03</span>
+          <span class="gs-title" data-en="Palace hours" data-zh="宫殿时间">Palace hours</span>
+          <span class="gs-sub" data-en="Closed Monday or Tuesday — which palace, which day" data-zh="周一还是周二休 —— 哪个宫哪天关门">Closed Monday or Tuesday — which palace, which day</span>
+        </a>
+        <a class="gs-item" href="/guides/last-train/">
+          <span class="gs-num">04</span>
+          <span class="gs-title" data-en="Last train" data-zh="末班车">Last train</span>
+          <span class="gs-sub" data-en="Subway, AREX and the night bus home" data-zh="地铁、机场铁路、夜间巴士怎么回家">Subway, AREX and the night bus home</span>
+        </a>
+        <a class="gs-item" href="/itinerary/3-days/">
+          <span class="gs-num">05</span>
+          <span class="gs-title" data-en="3-day plan" data-zh="三日路线">3-day plan</span>
+          <span class="gs-sub" data-en="Three days in Seoul, hour by hour, with the bookings" data-zh="三天首尔，按小时排，附预订卡片">Three days in Seoul, hour by hour, with the bookings</span>
+        </a>
+      </div>
+
       <!-- One map module: the illustrated 4K map (EN / 中文) + the saved Google map -->
       <div class="tool-mapcard" id="mapModule">
         <div class="tm-text">
@@ -5654,6 +5708,8 @@
         <div class="footer-logo">SEOUL IN POCKET</div>
         <p class="footer-desc" data-en="A working guide to Seoul from people who live here. Booking links go to Creatrip, Klook and Trip.com; we earn a small commission when you book through them, and the price you pay stays the same." data-zh="来自居住在首尔的人们的实用指南。预订链接指向 Creatrip、Klook 与 Trip.com，通过链接下单时我们会获得少量佣金，你支付的价格不变。">A working guide to Seoul from people who live here. Booking links go to Creatrip, Klook and Trip.com; we earn a small commission when you book through them, and the price you pay stays the same.</p>
         <div class="footer-links">
+          <a href="/guides/" data-en="Guides" data-zh="攻略">Guides</a>
+          <a href="/itinerary/3-days/" data-en="3-day plan" data-zh="三日路线">3-day plan</a>
           <a href="/about/" data-en="About" data-zh="关于">About</a>
           <a href="/privacy/" data-en="Privacy" data-zh="隐私">Privacy</a>
           <a href="/map" data-en="Map" data-zh="地图">Map</a>
@@ -6347,6 +6403,9 @@
       showToast('Please enter your email.');
       return;
     }
+    if (typeof window.sipTrack === 'function') {
+      window.sipTrack('newsletter_signup', { method: 'email', form: 'seoul_picks_modal' });
+    }
     showToast('Thanks — you are on the list.');
     closeModal('vipModal');
     document.getElementById('vipEmail').value = '';
@@ -6365,93 +6424,8 @@
     document.getElementById('partnerContact').value = '';
   }
 
-  // ── GA4 click tracking (G-K6P960G6BL) ────────────────────────────────
-  // One door for every measurement call: nothing is sent when the tag never loaded (or this
-  // browser opted out with /?gaoff=1), so ?debug=1 pages and our own link checks stay out of GA.
-  function sipTrack(eventName, params) {
-    if (window.sipGaOff) return;
-    if (typeof window.gtag !== 'function') return;
-    try { window.gtag('event', eventName, params); } catch (e) {}
-  }
-
-  function sipHostOf(url) {
-    if (!url) return '';
-    try { return new URL(url, location.href).hostname.toLowerCase(); } catch (e) { return ''; }
-  }
-
-  // Which partner a URL belongs to: 'creatrip' | 'klook' | 'trip' | ''
-  function sipPartnerFromUrl(url) {
-    var host = sipHostOf(url);
-    if (!host) return '';
-    if (host === 'creatrip.com' || /\.creatrip\.com$/.test(host)) return 'creatrip';
-    if (host === 'klook.com' || /\.klook\.com$/.test(host)) return 'klook';
-    if (host === 'trip.com' || /\.trip\.com$/.test(host)) return 'trip';
-    return '';
-  }
-
-  // The product name shown on the card that was clicked (English label, so the GA report
-  // keeps one name per spot whatever language the visitor was reading).
-  function sipSpotName(el) {
-    try {
-      var card = el.closest('.spot-card');
-      if (card) {
-        var t = card.querySelector('.spot-title');
-        if (t) return (t.getAttribute('data-en') || t.textContent || '').trim();
-      }
-      var hub = el.closest('.hub-spot-item');
-      if (hub) {
-        var ht = hub.querySelector('.hub-spot-title');
-        if (ht) return (ht.getAttribute('data-en') || ht.textContent || '').trim();
-      }
-    } catch (e) {}
-    return '';
-  }
-
-  // The partner URL a card hands to openBookingModal('name', 'url', 'benefit').
-  function sipUrlFromOnclick(el) {
-    var attr = el && el.getAttribute ? el.getAttribute('onclick') : '';
-    if (!attr) return '';
-    var m = attr.match(/openBookingModal\(\s*'((?:[^'\\]|\\.)*)'\s*,\s*'((?:[^'\\]|\\.)*)'/);
-    return m ? m[2] : '';
-  }
-
-  // Official Seoul map button.
-  function trackGoogleMapOpen(el) {
-    sipTrack('google_map_open', {
-      link_url: (el && el.href) || 'https://www.google.com/maps/d/view?mid=1W3JnpUntWlXX0SJvivt2pc-sXQGxFTE'
-    });
-  }
-
-  // Partner clicks, caught once for the whole page: a product card button that carries a
-  // Creatrip / Klook / Trip.com link, or any plain link straight to one of them. Each card
-  // click fires one affiliate_click; the booking sheet's own "continue" link is skipped so one
-  // product choice is not counted twice.
-  document.addEventListener('click', function (e) {
-    if (window.sipGaOff || typeof window.gtag !== 'function') return;
-    var node = e.target && e.target.closest ? e.target : null;
-    if (!node) return;
-
-    var url = '';
-    var link = node.closest('a[href]');
-    if (link && !node.closest('#bookingModal')) {
-      var href = link.getAttribute('href') || '';
-      if (sipPartnerFromUrl(href)) url = link.href || href;
-    }
-    if (!url) {
-      var cardBtn = node.closest('.btn-book, .hub-spot-item, [onclick*="openBookingModal"]');
-      if (cardBtn) {
-        var candidate = sipUrlFromOnclick(cardBtn);
-        if (sipPartnerFromUrl(candidate)) url = candidate;
-      }
-    }
-    if (!url) return;
-
-    sipTrack('affiliate_click', {
-      partner: sipPartnerFromUrl(url),
-      spot_name: sipSpotName(node) || '(not set)',
-      link_url: url
-    });
-  }, true);
+  // GA4 click measurement: one file for every page — /sip-track.js, loaded in <head>.
+  // It sends affiliate_click, category_click, map_download and carries the utm_* campaign.
 
 
   // Toast Notification

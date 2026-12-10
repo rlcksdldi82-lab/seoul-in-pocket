@@ -391,6 +391,10 @@ def build_sitemap():
         ('/beauty/', '0.8', 'weekly'), ('/kpop/', '0.8', 'weekly'), ('/food/', '0.8', 'weekly'),
         ('/stays/', '0.8', 'weekly'), ('/tickets/', '0.8', 'weekly'), ('/deals/', '0.7', 'daily'),
         ('/map/', '0.7', 'monthly'), ('/about/', '0.4', 'yearly'), ('/privacy/', '0.3', 'yearly'),
+        ('/guides/', '0.7', 'monthly'),
+        ('/guides/tax-refund/', '0.6', 'monthly'), ('/guides/airport-exchange/', '0.6', 'monthly'),
+        ('/guides/palace-hours/', '0.6', 'monthly'), ('/guides/last-train/', '0.6', 'monthly'),
+        ('/itinerary/3-days/', '0.7', 'weekly'),
     ]
     body = '\n'.join(
         '  <url>\n    <loc>%s%s</loc>\n    <lastmod>2026-12-10</lastmod>\n    <changefreq>%s</changefreq>\n    <priority>%s</priority>\n  </url>'
@@ -398,6 +402,523 @@ def build_sitemap():
     (ROOT / 'sitemap.xml').write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + body + '\n</urlset>\n', encoding='utf-8')
+
+
+# ══════════════════════════════════════════════════════════════════════════
+# P2 — guides and the three-day itinerary
+#
+# Same rule as the category pages: index.html is the source. Every card on a
+# guide is lifted from index.html by product name, so the daily 07:30 link check
+# that rebuilds these pages also keeps the guide cards live and current.
+# ══════════════════════════════════════════════════════════════════════════
+import json
+import html as _html
+
+import p2_content
+
+STYLE_BLOCK = re.search(r'  <style>\n(.*?)\n  </style>', INDEX, re.S).group(1)
+GTAG_BLOCK = re.search(r'  <script>\n    \(function \(\) \{\n      var q = location.search.*?  </script>', INDEX, re.S).group(0)
+CHIPS_BLOCK = re.search(r'  <nav class="chips-wrapper".*?</nav>', INDEX, re.S).group(0)
+FOOTER_BLOCK = re.search(r'  <footer class="site-footer">.*?</footer>', INDEX, re.S).group(0)
+# The shared footer's "Seoul Picks" button opens a modal that only exists on the home page.
+FOOTER_BLOCK = re.sub(r'\n\s*<button type="button" class="footer-social-link" onclick="openVipModal\(\)".*?</button>', '', FOOTER_BLOCK, flags=re.S)
+
+_map_start = INDEX.index('      <div class="tool-mapcard" id="mapModule">')
+_map_end = INDEX.index('<details class="tool-acc" id="accCheckout">')
+MAP_CARD = INDEX[_map_start:_map_end].rstrip()
+# The toast handler the downloads call is defined on the home page only; the guide pages
+# leave it off and let /sip-track.js send map_download from the click itself.
+MAP_CARD = re.sub(r"\s+onclick=\"handleMapDownload\('[a-z]+'\)\"", '', MAP_CARD)
+
+CARD_BY_TITLE = {}
+for _c in CARD_RE.findall(INDEX):
+    _m = re.search(r'data-title="([^"]*)"', _c)
+    if _m:
+        CARD_BY_TITLE[_html.unescape(_m.group(1))] = _c.replace('spot-card spot-card--lead', 'spot-card')
+
+MISSING_CARDS = []
+
+
+def _lang(en, zh):
+    return ('<span class="lang-en">%s</span><span class="lang-zh">%s</span>' % (en, zh))
+
+
+def _cards_block(items, head_en, head_zh, anchor=''):
+    cards = []
+    for title in items:
+        card = CARD_BY_TITLE.get(title)
+        if card is None:
+            MISSING_CARDS.append(title)
+            continue
+        cards.append(card)
+    if not cards:
+        return ''
+    return ('  <div class="g-picks"%s>\n'
+            '    <div class="g-picks-head"><h3>%s</h3><span>Creatrip · Klook · Trip.com</span></div>\n'
+            '    <div class="cards-container">\n%s\n    </div>\n'
+            '  </div>\n') % (
+        (' id="%s"' % anchor) if anchor else '',
+        _lang(head_en, head_zh),
+        '\n\n'.join(cards))
+
+
+def _guide_blocks(blocks):
+    out = []
+    picks_seen = False
+    for b in blocks:
+        t = b['t']
+        if t == 'h2':
+            out.append('  <h2>%s</h2>' % _lang(b['en'], b['zh']))
+        elif t == 'p':
+            out.append('  <p>%s</p>' % _lang(b['en'], b['zh']))
+        elif t == 'html':
+            out.append('  <div class="lang-en">%s</div>\n  <div class="lang-zh">%s</div>' % (b['en'], b['zh']))
+        elif t == 'callout':
+            out.append('  <div class="g-callout"><p>%s</p></div>' % _lang(b['en'], b['zh']))
+        elif t == 'facts':
+            rows = []
+            for label_en, label_zh, val_en, val_zh in b['rows']:
+                rows.append('    <div class="g-fact"><dt>%s</dt><dd>%s</dd></div>'
+                            % (_lang(label_en, label_zh), _lang(val_en, val_zh)))
+            out.append('  <dl class="g-facts">\n%s\n  </dl>' % '\n'.join(rows))
+        elif t == 'steps':
+            lis = ['    <li>%s</li>' % _lang(en, zh) for en, zh in zip(b['en'], b['zh'])]
+            out.append('  <ol class="g-steps">\n%s\n  </ol>' % '\n'.join(lis))
+        elif t == 'picks':
+            anchor = '' if picks_seen else 'picks'
+            picks_seen = True
+            out.append(_cards_block(b['items'], b['en'], b['zh'], anchor))
+        else:
+            raise SystemExit('unknown block type: %r' % t)
+    return '\n\n'.join(x for x in out if x)
+
+
+GUIDE_CSS = '''
+    /* ── P2: guides & itinerary ─────────────────────────────────────────────
+       Language: prose ships in both languages; CSS shows one, the toggle only
+       flips <html data-lang>. Cards keep the site's data-en/data-zh + JS swap. */
+    html[data-lang="en"] .lang-zh { display: none !important; }
+    html[data-lang="zh"] .lang-en { display: none !important; }
+
+    .head-note {
+      font-size: .55rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+      color: var(--faint); white-space: nowrap;
+    }
+    @media (max-width: 420px) { .head-note { display: none; } }
+
+    .g-wrap { max-width: 760px; margin: 0 auto; padding: 4px var(--pad) 34px; }
+    .g-meta {
+      font-size: .6rem; line-height: 1.5; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--faint); border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 22px;
+    }
+    .g-wrap h2 {
+      font-family: var(--font-serif); font-weight: 400; font-size: 1.52rem; line-height: 1.14;
+      letter-spacing: -.01em; margin: 30px 0 10px;
+    }
+    .g-wrap h3 { font-family: var(--font-serif); font-weight: 400; font-size: 1.12rem; margin: 0; }
+    .g-wrap p, .g-wrap li { font-size: .9rem; line-height: 1.72; color: var(--ink-soft); }
+    .g-wrap p { margin-bottom: 12px; }
+    .g-wrap ul, .g-wrap ol { margin: 0 0 16px; padding-left: 20px; }
+    .g-wrap li { margin-bottom: 6px; }
+    .g-wrap strong { color: var(--ink); font-weight: 600; }
+    .g-wrap a { color: var(--accent); text-underline-offset: 2px; }
+    .g-wrap .eyebrow { display: block; margin-bottom: 6px; }
+
+    .g-callout {
+      border-left: 2px solid var(--accent); background: var(--accent-soft);
+      padding: 11px 14px; margin: 16px 0 20px;
+    }
+    .g-callout p { font-size: .84rem; line-height: 1.65; margin: 0; color: var(--ink); }
+
+    .g-facts { border-top: 1px solid var(--ink); margin: 6px 0 20px; }
+    .g-fact { display: block; padding: 9px 0; border-bottom: 1px solid var(--line); }
+    .g-fact dt {
+      font-size: .62rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 2px;
+    }
+    .g-fact dd { font-size: .84rem; line-height: 1.6; color: var(--ink); }
+    @media (min-width: 620px) {
+      .g-fact { display: flex; gap: 16px; align-items: baseline; }
+      .g-fact dt { flex: 0 0 34%; margin-bottom: 0; }
+      .g-fact dd { flex: 1 1 auto; }
+    }
+
+    .g-steps { counter-reset: gstep; list-style: none; padding-left: 0; }
+    .g-steps li { counter-increment: gstep; position: relative; padding-left: 30px; margin-bottom: 12px; }
+    .g-steps li::before {
+      content: counter(gstep); position: absolute; left: 0; top: 2px;
+      width: 20px; height: 20px; border: 1px solid var(--accent); border-radius: 50%;
+      color: var(--accent); font-size: .58rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .g-picks { margin: 24px 0 26px; }
+    .g-picks-head {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+      border-top: 1px solid var(--ink); padding-top: 10px; margin-bottom: 12px;
+    }
+    .g-picks-head span {
+      font-size: .54rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--faint); white-space: nowrap;
+    }
+    .g-picks .cards-container { padding: 0; max-width: none; gap: 22px; }
+    @media (min-width: 620px) { .g-picks .cards-container { grid-template-columns: 1fr 1fr; gap: 24px 20px; } }
+    .g-picks .spot-title { font-size: 1.05rem; }
+
+    .g-end { border-top: 1px solid var(--ink); margin-top: 8px; background: var(--surface); }
+    .g-related h2 { margin-top: 4px; }
+    .g-catlinks { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 26px; }
+    .g-catlink {
+      display: inline-flex; align-items: center; gap: 5px; text-decoration: none;
+      border: 1px solid var(--line); border-radius: 3px; padding: 8px 11px;
+      font-size: .64rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+      color: var(--ink); background: var(--bg);
+    }
+    .g-catlink:hover { border-color: var(--accent); color: var(--accent); }
+    .g-end .tool-mapcard { margin-top: 6px; }
+    .g-credit { font-size: .62rem; line-height: 1.6; color: var(--faint); margin-top: 18px; }
+
+    /* guides index */
+    .g-list { border-top: 1px solid var(--ink); }
+    .g-row {
+      display: flex; gap: 14px; align-items: flex-start;
+      padding: 16px 0; border-bottom: 1px solid var(--line);
+      text-decoration: none; color: inherit;
+    }
+    .g-row:hover .g-row-title { color: var(--accent); }
+    .g-row-num {
+      flex: 0 0 26px; font-size: .6rem; font-weight: 700; letter-spacing: .12em;
+      color: var(--accent); padding-top: 5px;
+    }
+    .g-row-body { flex: 1 1 auto; display: block; }
+    .g-row-title {
+      display: block; font-family: var(--font-serif); font-size: 1.24rem; line-height: 1.16;
+      color: var(--ink); transition: color .18s ease;
+    }
+    .g-row-sub { display: block; font-size: .74rem; line-height: 1.55; color: var(--muted); margin-top: 4px; }
+    .g-row-arrow { flex: 0 0 auto; color: var(--faint); font-size: .9rem; padding-top: 4px; }
+
+    /* itinerary */
+    .g-day { padding-top: 6px; }
+    .g-day + .g-day { border-top: 1px solid var(--ink); margin-top: 30px; padding-top: 22px; }
+    .g-day-label {
+      display: inline-block; font-size: .58rem; font-weight: 700; letter-spacing: .16em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 4px;
+    }
+    .g-day h2 { margin: 2px 0 6px; }
+    .g-day-sub { font-size: .7rem; letter-spacing: .04em; color: var(--muted); margin-bottom: 12px; }
+    .g-tl { list-style: none; padding-left: 0; margin: 4px 0 0; border-top: 1px solid var(--line); }
+    .g-tl li { display: flex; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line-soft); margin: 0; }
+    .g-tl-time {
+      flex: 0 0 46px; font-size: .68rem; font-weight: 700; letter-spacing: .02em;
+      color: var(--accent); padding-top: 2px;
+    }
+    .g-tl-body { flex: 1 1 auto; }
+    .g-tl-body strong { display: block; font-size: .86rem; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
+    .g-tl-body p { font-size: .78rem; line-height: 1.6; color: var(--muted); margin: 0; }
+    .g-jump { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+'''
+
+GUIDE_SHELL = '''<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+{{SEO}}
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#FAFAF8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400&display=swap" rel="stylesheet">
+{{GTAG}}
+  <script src="/sip-track.js?v=20261210" defer></script>
+  <style>
+{{STYLE}}
+{{GUIDE_CSS}}
+  </style>
+{{JSONLD}}
+</head>
+<body>
+
+  <div class="page">
+  <header class="site-head">
+    <div class="head-inner">
+      <a class="logo" href="/" aria-label="Seoul in Pocket — home">
+        <span>SEOUL</span> IN POCKET
+      </a>
+      <div class="header-actions">
+        <span class="head-note">{{HEADNOTE}}</span>
+        <button class="lang-badge" id="langBtn" type="button" onclick="toggleGuideLang()" aria-label="Switch language">
+          <span class="lang-label" data-lang-label="en">EN / 中文</span><span class="lang-label" data-lang-label="zh">中文 / EN</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+{{CHIPS}}
+
+  <section class="hero" id="top">
+    <span class="hero-badge">{{BADGE}}</span>
+    <h1>{{H1}}</h1>
+    <p>{{LEDE}}</p>
+    <div class="hero-cta">{{CTA}}</div>
+  </section>
+
+{{MAIN}}
+
+{{FOOTER}}
+  </div>
+
+  <script>
+    (function () {
+      var zh = false;
+      try { zh = localStorage.getItem('sip_lang') === 'zh'; } catch (e) {}
+      function apply() {
+        document.documentElement.setAttribute('data-lang', zh ? 'zh' : 'en');
+        document.querySelectorAll('[data-zh]').forEach(function (el) {
+          var v = el.getAttribute(zh ? 'data-zh' : 'data-en');
+          if (v !== null) el.textContent = v;
+        });
+      }
+      window.toggleGuideLang = function () {
+        zh = !zh;
+        try { localStorage.setItem('sip_lang', zh ? 'zh' : 'en'); } catch (e) {}
+        apply();
+      };
+      apply();
+    })();
+  </script>
+</body>
+</html>
+'''
+
+
+def _fill(tpl, **kw):
+    out = tpl
+    for k, v in kw.items():
+        out = out.replace('{{%s}}' % k, v)
+    return out
+
+
+def _chips(active_href):
+    s = CHIPS_BLOCK.replace('<a class="chip active" href="/" data-chip="all"', '<a class="chip" href="/" data-chip="all"')
+    s = s.replace('<a class="chip" href="%s"' % active_href, '<a class="chip active" href="%s"' % active_href)
+    return s
+
+
+def _jsonld(headline, desc, url):
+    data = {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": headline,
+        "description": desc,
+        "url": url,
+        "mainEntityOfPage": {"@type": "WebPage", "@id": url},
+        "publisher": {"@type": "Organization", "name": "Seoul in Pocket", "url": SITE + "/"},
+        "dateModified": "2026-12-10",
+        "inLanguage": "en",
+    }
+    return '  <script type="application/ld+json">\n  %s\n  </script>' % json.dumps(data, ensure_ascii=False)
+
+
+def _page(seo, headnote, badge, h1, lede, cta, main, chips_active, jsonld):
+    return _fill(
+        GUIDE_SHELL,
+        SEO=seo, GTAG=GTAG_BLOCK, STYLE=STYLE_BLOCK, GUIDE_CSS=GUIDE_CSS, JSONLD=jsonld,
+        HEADNOTE=headnote, CHIPS=_chips(chips_active), BADGE=badge, H1=h1, LEDE=lede, CTA=cta,
+        MAIN=main, FOOTER=FOOTER_BLOCK)
+
+
+def _guide_main(g):
+    url = SITE + '/guides/' + g['slug'] + '/'
+    body = _guide_blocks(g['blocks'])
+    related = ''.join(
+        '      <a class="g-catlink" href="%s">%s <span aria-hidden="true">→</span></a>\n'
+        % (href, _lang(en, zh)) for href, en, zh in g['related'])
+    main = (
+        '  <article class="g-wrap">\n'
+        '  <p class="g-meta">%s</p>\n\n%s\n'
+        '  </article>\n\n'
+        '  <section class="g-end" id="map">\n'
+        '    <div class="g-wrap">\n'
+        '      <div class="g-related">\n'
+        '        <span class="eyebrow">%s</span>\n'
+        '        <h2>%s</h2>\n'
+        '        <div class="g-catlinks">\n%s        </div>\n'
+        '      </div>\n'
+        '%s\n'
+        '      <p class="g-credit">%s</p>\n'
+        '    </div>\n'
+        '  </section>\n'
+    ) % (
+        _lang(g['meta_en'], g['meta_zh']), body,
+        _lang('Keep going', '继续看'),
+        _lang('Other pages for this trip', '这趟旅程的其他页面'),
+        related, MAP_CARD,
+        _lang('Prices on the cards are the partner’s live prices on the day you open them; '
+              'booking links may earn us a commission at no extra cost to you.',
+              '卡片上的价格是你打开当天的合作方实时价格；通过预订链接下单我们可能获得少量佣金，你支付的价格不变。'))
+    seo = seo_block(g['title'], g['desc'], url)
+    badge = _lang(g['badge_en'], g['badge_zh'])
+    h1 = _lang(g['h1_en'], g['h1_zh'])
+    lede = _lang(g['lede_en'], g['lede_zh'])
+    cta = ('<a class="btn-hero btn-hero--solid" href="#picks">%s</a>\n'
+           '      <a class="btn-hero" href="#map">%s</a>'
+           % (_lang('The picks', '相关推荐'), _lang('Free 4K map', '免费 4K 地图')))
+    page = _page(seo, 'Guide %s · Winter 2026' % g['num'], badge, h1, lede, cta, main,
+                 '/guides/%s/' % g['slug'], _jsonld(g['title'], g['desc'], url))
+    d = ROOT / 'guides' / g['slug']
+    d.mkdir(parents=True, exist_ok=True)
+    (d / 'index.html').write_text(page, encoding='utf-8')
+
+
+def build_guides():
+    (ROOT / 'guides').mkdir(exist_ok=True)
+    for g in p2_content.GUIDES:
+        _guide_main(g)
+        print('guides/%s built' % g['slug'])
+
+    it = p2_content.ITINERARY
+    url = SITE + '/itinerary/3-days/'
+    days = []
+    jump = []
+    for i, day in enumerate(it['days'], 1):
+        jump.append('      <a class="g-catlink" href="#day-%d">%s</a>' % (i, _lang(day['label_en'], day['label_zh'])))
+        stops = '\n'.join(
+            '        <li><span class="g-tl-time">%s</span><div class="g-tl-body"><strong>%s</strong>'
+            '<p>%s</p></div></li>' % (time, _lang(t_en, t_zh), _lang(d_en, d_zh))
+            for time, t_en, d_en, t_zh, d_zh in day['stops'])
+        days.append(
+            '  <section class="g-day" id="day-%d">\n'
+            '    <span class="g-day-label">%s</span>\n'
+            '    <h2>%s</h2>\n'
+            '    <p class="g-day-sub">%s</p>\n'
+            '    <div class="g-callout"><p>%s</p></div>\n'
+            '    <ol class="g-tl">\n%s\n    </ol>\n%s'
+            '  </section>\n' % (
+                i, _lang(day['label_en'], day['label_zh']),
+                _lang(day['title_en'], day['title_zh']),
+                _lang(day['sub_en'], day['sub_zh']),
+                _lang(day['note_en'], day['note_zh']),
+                stops,
+                _cards_block(day['items'], day['picks_en'], day['picks_zh'])))
+
+    stay = _cards_block(it['stay_items'], it['stay_en'], it['stay_zh'])
+    main = (
+        '  <article class="g-wrap">\n'
+        '  <p class="g-meta">%s</p>\n'
+        '  <p>%s</p>\n'
+        '  <div class="g-jump">\n%s\n      <a class="g-catlink" href="#sleep">%s</a>\n  </div>\n\n'
+        '%s\n\n'
+        '  </article>\n\n'
+        '  <section class="g-end">\n'
+        '    <div class="g-wrap">\n'
+        '      <div class="g-related">\n'
+        '        <span class="eyebrow">%s</span>\n'
+        '        <h2 id="sleep">%s</h2>\n'
+        '        <p>%s</p>\n'
+        '        <div class="g-catlinks">%s</div>\n'
+        '      </div>\n'
+        '%s\n'
+        '      <p class="g-credit">%s</p>\n'
+        '    </div>\n'
+        '  </section>\n'
+    ) % (
+        _lang(it['meta_en'], it['meta_zh']),
+        _lang('Run it as written if your first full day is Wednesday to Sunday. On a Monday, start with Day 2; '
+              'on a Tuesday, Day 1 loses Gyeongbokgung but keeps Changdeokgung.',
+              '如果第一天完整日是周三到周日，就照这个顺序走。第一天是周一，先从第 2 天开始；'
+              '是周二，第 1 天去掉景福宫、改去昌德宫。'),
+        '\n'.join(jump), _lang('Where to sleep', '住哪里'),
+        '\n'.join(days),
+        _lang('Keep going', '继续看'),
+        _lang(it['stay_en'], it['stay_zh']),
+        _lang(it['stay_note_en'], it['stay_note_zh']),
+        ''.join('      <a class="g-catlink" href="%s">%s <span aria-hidden="true">→</span></a>\n'
+                % (href, _lang(en, zh)) for href, en, zh in it['related']),
+        stay,
+        _lang('Let’s see what you find—send us the good ones on Instagram @seoulinpocket.',
+              '发现了好地方，就在 Instagram @seoulinpocket 告诉我们。'))
+    seo = seo_block(it['title'], it['desc'], url)
+    cta = ('<a class="btn-hero btn-hero--solid" href="#day-1">%s</a>\n'
+           '      <a class="btn-hero" href="#sleep">%s</a>'
+           % (_lang('Start with Day 1', '从第 1 天开始'), _lang('Where to sleep', '住哪里')))
+    page = _page(seo, 'Itinerary · 3 days', _lang(it['badge_en'], it['badge_zh']),
+                 _lang(it['h1_en'], it['h1_zh']), _lang(it['lede_en'], it['lede_zh']), cta, main,
+                 '/itinerary/3-days/', _jsonld(it['title'], it['desc'], url))
+    d = ROOT / 'itinerary' / '3-days'
+    d.mkdir(parents=True, exist_ok=True)
+    (d / 'index.html').write_text(page, encoding='utf-8')
+    print('itinerary/3-days built')
+
+
+def build_guides_index():
+    url = SITE + '/guides/'
+    rows = []
+    for g in p2_content.GUIDES:
+        rows.append(
+            '  <a class="g-row" href="/guides/%s/">\n'
+            '    <span class="g-row-num">%s</span>\n'
+            '    <span class="g-row-body"><span class="g-row-title">%s</span>'
+            '<span class="g-row-sub">%s</span></span>\n'
+            '    <span class="g-row-arrow" aria-hidden="true">→</span>\n'
+            '  </a>' % (g['slug'], g['num'], _lang(g['nav_en'], g['nav_zh']),
+                        _lang(g['blurb_en'], g['blurb_zh'])))
+    it = p2_content.ITINERARY
+    rows.append(
+        '  <a class="g-row" href="/itinerary/3-days/">\n'
+        '    <span class="g-row-num">05</span>\n'
+        '    <span class="g-row-body"><span class="g-row-title">%s</span>'
+        '<span class="g-row-sub">%s</span></span>\n'
+        '    <span class="g-row-arrow" aria-hidden="true">→</span>\n'
+        '  </a>' % (_lang('The 3-day plan', '三日路线'), _lang(it['blurb_en'], it['blurb_zh'])))
+
+    title = 'Seoul guides — tax refund, airport money, palaces, last trains | Seoul in Pocket'
+    desc = ('Four long answers for a Seoul trip: the tax refund limits, money and transit cards at Incheon '
+            'Airport, which palace closes on which day, and how to get home after the last train.')
+    main = (
+        '  <article class="g-wrap">\n'
+        '  <p class="g-meta">%s</p>\n'
+        '  <p>%s</p>\n'
+        '  <div class="g-list">\n%s\n  </div>\n'
+        '  </article>\n\n'
+        '  <section class="g-end" id="map">\n'
+        '    <div class="g-wrap">\n'
+        '      <div class="g-related">\n'
+        '        <span class="eyebrow">%s</span>\n'
+        '        <h2>%s</h2>\n'
+        '        <div class="g-catlinks">\n'
+        '          <a class="g-catlink" href="/map/">%s <span aria-hidden="true">→</span></a>\n'
+        '          <a class="g-catlink" href="/tickets/">%s <span aria-hidden="true">→</span></a>\n'
+        '        </div>\n'
+        '      </div>\n'
+        '%s\n'
+        '    </div>\n'
+        '  </section>\n'
+    ) % (
+        _lang('Checked 10 December 2026', '核对日期：2026 年 12 月 10 日'),
+        _lang('The questions that cost people money or a wasted morning, written out once and kept current. '
+              'Prices and opening hours are checked against the official source, not another blog.',
+              '我们把最容易让人破财、或白跑一个上午的问题写清楚，只写一次、持续更新。价格与开放时间都对照官方来源，而不是抄别的博客。'),
+        '\n'.join(rows),
+        _lang('Before you fly', '出发前'),
+        _lang('The map and the tickets', '地图与门票'),
+        _lang('Free 4K map', '免费 4K 地图'), _lang('Tickets & tours', '门票与一日游'),
+        MAP_CARD)
+    seo = seo_block(title, desc, url)
+    cta = ('<a class="btn-hero btn-hero--solid" href="/guides/tax-refund/">%s</a>\n'
+           '      <a class="btn-hero" href="/itinerary/3-days/">%s</a>'
+           % (_lang('Start with tax refund', '先看退税'), _lang('The 3-day plan', '三日路线')))
+    page = _page(seo, 'Guides · Winter 2026',
+                 _lang('Guides · Seoul in Pocket', '攻略 · Seoul in Pocket'),
+                 _lang('The long answers, <em>in one place</em>.', '长答案，<em>都在这里</em>。'),
+                 _lang('Four guides and a three-day plan. Each one is the answer we end up sending a friend, '
+                       'with the booking for whatever it mentions.',
+                       '四篇攻略加一份三日行程。每一篇都是我们会发给朋友的那种答案，并附上文中提到的预订。'),
+                 cta, main, '/guides/', _jsonld(title, desc, url))
+    (ROOT / 'guides' / 'index.html').write_text(page, encoding='utf-8')
+    print('guides index built')
 
 
 if __name__ == '__main__':
@@ -409,5 +930,9 @@ if __name__ == '__main__':
     build_legal('about', 'About Seoul in Pocket — who makes this list', 'Who makes the Seoul in Pocket list, how the hundred picks are chosen, how often it is updated and how the site makes money.', ABOUT_BODY)
     build_legal('privacy', 'Privacy policy — Seoul in Pocket', 'What Seoul in Pocket collects: Google Analytics, the newsletter box, partner cookies and how to opt out.', PRIVACY_BODY)
     print('about + privacy built')
+    build_guides()
+    build_guides_index()
+    if MISSING_CARDS:
+        print('WARNING: cards not found in index.html — ' + '; '.join(MISSING_CARDS))
     build_sitemap()
     print('sitemap written')
