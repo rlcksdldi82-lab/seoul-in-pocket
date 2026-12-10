@@ -95,9 +95,9 @@ TAX_REFUND = dict(
                '退税公司会收一点手续费，所以你实际拿到大约 6,000–7,500 韩元。按小票金额的 5–8% 估算，'
                '把它当作折扣，而不是意外之财。'},
         {'t': 'h2', 'en': 'At the airport: the order matters', 'zh': '机场退税：顺序很重要'},
-        {'t': 'p', 'en': 'Incheon has refund kiosks in the departure hall before security and smaller counters after it. '
+        {'t': 'p', 'en': 'Incheon’s refund desks and kiosks are in the departure hall on level 3, before security. '
                           'The mistake people make is checking a bag that holds the goods and then being asked to show them.',
-         'zh': '仁川机场在安检前的出发大厅设有退税机，安检后也有小柜台。最常见的失误是：把装着商品的行李先托运了，'
+         'zh': '仁川机场的退税柜台和退税机在 3 楼出发大厅、安检之前。最常见的失误是：把装着商品的行李先托运了，'
                '结果被要求出示商品。'},
         {'t': 'steps',
          'en': ['Arrive three hours early if any single receipt is ₩1,000,000 or more — those need a customs stamp.',
@@ -490,8 +490,8 @@ ITINERARY = dict(
                  '午餐：土俗村参鸡汤', '人参鸡汤，约 2 万韩元，队伍走得很快。'),
                 ('14:00', 'Changdeokgung + Secret Garden', 'English garden tour at 14:30 in December — book six days ahead.',
                  '昌德宫 + 后苑', '12 月英语后苑导览 14:30 —— 提前六天预约。'),
-                ('16:30', 'Tea in a hanok: Korea House Kohojae', 'Sit on the floor, one pot, no rush. Last entry around 18:00.',
-                 '韩屋茶：Korea House Kohojae', '席地而坐，一壶茶，不赶时间。最后入场约 18:00。'),
+                ('16:30', 'Tea in a hanok: Korea House Kohojae', 'One pot of tea in a hanok room, no rush. Last entry around 18:00.',
+                 '韩屋茶：Korea House Kohojae', '在韩屋里喝一壶茶，不赶时间。最后入场约 18:00。'),
                 ('18:00', 'Cheonggyecheon stream walk', 'Lit after dark, 20 minutes to Myeongdong.',
                  '清溪川散步', '天黑后亮灯，走 20 分钟到明洞。'),
                 ('19:00', 'Dinner: Korean fried chicken', 'BHC or Puradak deliver to hotels; eat in Myeongdong if you want the noise.',
@@ -515,16 +515,16 @@ ITINERARY = dict(
             note_en='Every stop on this day is indoors or covered, which makes it the right day for rain or a hangover.',
             note_zh='这一天几乎都在室内或有遮挡，下雨或宿醉的日子就排它。',
             stops=[
-                ('09:30', 'K-pop dance class in Gangnam', 'One hour, video included, no experience needed — the class is in English.',
-                 '江南 K-pop 舞蹈课', '一小时，含视频，零基础可上 —— 课程用英语。'),
+                ('09:30', 'K-pop dance class in Gangnam', 'A class with a video at the end; no experience needed, and the teachers work in English.',
+                 '江南 K-pop 舞蹈课', '下课后会拿到视频；零基础可上，老师用英语带课。'),
                 ('12:00', 'Lunch around Samseong', 'Department-store basements are the safest bet for a group with different tastes.',
                  '三成一带午餐', '口味不一时，百货地下美食层最稳妥。'),
                 ('14:00', 'COEX Aquarium', 'Two hours underground, good for a cold or rainy afternoon.',
                  'COEX 水族馆', '地下两小时，冷天雨天的好选择。'),
                 ('16:00', 'Starfield Library & Bongeunsa', 'The library for the photo, the temple across the road for the quiet.',
                  '星空图书馆与奉恩寺', '图书馆拍照，马路对面的寺庙安静。'),
-                ('17:30', 'Seoul Sky, Lotte World Tower', 'Sunset in December is about 17:20 — go up at 16:40 to catch both light and night.',
-                 '乐天世界塔 Seoul Sky', '12 月日落约 17:20 —— 16:40 上去，白天和夜景都能看到。'),
+                ('17:30', 'Seoul Sky, Lotte World Tower', 'Sunset in December is about 17:15 — go up at 16:40 to catch both light and night.',
+                 '乐天世界塔 Seoul Sky', '12 月日落约 17:15 —— 16:40 上去，白天和夜景都能看到。'),
                 ('19:30', 'Dinner in Jamsil', 'Then walk Seokchon Lake, ten minutes from the tower.',
                  '蚕室晚餐', '饭后绕石村湖走一圈，离塔十分钟。'),
                 ('21:00', 'Han River park', 'Convenience-store ramen by the water is a Seoul ritual, not a compromise.',
@@ -544,8 +544,8 @@ ITINERARY = dict(
             note_en='Leave the last afternoon light for Seongsu’s brick alleys; the cafés there close around 21:00.',
             note_zh='把下午最后的光留给圣水的红砖小巷；那里的咖啡店大约 21:00 关门。',
             stops=[
-                ('10:00', 'Hair or personal colour in Hongdae', 'Two hours, appointment only; English-speaking desks on most streets.',
-                 '弘大做头发或个人色彩', '两小时，需预约；多数店有英语服务台。'),
+                ('10:00', 'Hair or personal colour in Hongdae', 'About two hours, appointment only; English-speaking desks on most streets.',
+                 '弘大做头发或个人色彩', '大约两小时，需预约；多数店有英语服务台。'),
                 ('12:30', 'Brunch in Yeonnam-dong', 'The alley behind Hongdae station, where the queues are for a reason.',
                  '延南洞早午餐', '弘大站后的小巷，排队的店都有理由。'),
                 ('14:00', 'Seongsu: perfume class', 'Make a 30 ml bottle, take it home, 90 minutes.',

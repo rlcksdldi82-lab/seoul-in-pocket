@@ -25,6 +25,7 @@
   <!-- SEO:END -->
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#FAFAF8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400&display=swap" rel="stylesheet">
@@ -1887,6 +1888,7 @@
     .chips-wrapper {
       gap: 15px;
       scroll-snap-type: x proximity;
+      scroll-padding-inline: var(--pad);
       -webkit-mask-image: linear-gradient(to right, #000 86%, transparent 100%);
       mask-image: linear-gradient(to right, #000 86%, transparent 100%);
     }
@@ -2252,7 +2254,7 @@
         <li><span class="g-tl-time">11:30</span><div class="g-tl-body"><strong><span class="lang-en">Bukchon Hanok Village</span><span class="lang-zh">北村韩屋村</span></strong><p><span class="lang-en">Uphill lanes of 100-year-old houses; keep your voice down, people live here.</span><span class="lang-zh">百年老屋的上坡小巷；请小声，这里仍有人住。</span></p></div></li>
         <li><span class="g-tl-time">12:30</span><div class="g-tl-body"><strong><span class="lang-en">Lunch: samgyetang at Tosokchon</span><span class="lang-zh">午餐：土俗村参鸡汤</span></strong><p><span class="lang-en">Ginseng chicken soup, ₩20,000-ish, queue moves fast.</span><span class="lang-zh">人参鸡汤，约 2 万韩元，队伍走得很快。</span></p></div></li>
         <li><span class="g-tl-time">14:00</span><div class="g-tl-body"><strong><span class="lang-en">Changdeokgung + Secret Garden</span><span class="lang-zh">昌德宫 + 后苑</span></strong><p><span class="lang-en">English garden tour at 14:30 in December — book six days ahead.</span><span class="lang-zh">12 月英语后苑导览 14:30 —— 提前六天预约。</span></p></div></li>
-        <li><span class="g-tl-time">16:30</span><div class="g-tl-body"><strong><span class="lang-en">Tea in a hanok: Korea House Kohojae</span><span class="lang-zh">韩屋茶：Korea House Kohojae</span></strong><p><span class="lang-en">Sit on the floor, one pot, no rush. Last entry around 18:00.</span><span class="lang-zh">席地而坐，一壶茶，不赶时间。最后入场约 18:00。</span></p></div></li>
+        <li><span class="g-tl-time">16:30</span><div class="g-tl-body"><strong><span class="lang-en">Tea in a hanok: Korea House Kohojae</span><span class="lang-zh">韩屋茶：Korea House Kohojae</span></strong><p><span class="lang-en">One pot of tea in a hanok room, no rush. Last entry around 18:00.</span><span class="lang-zh">在韩屋里喝一壶茶，不赶时间。最后入场约 18:00。</span></p></div></li>
         <li><span class="g-tl-time">18:00</span><div class="g-tl-body"><strong><span class="lang-en">Cheonggyecheon stream walk</span><span class="lang-zh">清溪川散步</span></strong><p><span class="lang-en">Lit after dark, 20 minutes to Myeongdong.</span><span class="lang-zh">天黑后亮灯，走 20 分钟到明洞。</span></p></div></li>
         <li><span class="g-tl-time">19:00</span><div class="g-tl-body"><strong><span class="lang-en">Dinner: Korean fried chicken</span><span class="lang-zh">晚餐：韩式炸鸡</span></strong><p><span class="lang-en">BHC or Puradak deliver to hotels; eat in Myeongdong if you want the noise.</span><span class="lang-zh">BHC 或 Puradak 可送到酒店；想热闹就在明洞吃。</span></p></div></li>
         <li><span class="g-tl-time">21:00</span><div class="g-tl-body"><strong><span class="lang-en">Deoksugung night walk</span><span class="lang-zh">德寿宫夜游</span></strong><p><span class="lang-en">Open until 21:00 all year — the only palace you can see after dinner.</span><span class="lang-zh">全年开到 21:00 —— 唯一能在晚饭后进的宫殿。</span></p></div></li>
@@ -2436,11 +2438,11 @@
     <p class="g-day-sub"><span class="lang-en">Gangnam · 09:30–22:00 · Line 2 to Samseong, Line 2/8 to Jamsil</span><span class="lang-zh">江南 · 09:30–22:00 · 2 号线到三成，2/8 号线到蚕室</span></p>
     <div class="g-callout"><p><span class="lang-en">Every stop on this day is indoors or covered, which makes it the right day for rain or a hangover.</span><span class="lang-zh">这一天几乎都在室内或有遮挡，下雨或宿醉的日子就排它。</span></p></div>
     <ol class="g-tl">
-        <li><span class="g-tl-time">09:30</span><div class="g-tl-body"><strong><span class="lang-en">K-pop dance class in Gangnam</span><span class="lang-zh">江南 K-pop 舞蹈课</span></strong><p><span class="lang-en">One hour, video included, no experience needed — the class is in English.</span><span class="lang-zh">一小时，含视频，零基础可上 —— 课程用英语。</span></p></div></li>
+        <li><span class="g-tl-time">09:30</span><div class="g-tl-body"><strong><span class="lang-en">K-pop dance class in Gangnam</span><span class="lang-zh">江南 K-pop 舞蹈课</span></strong><p><span class="lang-en">A class with a video at the end; no experience needed, and the teachers work in English.</span><span class="lang-zh">下课后会拿到视频；零基础可上，老师用英语带课。</span></p></div></li>
         <li><span class="g-tl-time">12:00</span><div class="g-tl-body"><strong><span class="lang-en">Lunch around Samseong</span><span class="lang-zh">三成一带午餐</span></strong><p><span class="lang-en">Department-store basements are the safest bet for a group with different tastes.</span><span class="lang-zh">口味不一时，百货地下美食层最稳妥。</span></p></div></li>
         <li><span class="g-tl-time">14:00</span><div class="g-tl-body"><strong><span class="lang-en">COEX Aquarium</span><span class="lang-zh">COEX 水族馆</span></strong><p><span class="lang-en">Two hours underground, good for a cold or rainy afternoon.</span><span class="lang-zh">地下两小时，冷天雨天的好选择。</span></p></div></li>
         <li><span class="g-tl-time">16:00</span><div class="g-tl-body"><strong><span class="lang-en">Starfield Library & Bongeunsa</span><span class="lang-zh">星空图书馆与奉恩寺</span></strong><p><span class="lang-en">The library for the photo, the temple across the road for the quiet.</span><span class="lang-zh">图书馆拍照，马路对面的寺庙安静。</span></p></div></li>
-        <li><span class="g-tl-time">17:30</span><div class="g-tl-body"><strong><span class="lang-en">Seoul Sky, Lotte World Tower</span><span class="lang-zh">乐天世界塔 Seoul Sky</span></strong><p><span class="lang-en">Sunset in December is about 17:20 — go up at 16:40 to catch both light and night.</span><span class="lang-zh">12 月日落约 17:20 —— 16:40 上去，白天和夜景都能看到。</span></p></div></li>
+        <li><span class="g-tl-time">17:30</span><div class="g-tl-body"><strong><span class="lang-en">Seoul Sky, Lotte World Tower</span><span class="lang-zh">乐天世界塔 Seoul Sky</span></strong><p><span class="lang-en">Sunset in December is about 17:15 — go up at 16:40 to catch both light and night.</span><span class="lang-zh">12 月日落约 17:15 —— 16:40 上去，白天和夜景都能看到。</span></p></div></li>
         <li><span class="g-tl-time">19:30</span><div class="g-tl-body"><strong><span class="lang-en">Dinner in Jamsil</span><span class="lang-zh">蚕室晚餐</span></strong><p><span class="lang-en">Then walk Seokchon Lake, ten minutes from the tower.</span><span class="lang-zh">饭后绕石村湖走一圈，离塔十分钟。</span></p></div></li>
         <li><span class="g-tl-time">21:00</span><div class="g-tl-body"><strong><span class="lang-en">Han River park</span><span class="lang-zh">汉江公园</span></strong><p><span class="lang-en">Convenience-store ramen by the water is a Seoul ritual, not a compromise.</span><span class="lang-zh">在江边吃便利店拉面是首尔仪式，不是将就。</span></p></div></li>
     </ol>
@@ -2566,7 +2568,7 @@
     <p class="g-day-sub"><span class="lang-en">Hongdae–Seongsu–Dongdaemun · 10:00–22:30 · Line 2 to Hongdae, Line 2 to Seongsu</span><span class="lang-zh">弘大–圣水–东大门 · 10:00–22:30 · 2 号线到弘大，2 号线到圣水</span></p>
     <div class="g-callout"><p><span class="lang-en">Leave the last afternoon light for Seongsu’s brick alleys; the cafés there close around 21:00.</span><span class="lang-zh">把下午最后的光留给圣水的红砖小巷；那里的咖啡店大约 21:00 关门。</span></p></div>
     <ol class="g-tl">
-        <li><span class="g-tl-time">10:00</span><div class="g-tl-body"><strong><span class="lang-en">Hair or personal colour in Hongdae</span><span class="lang-zh">弘大做头发或个人色彩</span></strong><p><span class="lang-en">Two hours, appointment only; English-speaking desks on most streets.</span><span class="lang-zh">两小时，需预约；多数店有英语服务台。</span></p></div></li>
+        <li><span class="g-tl-time">10:00</span><div class="g-tl-body"><strong><span class="lang-en">Hair or personal colour in Hongdae</span><span class="lang-zh">弘大做头发或个人色彩</span></strong><p><span class="lang-en">About two hours, appointment only; English-speaking desks on most streets.</span><span class="lang-zh">大约两小时，需预约；多数店有英语服务台。</span></p></div></li>
         <li><span class="g-tl-time">12:30</span><div class="g-tl-body"><strong><span class="lang-en">Brunch in Yeonnam-dong</span><span class="lang-zh">延南洞早午餐</span></strong><p><span class="lang-en">The alley behind Hongdae station, where the queues are for a reason.</span><span class="lang-zh">弘大站后的小巷，排队的店都有理由。</span></p></div></li>
         <li><span class="g-tl-time">14:00</span><div class="g-tl-body"><strong><span class="lang-en">Seongsu: perfume class</span><span class="lang-zh">圣水：调香课</span></strong><p><span class="lang-en">Make a 30 ml bottle, take it home, 90 minutes.</span><span class="lang-zh">调一瓶 30 毫升香水带走，90 分钟。</span></p></div></li>
         <li><span class="g-tl-time">16:00</span><div class="g-tl-body"><strong><span class="lang-en">Seongsu cafés and brick alleys</span><span class="lang-zh">圣水咖啡与红砖巷</span></strong><p><span class="lang-en">WHIPPED HOUSE for the cake, then walk the old shoe-factory streets.</span><span class="lang-zh">WHIPPED HOUSE 吃蛋糕，再逛旧鞋厂街区。</span></p></div></li>
@@ -2911,6 +2913,7 @@
       try { zh = localStorage.getItem('sip_lang') === 'zh'; } catch (e) {}
       function apply() {
         document.documentElement.setAttribute('data-lang', zh ? 'zh' : 'en');
+        document.documentElement.setAttribute('lang', zh ? 'zh-Hans' : 'en');
         document.querySelectorAll('[data-zh]').forEach(function (el) {
           var v = el.getAttribute(zh ? 'data-zh' : 'data-en');
           if (v !== null) el.textContent = v;

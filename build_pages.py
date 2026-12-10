@@ -257,6 +257,7 @@ LEGAL_SHELL = '''<!DOCTYPE html>
   <link rel="canonical" href="{url}">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#FAFAF8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400&display=swap" rel="stylesheet">
@@ -628,6 +629,7 @@ GUIDE_SHELL = '''<!DOCTYPE html>
 {{SEO}}
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#FAFAF8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400&display=swap" rel="stylesheet">
@@ -676,6 +678,7 @@ GUIDE_SHELL = '''<!DOCTYPE html>
       try { zh = localStorage.getItem('sip_lang') === 'zh'; } catch (e) {}
       function apply() {
         document.documentElement.setAttribute('data-lang', zh ? 'zh' : 'en');
+        document.documentElement.setAttribute('lang', zh ? 'zh-Hans' : 'en');
         document.querySelectorAll('[data-zh]').forEach(function (el) {
           var v = el.getAttribute(zh ? 'data-zh' : 'data-en');
           if (v !== null) el.textContent = v;

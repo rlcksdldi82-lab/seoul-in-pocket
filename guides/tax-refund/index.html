@@ -25,6 +25,7 @@
   <!-- SEO:END -->
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#FAFAF8">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400&display=swap" rel="stylesheet">
@@ -1887,6 +1888,7 @@
     .chips-wrapper {
       gap: 15px;
       scroll-snap-type: x proximity;
+      scroll-padding-inline: var(--pad);
       -webkit-mask-image: linear-gradient(to right, #000 86%, transparent 100%);
       mask-image: linear-gradient(to right, #000 86%, transparent 100%);
     }
@@ -2274,7 +2276,7 @@
 
   <h2><span class="lang-en">At the airport: the order matters</span><span class="lang-zh">机场退税：顺序很重要</span></h2>
 
-  <p><span class="lang-en">Incheon has refund kiosks in the departure hall before security and smaller counters after it. The mistake people make is checking a bag that holds the goods and then being asked to show them.</span><span class="lang-zh">仁川机场在安检前的出发大厅设有退税机，安检后也有小柜台。最常见的失误是：把装着商品的行李先托运了，结果被要求出示商品。</span></p>
+  <p><span class="lang-en">Incheon’s refund desks and kiosks are in the departure hall on level 3, before security. The mistake people make is checking a bag that holds the goods and then being asked to show them.</span><span class="lang-zh">仁川机场的退税柜台和退税机在 3 楼出发大厅、安检之前。最常见的失误是：把装着商品的行李先托运了，结果被要求出示商品。</span></p>
 
   <ol class="g-steps">
     <li><span class="lang-en">Arrive three hours early if any single receipt is ₩1,000,000 or more — those need a customs stamp.</span><span class="lang-zh">如果有一张 100 万韩元以上的小票，请提前 3 小时到机场 —— 这种需要海关盖章。</span></li>
@@ -2471,6 +2473,7 @@
       try { zh = localStorage.getItem('sip_lang') === 'zh'; } catch (e) {}
       function apply() {
         document.documentElement.setAttribute('data-lang', zh ? 'zh' : 'en');
+        document.documentElement.setAttribute('lang', zh ? 'zh-Hans' : 'en');
         document.querySelectorAll('[data-zh]').forEach(function (el) {
           var v = el.getAttribute(zh ? 'data-zh' : 'data-en');
           if (v !== null) el.textContent = v;
