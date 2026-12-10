@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+shots.py
+shot_el.py
+revert_check.py

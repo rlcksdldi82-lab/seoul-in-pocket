@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en">
+<html lang="en" data-lang="en" data-season="holiday">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -58,6 +58,9 @@
     /* ==========================================================================
        Seoul in Pocket — editorial stylesheet
        White paper, deep charcoal ink, one accent (Seoul red).
+       The seasonal layer at the end of this file (data-season="holiday", set on
+       the html element) re-points the palette for December; remove that attribute
+       to return to the base editorial tone.
        Layout: 1 column on phones, 2 columns from 768px, 3 columns from 1200px.
        ========================================================================== */
     :root {
@@ -71,6 +74,8 @@
       --surface: #FFFFFF;
       --accent: #B93B2C;
       --accent-soft: #F5E8E4;
+      /* solid fill for buttons and the dark bands; the theme may re-point it */
+      --solid: var(--ink);
       --font-serif: 'Instrument Serif', 'Noto Serif KR', Georgia, 'Times New Roman', serif;
       --font-sans: 'Plus Jakarta Sans', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
@@ -201,7 +206,7 @@
     }
     @media (min-width: 768px) { .bgm-btn { width: 36px; height: 36px; } }
     .bgm-btn:hover { border-color: var(--ink); }
-    .bgm-btn.playing { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .bgm-btn.playing { background: var(--solid); border-color: var(--ink); color: #fff; }
     .bgm-btn.playing .bgm-icon {
       display: inline-block;
       animation: pulseNote 1.1s infinite alternate ease-in-out;
@@ -618,7 +623,7 @@
     }
     .btn-book {
       flex: 0 0 auto;
-      background: var(--ink);
+      background: var(--solid);
       color: #fff;
       border: 1px solid var(--ink);
       border-radius: 3px;
@@ -922,10 +927,10 @@
       white-space: nowrap;
       transition: background .18s ease, color .18s ease;
     }
-    .btn-map-dl.dl-en { background: var(--ink); color: #fff; }
+    .btn-map-dl.dl-en { background: var(--solid); color: #fff; }
     .btn-map-dl.dl-en:hover { background: var(--accent); }
     .btn-map-dl.dl-zh { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
-    .btn-map-dl.dl-zh:hover { background: var(--ink); color: #fff; }
+    .btn-map-dl.dl-zh:hover { background: var(--solid); color: #fff; }
     @media (min-width: 768px) {
       .tool-map { padding: 11px var(--pad); }
       .tool-map-title { font-size: 1.2rem; }
@@ -973,7 +978,7 @@
       padding: 8px 11px;
       border: 1px solid var(--ink);
       border-radius: 3px;
-      background: var(--ink);
+      background: var(--solid);
       color: #fff;
       font-size: .56rem;
       font-weight: 600;
@@ -1145,7 +1150,7 @@
       letter-spacing: .1em;
       text-transform: uppercase;
       color: #fff;
-      background: var(--ink);
+      background: var(--solid);
       border: 0;
       border-radius: 2px;
       padding: 6px 9px;
@@ -1248,7 +1253,7 @@
       touch-action: manipulation;
       transition: background .18s ease, color .18s ease;
     }
-    .phrase-lang-btn.is-on { background: var(--ink); color: #fff; }
+    .phrase-lang-btn.is-on { background: var(--solid); color: #fff; }
     .phrase-stage {
       flex: 1 1 auto;
       display: flex;
@@ -1337,7 +1342,7 @@
       padding: 8px 11px;
       border: 1px solid var(--ink);
       border-radius: 3px;
-      background: var(--ink);
+      background: var(--solid);
       color: #fff;
       font-family: inherit;
       font-size: .56rem;
@@ -1448,7 +1453,7 @@
       touch-action: manipulation;
       transition: background .18s ease, border-color .18s ease, color .18s ease;
     }
-    .cp-cta:first-child { background: var(--ink); color: #fff; }
+    .cp-cta:first-child { background: var(--solid); color: #fff; }
     .cp-cta:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
     .cp-hint {
       margin-top: 10px;
@@ -1485,7 +1490,7 @@
     /* ── Partner band ───────────────────────────────────────────────────── */
     .partner-banner {
       margin-top: 48px;
-      background: var(--ink);
+      background: var(--solid);
       color: #fff;
       padding: 40px var(--pad);
     }
@@ -1537,7 +1542,7 @@
 
     /* ── Footer ─────────────────────────────────────────────────────────── */
     .site-footer {
-      background: var(--ink);
+      background: var(--solid);
       color: #fff;
       padding: 0 var(--pad) 42px;
       border-top: 1px solid rgba(255, 255, 255, .12);
@@ -1638,7 +1643,7 @@
     .social-btn:hover { color: var(--accent); }
     .btn-vip {
       flex: 0 0 auto;
-      background: var(--ink);
+      background: var(--solid);
       color: #fff;
       border: 1px solid var(--ink);
       border-radius: 3px;
@@ -1771,14 +1776,14 @@
       touch-action: manipulation;
       transition: background .18s ease, color .18s ease;
     }
-    .btn-copy:hover { background: var(--ink); color: #fff; }
+    .btn-copy:hover { background: var(--solid); color: #fff; }
     .btn-redirect {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       width: 100%;
-      background: var(--ink);
+      background: var(--solid);
       color: #fff;
       border: 1px solid var(--ink);
       border-radius: 3px;
@@ -1830,7 +1835,7 @@
       top: 72px;
       left: 50%;
       transform: translateX(-50%) translateY(-24px);
-      background: var(--ink);
+      background: var(--solid);
       color: #fff;
       font-size: .72rem;
       font-weight: 500;
@@ -1866,7 +1871,7 @@
       transition: background .18s ease, color .18s ease, border-color .18s ease;
     }
     .btn-hero:hover { border-color: var(--accent); color: var(--accent); }
-    .btn-hero--solid { background: var(--ink); color: #fff; }
+    .btn-hero--solid { background: var(--solid); color: #fff; }
     .btn-hero--solid:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
 
     .quick-stats {
@@ -1934,7 +1939,7 @@
       padding: 6px 11px; font-family: inherit; font-size: .63rem; font-weight: 600;
       letter-spacing: .02em; color: var(--muted); cursor: pointer; white-space: nowrap;
     }
-    .hub-pill.is-on { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .hub-pill.is-on { background: var(--solid); border-color: var(--ink); color: #fff; }
     .lc-meta { display: flex; flex-direction: column; gap: 3px; margin-top: 8px; }
     .lc-count { font-size: .6rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); }
     .aff-note { font-size: .61rem; line-height: 1.4; color: var(--muted); }
@@ -1991,13 +1996,13 @@
     .tm-actions { display: flex; flex-wrap: wrap; gap: 6px; }
     .btn-tool {
       display: inline-flex; align-items: center; justify-content: center; min-height: 34px;
-      padding: 0 11px; border: 1px solid var(--ink); border-radius: 3px; background: var(--ink);
+      padding: 0 11px; border: 1px solid var(--ink); border-radius: 3px; background: var(--solid);
       color: #fff; font-size: .57rem; font-weight: 700; letter-spacing: .06em;
       text-transform: uppercase; text-decoration: none;
     }
     .btn-tool:hover { background: var(--accent); border-color: var(--accent); }
     .btn-tool--line { background: transparent; color: var(--ink); }
-    .btn-tool--line:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .btn-tool--line:hover { background: var(--solid); color: #fff; border-color: var(--ink); }
     @media (min-width: 768px) {
       .tool-mapcard { flex-direction: row; align-items: center; justify-content: space-between; padding: 18px; }
       .tm-actions { flex: 0 0 auto; }
@@ -2032,7 +2037,7 @@
       font-family: inherit; font-size: .65rem; font-weight: 700; letter-spacing: .1em;
       text-transform: uppercase; cursor: pointer;
     }
-    .btn-more:hover { background: var(--ink); color: #fff; }
+    .btn-more:hover { background: var(--solid); color: #fff; }
     .btn-more[hidden] { display: none; }
     .empty-state { grid-column: 1 / -1; padding: 26px 0 34px; text-align: center; color: var(--muted); font-size: .84rem; line-height: 1.6; }
 
@@ -2064,6 +2069,104 @@
     .prose ul { padding-left: 18px; margin-bottom: 12px; }
     .prose a { color: var(--accent); }
     .prose .updated { font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); margin-bottom: 22px; }
+
+    /* ══════════════════════════════════════════════════════════════════════
+       HOLIDAY SKIN — December 2026
+
+       The whole season sits on one attribute, data-season="holiday" on the html
+       element, written once — in index.html. build_pages.py copies that opening tag into
+       every generated page (categories, map, about, privacy, guides, itinerary),
+       so in January you delete the attribute there (or write
+       data-season="editorial") and every rule below stops matching at once —
+       palette, solid fills, masthead line, all of it. Nothing is left behind and
+       nothing else needs editing.
+
+       What it is: warm paper, ink text, deep forest where the site used to be
+       black, burgundy as the one accent, gold only as hairlines and one small
+       masthead rule. No new fonts, no particle or snow effects, no layout,
+       size or spacing change — so the 393px first screen and every link behave
+       exactly as before.
+       ══════════════════════════════════════════════════════════════════════ */
+    html[data-season="holiday"] {
+      --bg: #FAF8F1;                 /* warm paper */
+      --line: #E2DDD0;
+      --line-soft: #EDE9DD;
+      --muted: #67645B;
+      --faint: #97938A;
+      --accent: #8B1E2B;             /* burgundy replaces Seoul red */
+      --accent-soft: #F5E7E3;
+      --solid: #133A2C;              /* deep forest replaces the black fill */
+      --holly: #133A2C;
+      --gold: #B8860B;
+      --gold-bright: #CBA24A;
+      --gold-line: rgba(184, 134, 11, .45);
+    }
+
+    /* Masthead: a 2px rule in forest, gold and burgundy, above the sticky head. */
+    html[data-season="holiday"] header.site-head {
+      background: rgba(250, 248, 241, .9);
+    }
+    html[data-season="holiday"] header.site-head::before {
+      content: "";
+      display: block;
+      height: 2px;
+      background: linear-gradient(90deg,
+        var(--holly) 0 45%, var(--gold) 45% 55%, var(--accent) 55% 100%);
+    }
+
+    /* The season line: one quiet line above the hero (and the about/privacy
+       prose), gold dash, forest caps, in the language on screen. */
+    html[data-season="holiday"] .hero::before,
+    html[data-season="holiday"] .prose::before {
+      content: "Holiday in Seoul · Dec 2026";
+      display: block;
+      margin-bottom: .7rem;
+      padding-left: 13px;
+      font-size: .55rem;
+      font-weight: 700;
+      letter-spacing: .29em;
+      line-height: 1.2;
+      text-transform: uppercase;
+      color: var(--holly);
+      background: linear-gradient(var(--gold), var(--gold)) 0 50% / 7px 1px no-repeat;
+    }
+    @media (min-width: 768px) {
+      html[data-season="holiday"] .hero::before,
+      html[data-season="holiday"] .prose::before { margin-bottom: .95rem; }
+    }
+    html[data-season="holiday"][data-lang="zh"] .hero::before,
+    html[data-season="holiday"][data-lang="zh"] .prose::before {
+      content: "首尔假日 · 2026 年 12 月";
+      letter-spacing: .18em;
+    }
+
+    /* Gold hairlines wherever the eye meets a dark band or a rule. */
+    html[data-season="holiday"] .quick-stats { border-top-color: var(--gold); }
+    html[data-season="holiday"] .partner-banner {
+      border-top: 1px solid rgba(203, 162, 74, .3);
+    }
+    html[data-season="holiday"] .partner-banner .eyebrow { color: var(--gold-bright); }
+    html[data-season="holiday"] .site-footer { border-top-color: rgba(203, 162, 74, .3); }
+    html[data-season="holiday"] .footer-copy { border-top-color: rgba(203, 162, 74, .24); }
+
+    /* Cards: a gold hairline on hover, and the discount tag in forest glass. */
+    @media (hover: hover) {
+      html[data-season="holiday"] .spot-card:hover {
+        border-color: var(--gold-line);
+        box-shadow: 0 16px 38px rgba(19, 58, 44, .1);
+      }
+    }
+    html[data-season="holiday"] .discount-badge {
+      background: rgba(19, 58, 44, .88);
+      color: #F3E8CB;
+    }
+
+    /* The one amber notice on the site, read in gold rather than orange. */
+    html[data-season="holiday"] .spot-notice {
+      color: #6F5210;
+      background: #FBF4E1;
+      border-left-color: var(--gold);
+    }
 
     /* ── P2: guides & itinerary ─────────────────────────────────────────────
        Language: prose ships in both languages; CSS shows one, the toggle only

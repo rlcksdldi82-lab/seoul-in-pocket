@@ -16,6 +16,11 @@ INDEX = (ROOT / 'index.html').read_text(encoding='utf-8')
 SITE = 'https://seoulinpocket.com'
 OG_IMAGE = 'https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?auto=format&fit=crop&w=1200&q=80'
 
+# The opening <html> tag is taken from index.html, so the seasonal switch
+# (data-season="holiday") lives in exactly one file and is copied into every
+# generated page. Revert it there and all pages follow.
+HTML_TAG = re.search(r'<!DOCTYPE html>\s*(<html[^>]*>)', INDEX, re.I).group(1)
+
 CARD_RE = re.compile(r'    <a class="spot-card[^"]*"[^>]*>.*?\n    </a>', re.S)
 SEO_RE = re.compile(r'  <!-- SEO:BEGIN -->.*?  <!-- SEO:END -->', re.S)
 HERO_RE = re.compile(r'  <section class="hero" id="top">.*?  </section>', re.S)
@@ -241,7 +246,7 @@ def build_map_page():
 
 
 LEGAL_SHELL = '''<!DOCTYPE html>
-<html lang="en" data-lang="en">
+{html_tag}
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -333,7 +338,7 @@ def build_legal(slug, title, desc, body):
     style = re.search(r'  <style>\n(.*?)\n  </style>', s, re.S).group(1)
     gtag = re.search(r'  <script>\n    \(function \(\) \{\n      var q = location.search.*?  </script>', s, re.S).group(0)
     html_out = LEGAL_SHELL.format(
-        title=title, desc=desc, url=SITE + '/' + slug + '/', style=style, gtag=gtag, body=body)
+        html_tag=HTML_TAG, title=title, desc=desc, url=SITE + '/' + slug + '/', style=style, gtag=gtag, body=body)
     write_page(slug, html_out)
 
 
@@ -624,7 +629,7 @@ GUIDE_CSS = '''
 '''
 
 GUIDE_SHELL = '''<!DOCTYPE html>
-<html lang="en" data-lang="en">
+{{HTML_TAG}}
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -731,7 +736,7 @@ def _jsonld(headline, desc, url):
 def _page(seo, headnote, badge, h1, lede, cta, main, chips_active, jsonld):
     return _fill(
         GUIDE_SHELL,
-        SEO=seo, GTAG=GTAG_BLOCK, STYLE=STYLE_BLOCK, GUIDE_CSS=GUIDE_CSS, JSONLD=jsonld,
+        HTML_TAG=HTML_TAG, SEO=seo, GTAG=GTAG_BLOCK, STYLE=STYLE_BLOCK, GUIDE_CSS=GUIDE_CSS, JSONLD=jsonld,
         HEADNOTE=headnote, CHIPS=_chips(chips_active), BADGE=badge, H1=h1, LEDE=lede, CTA=cta,
         MAIN=main, FOOTER=FOOTER_BLOCK)
 
