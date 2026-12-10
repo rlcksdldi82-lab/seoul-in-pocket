@@ -1887,9 +1887,10 @@
       text-transform: inherit; color: inherit; cursor: pointer;
     }
 
-    .chip { display: inline-block; text-decoration: none; }
+    .chip { display: inline-block; text-decoration: none; font-size: .7rem; letter-spacing: .1em; scroll-snap-align: start; }
     .chips-wrapper {
-      gap: 20px;
+      gap: 15px;
+      scroll-snap-type: x proximity;
       -webkit-mask-image: linear-gradient(to right, #000 86%, transparent 100%);
       mask-image: linear-gradient(to right, #000 86%, transparent 100%);
     }
@@ -1927,7 +1928,8 @@
       border-radius: 3px; background: var(--surface); font-family: inherit; font-size: .7rem;
       color: var(--ink); -webkit-appearance: none; appearance: none;
     }
-    .lc-hubs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-top: 8px; padding-bottom: 1px; }
+    .lc-hubs { display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; margin-top: 8px; padding-bottom: 1px; scroll-snap-type: x proximity; -webkit-mask-image: linear-gradient(to right, #000 92%, transparent 100%); mask-image: linear-gradient(to right, #000 92%, transparent 100%); }
+    .hub-pill { scroll-snap-align: start; }
     .lc-hubs::-webkit-scrollbar { display: none; }
     .hub-pill {
       flex: 0 0 auto; border: 1px solid var(--line); background: var(--surface); border-radius: 999px;
@@ -2121,7 +2123,7 @@
     <h1 id="heroTitle" data-en-html="Seoul, <em>street by street</em>." data-zh-html="首尔，<em>一条街一条街地走</em>。">Seoul, <em>street by street</em>.</h1>
     <p id="heroDesc" data-en="A hundred picks we keep sending friends to — clinics, salons, hanok stays, hotels and the tickets that skip the queue." data-zh="一百个我们常推荐给朋友的去处 —— 诊所、沙龙、韩屋住宿、酒店与免排队门票。">A hundred picks we keep sending friends to — clinics, salons, hanok stays, hotels and the tickets that skip the queue.</p>
     <div class="hero-cta">
-      <a class="btn-hero btn-hero--solid" href="/map" data-en="Get free map" data-zh="免费地图">Get free map</a>
+      <a class="btn-hero btn-hero--solid" href="/map/" data-en="Get free map" data-zh="免费地图">Get free map</a>
       <a class="btn-hero" href="#list" data-en="Browse 100 picks" data-zh="浏览 100 个推荐">Browse 100 picks</a>
     </div>
   </section>
@@ -2140,13 +2142,13 @@
   <!-- Category links: one URL per shelf -->
   <nav class="chips-wrapper" id="chipGroup" aria-label="Browse by category">
     <a class="chip active" href="/" data-chip="all" data-en="All" data-zh="全部">All</a>
-    <a class="chip" href="/beauty" data-chip="kbeauty" data-en="K-Beauty" data-zh="医美美妆">K-Beauty</a>
-    <a class="chip" href="/kpop" data-chip="kpop" data-en="K-Pop" data-zh="K-Pop 打卡">K-Pop</a>
-    <a class="chip" href="/food" data-chip="cafe" data-en="Food &amp; Cafés" data-zh="美食咖啡">Food &amp; Cafés</a>
-    <a class="chip" href="/stays" data-chip="stay" data-en="Hanok &amp; Stays" data-zh="韩屋住宿">Hanok &amp; Stays</a>
-    <a class="chip" href="/tickets" data-chip="ticket" data-en="Tickets &amp; Tours" data-zh="门票与一日游">Tickets &amp; Tours</a>
-    <a class="chip" href="/deals" data-chip="deals" data-en="Deals" data-zh="优惠">Deals</a>
-    <a class="chip" href="/map" data-chip="map" data-en="Map" data-zh="地图">Map</a>
+    <a class="chip" href="/beauty/" data-chip="kbeauty" data-en="K-Beauty" data-zh="医美美妆">K-Beauty</a>
+    <a class="chip" href="/kpop/" data-chip="kpop" data-en="K-Pop" data-zh="K-Pop 打卡">K-Pop</a>
+    <a class="chip" href="/food/" data-chip="cafe" data-en="Food &amp; Cafés" data-zh="美食咖啡">Food &amp; Cafés</a>
+    <a class="chip" href="/stays/" data-chip="stay" data-en="Hanok &amp; Stays" data-zh="韩屋住宿">Hanok &amp; Stays</a>
+    <a class="chip" href="/tickets/" data-chip="ticket" data-en="Tickets &amp; Tours" data-zh="门票与一日游">Tickets &amp; Tours</a>
+    <a class="chip" href="/deals/" data-chip="deals" data-en="Deals" data-zh="优惠">Deals</a>
+    <a class="chip" href="/map/" data-chip="map" data-en="Map" data-zh="地图">Map</a>
   </nav>
 
   <!-- List head -->
@@ -5652,8 +5654,8 @@
         <div class="footer-logo">SEOUL IN POCKET</div>
         <p class="footer-desc" data-en="A working guide to Seoul from people who live here. Booking links go to Creatrip, Klook and Trip.com; we earn a small commission when you book through them, and the price you pay stays the same." data-zh="来自居住在首尔的人们的实用指南。预订链接指向 Creatrip、Klook 与 Trip.com，通过链接下单时我们会获得少量佣金，你支付的价格不变。">A working guide to Seoul from people who live here. Booking links go to Creatrip, Klook and Trip.com; we earn a small commission when you book through them, and the price you pay stays the same.</p>
         <div class="footer-links">
-          <a href="/about" data-en="About" data-zh="关于">About</a>
-          <a href="/privacy" data-en="Privacy" data-zh="隐私">Privacy</a>
+          <a href="/about/" data-en="About" data-zh="关于">About</a>
+          <a href="/privacy/" data-en="Privacy" data-zh="隐私">Privacy</a>
           <a href="/map" data-en="Map" data-zh="地图">Map</a>
           <a href="https://www.instagram.com/seoulinpocket/" target="_blank" rel="noopener" data-en="Contact · Instagram DM ↗" data-zh="联系 · Instagram 私信 ↗">Contact · Instagram DM ↗</a>
         </div>

@@ -9,10 +9,10 @@
   <meta property="og:title" content="About Seoul in Pocket — who makes this list">
   <meta property="og:description" content="Who makes the Seoul in Pocket list, how the hundred picks are chosen, how often it is updated and how the site makes money.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://seoulinpocket.com/about">
+  <meta property="og:url" content="https://seoulinpocket.com/about/">
   <meta property="og:site_name" content="Seoul in Pocket">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="canonical" href="https://seoulinpocket.com/about">
+  <link rel="canonical" href="https://seoulinpocket.com/about/">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#FAFAF8">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1872,9 +1872,10 @@
       text-transform: inherit; color: inherit; cursor: pointer;
     }
 
-    .chip { display: inline-block; text-decoration: none; }
+    .chip { display: inline-block; text-decoration: none; font-size: .7rem; letter-spacing: .1em; scroll-snap-align: start; }
     .chips-wrapper {
-      gap: 20px;
+      gap: 15px;
+      scroll-snap-type: x proximity;
       -webkit-mask-image: linear-gradient(to right, #000 86%, transparent 100%);
       mask-image: linear-gradient(to right, #000 86%, transparent 100%);
     }
@@ -1912,7 +1913,8 @@
       border-radius: 3px; background: var(--surface); font-family: inherit; font-size: .7rem;
       color: var(--ink); -webkit-appearance: none; appearance: none;
     }
-    .lc-hubs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-top: 8px; padding-bottom: 1px; }
+    .lc-hubs { display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; margin-top: 8px; padding-bottom: 1px; scroll-snap-type: x proximity; -webkit-mask-image: linear-gradient(to right, #000 92%, transparent 100%); mask-image: linear-gradient(to right, #000 92%, transparent 100%); }
+    .hub-pill { scroll-snap-align: start; }
     .lc-hubs::-webkit-scrollbar { display: none; }
     .hub-pill {
       flex: 0 0 auto; border: 1px solid var(--line); background: var(--surface); border-radius: 999px;

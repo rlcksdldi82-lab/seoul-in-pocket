@@ -12,7 +12,7 @@
   <meta property="og:title" content="Seoul deals — discounted stays, tickets and clinics | Seoul in Pocket">
   <meta property="og:description" content="Picks with a struck-through price or a partner discount right now — Seoul stays, tickets, clinics and tours, with the real booking link on Creatrip, Klook or Trip.com.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://seoulinpocket.com/deals">
+  <meta property="og:url" content="https://seoulinpocket.com/deals/">
   <meta property="og:site_name" content="Seoul in Pocket">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
@@ -23,7 +23,7 @@
   <meta name="twitter:description" content="Picks with a struck-through price or a partner discount right now — Seoul stays, tickets, clinics and tours, with the real booking link on Creatrip, Klook or Trip.com.">
   <meta name="twitter:image" content="https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?auto=format&fit=crop&w=1200&q=80">
   <meta name="twitter:image:alt" content="A Seoul street at dusk — the cover image for Seoul in Pocket">
-  <link rel="canonical" href="https://seoulinpocket.com/deals">
+  <link rel="canonical" href="https://seoulinpocket.com/deals/">
   <!-- SEO:END -->
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#FAFAF8">
@@ -1887,9 +1887,10 @@
       text-transform: inherit; color: inherit; cursor: pointer;
     }
 
-    .chip { display: inline-block; text-decoration: none; }
+    .chip { display: inline-block; text-decoration: none; font-size: .7rem; letter-spacing: .1em; scroll-snap-align: start; }
     .chips-wrapper {
-      gap: 20px;
+      gap: 15px;
+      scroll-snap-type: x proximity;
       -webkit-mask-image: linear-gradient(to right, #000 86%, transparent 100%);
       mask-image: linear-gradient(to right, #000 86%, transparent 100%);
     }
@@ -1927,7 +1928,8 @@
       border-radius: 3px; background: var(--surface); font-family: inherit; font-size: .7rem;
       color: var(--ink); -webkit-appearance: none; appearance: none;
     }
-    .lc-hubs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-top: 8px; padding-bottom: 1px; }
+    .lc-hubs { display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; margin-top: 8px; padding-bottom: 1px; scroll-snap-type: x proximity; -webkit-mask-image: linear-gradient(to right, #000 92%, transparent 100%); mask-image: linear-gradient(to right, #000 92%, transparent 100%); }
+    .hub-pill { scroll-snap-align: start; }
     .lc-hubs::-webkit-scrollbar { display: none; }
     .hub-pill {
       flex: 0 0 auto; border: 1px solid var(--line); background: var(--surface); border-radius: 999px;
@@ -2140,13 +2142,13 @@
   <!-- Category links: one URL per shelf -->
   <nav class="chips-wrapper" id="chipGroup" aria-label="Browse by category">
     <a class="chip" href="/" data-chip="all" data-en="All" data-zh="全部">All</a>
-    <a class="chip" href="/beauty" data-chip="kbeauty" data-en="K-Beauty" data-zh="医美美妆">K-Beauty</a>
-    <a class="chip" href="/kpop" data-chip="kpop" data-en="K-Pop" data-zh="K-Pop 打卡">K-Pop</a>
-    <a class="chip" href="/food" data-chip="cafe" data-en="Food &amp; Cafés" data-zh="美食咖啡">Food &amp; Cafés</a>
-    <a class="chip" href="/stays" data-chip="stay" data-en="Hanok &amp; Stays" data-zh="韩屋住宿">Hanok &amp; Stays</a>
-    <a class="chip" href="/tickets" data-chip="ticket" data-en="Tickets &amp; Tours" data-zh="门票与一日游">Tickets &amp; Tours</a>
-    <a class="chip active" href="/deals" data-chip="deals" data-en="Deals" data-zh="优惠">Deals</a>
-    <a class="chip" href="/map" data-chip="map" data-en="Map" data-zh="地图">Map</a>
+    <a class="chip" href="/beauty/" data-chip="kbeauty" data-en="K-Beauty" data-zh="医美美妆">K-Beauty</a>
+    <a class="chip" href="/kpop/" data-chip="kpop" data-en="K-Pop" data-zh="K-Pop 打卡">K-Pop</a>
+    <a class="chip" href="/food/" data-chip="cafe" data-en="Food &amp; Cafés" data-zh="美食咖啡">Food &amp; Cafés</a>
+    <a class="chip" href="/stays/" data-chip="stay" data-en="Hanok &amp; Stays" data-zh="韩屋住宿">Hanok &amp; Stays</a>
+    <a class="chip" href="/tickets/" data-chip="ticket" data-en="Tickets &amp; Tours" data-zh="门票与一日游">Tickets &amp; Tours</a>
+    <a class="chip active" href="/deals/" data-chip="deals" data-en="Deals" data-zh="优惠">Deals</a>
+    <a class="chip" href="/map/" data-chip="map" data-en="Map" data-zh="地图">Map</a>
   </nav>
 
   <!-- List head -->
@@ -3312,8 +3314,8 @@
         <div class="footer-logo">SEOUL IN POCKET</div>
         <p class="footer-desc" data-en="A working guide to Seoul from people who live here. Booking links go to Creatrip, Klook and Trip.com; we earn a small commission when you book through them, and the price you pay stays the same." data-zh="来自居住在首尔的人们的实用指南。预订链接指向 Creatrip、Klook 与 Trip.com，通过链接下单时我们会获得少量佣金，你支付的价格不变。">A working guide to Seoul from people who live here. Booking links go to Creatrip, Klook and Trip.com; we earn a small commission when you book through them, and the price you pay stays the same.</p>
         <div class="footer-links">
-          <a href="/about" data-en="About" data-zh="关于">About</a>
-          <a href="/privacy" data-en="Privacy" data-zh="隐私">Privacy</a>
+          <a href="/about/" data-en="About" data-zh="关于">About</a>
+          <a href="/privacy/" data-en="Privacy" data-zh="隐私">Privacy</a>
           <a href="/map" data-en="Map" data-zh="地图">Map</a>
           <a href="https://www.instagram.com/seoulinpocket/" target="_blank" rel="noopener" data-en="Contact · Instagram DM ↗" data-zh="联系 · Instagram 私信 ↗">Contact · Instagram DM ↗</a>
         </div>

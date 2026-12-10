@@ -154,8 +154,8 @@ def hero_block(n_en, n_zh, h1_en, h1_zh, lede_en, lede_zh):
 
 def set_active_chip(s, slug, chip):
     s = s.replace('<a class="chip active" href="/" data-chip="all"', '<a class="chip" href="/" data-chip="all"')
-    s = s.replace('<a class="chip" href="/%s" data-chip="%s"' % (slug, chip),
-                  '<a class="chip active" href="/%s" data-chip="%s"' % (slug, chip))
+    s = s.replace('<a class="chip" href="/%s/" data-chip="%s"' % (slug, chip),
+                  '<a class="chip active" href="/%s/" data-chip="%s"' % (slug, chip))
     return s
 
 
@@ -177,7 +177,7 @@ def build_category(page):
         dropped = [c for c in cards if card_category(c) != page['cat']]
 
     n = len(kept)
-    s = SEO_RE.sub(lambda m: seo_block(page['title'], page['desc'], SITE + '/' + page['slug']), s, count=1)
+    s = SEO_RE.sub(lambda m: seo_block(page['title'], page['desc'], SITE + '/' + page['slug'] + '/'), s, count=1)
     s = HERO_RE.sub(lambda m: hero_block(page['n_en'], page['n_zh'], page['h1_en'], page['h1_zh'],
                                          page['lede_en'], page['lede_zh']), s, count=1)
 
@@ -210,7 +210,7 @@ def build_map_page():
         'The Seoul Pocket Map — free 4K map & saved Google map | Seoul in Pocket',
         'Download the illustrated Seoul Pocket Map in 4K (English or Chinese) and open the 23 saved spots in one '
         'Google map, plus the four metro hubs we walk friends through.',
-        SITE + '/map'), s, count=1)
+        SITE + '/map/'), s, count=1)
 
     hero = '''  <section class="hero" id="top">
     <span class="hero-badge" data-en="Free · 4K · EN / 中文" data-zh="免费 · 4K · 中英">Free · 4K · EN / 中文</span>
@@ -332,7 +332,7 @@ def build_legal(slug, title, desc, body):
     style = re.search(r'  <style>\n(.*?)\n  </style>', s, re.S).group(1)
     gtag = re.search(r'  <script>\n    \(function \(\) \{\n      var q = location.search.*?  </script>', s, re.S).group(0)
     html_out = LEGAL_SHELL.format(
-        title=title, desc=desc, url=SITE + '/' + slug, style=style, gtag=gtag, body=body)
+        title=title, desc=desc, url=SITE + '/' + slug + '/', style=style, gtag=gtag, body=body)
     write_page(slug, html_out)
 
 
@@ -388,9 +388,9 @@ PRIVACY_BODY = '''      <span class="eyebrow" data-en="Privacy" data-zh="隐私"
 
 def build_sitemap():
     urls = [('/', '1.0', 'weekly')] + [
-        ('/beauty', '0.8', 'weekly'), ('/kpop', '0.8', 'weekly'), ('/food', '0.8', 'weekly'),
-        ('/stays', '0.8', 'weekly'), ('/tickets', '0.8', 'weekly'), ('/deals', '0.7', 'daily'),
-        ('/map', '0.7', 'monthly'), ('/about', '0.4', 'yearly'), ('/privacy', '0.3', 'yearly'),
+        ('/beauty/', '0.8', 'weekly'), ('/kpop/', '0.8', 'weekly'), ('/food/', '0.8', 'weekly'),
+        ('/stays/', '0.8', 'weekly'), ('/tickets/', '0.8', 'weekly'), ('/deals/', '0.7', 'daily'),
+        ('/map/', '0.7', 'monthly'), ('/about/', '0.4', 'yearly'), ('/privacy/', '0.3', 'yearly'),
     ]
     body = '\n'.join(
         '  <url>\n    <loc>%s%s</loc>\n    <lastmod>2026-12-10</lastmod>\n    <changefreq>%s</changefreq>\n    <priority>%s</priority>\n  </url>'
