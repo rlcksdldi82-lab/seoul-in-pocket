@@ -462,9 +462,9 @@ ITINERARY = dict(
     h1_en='Three days, <em>no wasted mornings</em>.',
     h1_zh='三天，<em>一个上午都不浪费</em>。',
     lede_en='A first-trip order that respects the things that break plans: Monday and Tuesday palace closures, '
-            'the 10:00 guard ceremony, sunset at 17:20 in December, and the last train. Each stop that needs a '
+            'the 10:00 guard ceremony, sunset at 17:15 in December, and the last train. Each stop that needs a '
             'ticket has the booking next to it.',
-    lede_zh='这套顺序专为容易打乱计划的事而排：周一与周二的宫殿休日、10:00 的换岗仪式、12 月 17:20 左右的日落，以及末班车。'
+    lede_zh='这套顺序专为容易打乱计划的事而排：周一与周二的宫殿休日、10:00 的换岗仪式、12 月 17:15 左右的日落，以及末班车。'
             '每个需要门票的停留点旁边都放了预订卡片。',
     meta_en='Built for winter 2026 · palaces checked against 궁능유적본부 hours · walking times from the metro exit',
     meta_zh='按 2026 年冬季编排 · 宫殿时间依据宫陵遗址本部 · 步行时间从地铁出口算起',

@@ -577,6 +577,9 @@ GUIDE_CSS = '''
     }
     .g-catlink:hover { border-color: var(--accent); color: var(--accent); }
     .g-end .tool-mapcard { margin-top: 6px; }
+    /* No bottom bar on guide pages, so drop the space reserved for it. */
+    .site-footer { padding-bottom: 34px; }
+    @media (min-width: 768px) { .site-footer { padding-bottom: 42px; } }
     .g-credit { font-size: .62rem; line-height: 1.6; color: var(--faint); margin-top: 18px; }
 
     /* guides index */

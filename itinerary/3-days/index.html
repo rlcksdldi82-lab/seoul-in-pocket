@@ -2147,6 +2147,9 @@
     }
     .g-catlink:hover { border-color: var(--accent); color: var(--accent); }
     .g-end .tool-mapcard { margin-top: 6px; }
+    /* No bottom bar on guide pages, so drop the space reserved for it. */
+    .site-footer { padding-bottom: 34px; }
+    @media (min-width: 768px) { .site-footer { padding-bottom: 42px; } }
     .g-credit { font-size: .62rem; line-height: 1.6; color: var(--faint); margin-top: 18px; }
 
     /* guides index */
@@ -2227,7 +2230,7 @@
   <section class="hero" id="top">
     <span class="hero-badge"><span class="lang-en">Itinerary · 3 days</span><span class="lang-zh">行程 · 三天</span></span>
     <h1><span class="lang-en">Three days, <em>no wasted mornings</em>.</span><span class="lang-zh">三天，<em>一个上午都不浪费</em>。</span></h1>
-    <p><span class="lang-en">A first-trip order that respects the things that break plans: Monday and Tuesday palace closures, the 10:00 guard ceremony, sunset at 17:20 in December, and the last train. Each stop that needs a ticket has the booking next to it.</span><span class="lang-zh">这套顺序专为容易打乱计划的事而排：周一与周二的宫殿休日、10:00 的换岗仪式、12 月 17:20 左右的日落，以及末班车。每个需要门票的停留点旁边都放了预订卡片。</span></p>
+    <p><span class="lang-en">A first-trip order that respects the things that break plans: Monday and Tuesday palace closures, the 10:00 guard ceremony, sunset at 17:15 in December, and the last train. Each stop that needs a ticket has the booking next to it.</span><span class="lang-zh">这套顺序专为容易打乱计划的事而排：周一与周二的宫殿休日、10:00 的换岗仪式、12 月 17:15 左右的日落，以及末班车。每个需要门票的停留点旁边都放了预订卡片。</span></p>
     <div class="hero-cta"><a class="btn-hero btn-hero--solid" href="#day-1"><span class="lang-en">Start with Day 1</span><span class="lang-zh">从第 1 天开始</span></a>
       <a class="btn-hero" href="#sleep"><span class="lang-en">Where to sleep</span><span class="lang-zh">住哪里</span></a></div>
   </section>
