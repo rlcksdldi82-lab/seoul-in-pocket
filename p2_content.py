@@ -15,8 +15,8 @@ index.html by product name, so the daily link check keeps them current.
 
 # ── Guide 1 · tax refund ────────────────────────────────────────────────────
 TAX_REFUND = dict(
-    blurb_en='₩15,000 minimum, under ₩1,000,000 at the till, three months to leave — and why clinic refunds stopped in 2026.',
-    blurb_zh='每张小票 1.5 万韩元起、收银台单笔低于 100 万、三个月内离境 —— 以及 2026 年起诊所退税为什么停了。',
+    blurb_en='₩15,000 minimum, under ₩1,000,000 at the till, three months to leave.\nAnd why clinic refunds stopped in 2026.',
+    blurb_zh='每张小票 1.5 万韩元起、收银台单笔低于 100 万、三个月内离境。\n以及 2026 年起诊所退税为什么停了。',
     slug='tax-refund',
     num='01',
     nav_en='Tax refund', nav_zh='退税',
@@ -145,8 +145,8 @@ TAX_REFUND = dict(
 
 # ── Guide 2 · airport money ─────────────────────────────────────────────────
 AIRPORT_MONEY = dict(
-    blurb_en='The 24-hour counters at T1 and T2, WOWPASS fees and limits, what a T-money card costs, how much cash to carry.',
-    blurb_zh='T1、T2 的 24 小时窗口、WOWPASS 的费用与额度、T-money 卡多少钱、该带多少现金。',
+    blurb_en='The 24-hour counters at T1 and T2, WOWPASS fees and limits.\nThen T-money, how much cash to carry, and where to change money in Myeongdong.',
+    blurb_zh='T1、T2 的 24 小时窗口、WOWPASS 的费用与额度。\n还有 T-money、该带多少现金，以及在明洞去哪里换钱。',
     num='02',
     slug='airport-exchange',
     nav_en='Airport money', nav_zh='机场换钱',
@@ -238,8 +238,8 @@ AIRPORT_MONEY = dict(
 
 # ── Guide 3 · palace hours ─────────────────────────────────────────────────
 PALACE_HOURS = dict(
-    blurb_en='Three palaces close Monday, two close Tuesday. Winter hours, ₩6,000 combined ticket, free entry in hanbok.',
-    blurb_zh='三座宫周一休、两座周二休。冬季时间、6,000 韩元通票、穿韩服免费入场。',
+    blurb_en='Three palaces close Monday, two close Tuesday.\nWinter hours, ₩6,000 combined ticket, free entry in hanbok.',
+    blurb_zh='三座宫周一休、两座周二休。\n冬季时间、6,000 韩元通票、穿韩服免费入场。',
     num='03',
     slug='palace-hours',
     nav_en='Palace hours', nav_zh='宫殿时间',
@@ -336,8 +336,8 @@ PALACE_HOURS = dict(
 
 # ── Guide 4 · last train ───────────────────────────────────────────────────
 LAST_TRAIN = dict(
-    blurb_en='When the subway stops, the last AREX to and from the airport, the 14 owl buses, and what a late taxi costs.',
-    blurb_zh='地铁几点停、机场铁路往返末班、14 条深夜巴士，以及深夜出租车要多少钱。',
+    blurb_en='When the subway stops, the last AREX to and from the airport.\nThe 14 owl buses, and what a late taxi costs.',
+    blurb_zh='地铁几点停、机场铁路往返末班。\n14 条深夜巴士，以及深夜出租车要多少钱。',
     num='04',
     slug='last-train',
     nav_en='Last train', nav_zh='末班车',
@@ -422,8 +422,8 @@ GUIDES = [TAX_REFUND, AIRPORT_MONEY, PALACE_HOURS, LAST_TRAIN]
 
 # ── Itinerary ──────────────────────────────────────────────────────────────
 ITINERARY = dict(
-    blurb_en='Day 1 old city, Day 2 Gangnam and the river, Day 3 Hongdae and Seongsu — timed to the palace closures.',
-    blurb_zh='第 1 天老城、第 2 天江南与汉江、第 3 天弘大与圣水 —— 按宫殿休日排好。',
+    blurb_en='Day 1 old city, Day 2 Gangnam and the river, Day 3 Hongdae and Seongsu.\nTimed to the palace closures.',
+    blurb_zh='第 1 天老城、第 2 天江南与汉江、第 3 天弘大与圣水。\n按宫殿休日排好。',
     slug='3-days',
     title='Three days in Seoul — an hour-by-hour plan with the bookings | Seoul in Pocket',
     desc='A three-day Seoul itinerary that works with palace closing days: the old city on day one, Gangnam and '

@@ -969,7 +969,7 @@ def build_guides_index():
             '<span class="g-row-sub">%s</span></span>\n'
             '    <span class="g-row-arrow" aria-hidden="true">→</span>\n'
             '  </a>' % (g['slug'], g['num'], _lang(g['nav_en'], g['nav_zh']),
-                        _lang(g['blurb_en'], g['blurb_zh'])))
+                        _lang(g['blurb_en'], g['blurb_zh'], prose=True)))
     it = p2_content.ITINERARY
     rows.append(
         '  <a class="g-row" href="/itinerary/3-days/">\n'
@@ -977,7 +977,7 @@ def build_guides_index():
         '    <span class="g-row-body"><span class="g-row-title">%s</span>'
         '<span class="g-row-sub">%s</span></span>\n'
         '    <span class="g-row-arrow" aria-hidden="true">→</span>\n'
-        '  </a>' % (_lang('The 3-day plan', '三日路线'), _lang(it['blurb_en'], it['blurb_zh'])))
+        '  </a>' % (_lang('The 3-day plan', '三日路线'), _lang(it['blurb_en'], it['blurb_zh'], prose=True)))
 
     title = 'Seoul guides — tax refund, airport money, palaces, last trains | Seoul in Pocket'
     desc = ('Four long answers for a Seoul trip: the tax refund limits, money and transit cards at Incheon '
@@ -1021,7 +1021,8 @@ def build_guides_index():
                  _lang('The long answers, <em>in one place</em>.', '长答案，<em>都在这里</em>。'),
                  _lang('Four guides and a three-day plan. Each one is the answer we end up sending a friend, '
                        'with the booking for whatever it mentions.',
-                       '四篇攻略加一份三日行程。每一篇都是我们会发给朋友的那种答案，并附上文中提到的预订。'),
+                       '四篇攻略加一份三日行程。每一篇都是我们会发给朋友的那种答案，并附上文中提到的预订。',
+                       prose=True),
                  cta, main, '/guides/', _jsonld(title, desc, url))
     (ROOT / 'guides' / 'index.html').write_text(page, encoding='utf-8')
     print('guides index built')
