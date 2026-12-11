@@ -460,10 +460,15 @@ SEMI_EN = re.compile(r'(?<=;)\s+(?=[A-Z])')
 TAG_END = re.compile(r'(?<=</strong>)\s+(?=<(?!/)|[A-Z0-9\u201c\u2018"₩])')
 DOT = re.compile(r'\s*·\s*')
 MARK = '\x00'
+# Entities hold characters the split rules look for ('&amp; Tours' is not a semicolon
+# clause), so they are parked on private-use markers while a string is cut.
+ENTITIES = (('&amp;', '\x01'), ('&#39;', '\x02'), ('&quot;', '\x03'), ('&nbsp;', '\x04'))
 
 
 def _units(s, dots=False):
     out = []
+    for k, v in ENTITIES:
+        s = s.replace(k, v)
     for chunk in s.split('\n'):
         chunk = chunk.strip()
         if not chunk:
@@ -476,6 +481,8 @@ def _units(s, dots=False):
         parts = SEMI_EN.sub('\x00', parts)
         parts = TAG_END.sub(MARK, parts)
         out.extend(p.strip() for p in parts.split(MARK) if p.strip())
+    for k, v in ENTITIES:
+        out = [u.replace(v, k) for u in out]
     return out
 
 
