@@ -2119,7 +2119,7 @@
 
     /* Masthead: a 2px rule in forest, gold and burgundy, above the sticky head. */
     html[data-season="holiday"] header.site-head {
-      background: rgba(250, 248, 241, .9);
+      background: var(--bg);   /* solid: content never ghosts under the sticky band */
     }
     html[data-season="holiday"] header.site-head::before {
       content: "";
