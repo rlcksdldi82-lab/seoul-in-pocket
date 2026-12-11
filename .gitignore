@@ -3,3 +3,4 @@ __pycache__/
 shots.py
 shot_el.py
 revert_check.py
+live_check.py
