@@ -9,3 +9,11 @@ liveshot.py
 measure.py
 band_shots.py
 live_holiday_check.py
+shot.py
+audit_prices.py
+audit_zh.py
+measure_action.py
+measure_rows.py
+verify_shots.py
+check_fixes.py
+check_console.py

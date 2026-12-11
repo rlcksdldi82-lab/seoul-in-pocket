@@ -7,7 +7,7 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <!-- SEO:BEGIN -->
-  <title>Seoul tickets & tours — palaces, airport trains, theme parks | Seoul in Pocket</title>
+  <title data-title-en="Seoul tickets &amp; tours — palaces, airport trains, theme parks | Seoul in Pocket" data-title-zh="首尔门票与一日游 — 宫殿、机场快线、主题乐园 | Seoul in Pocket">Seoul tickets & tours — palaces, airport trains, theme parks | Seoul in Pocket</title>
   <meta name="description" content="Gyeongbokgung admission, the AREX airport train, Lotte World, DMZ and day tours that leave from Seoul — every card opens the real Klook, Trip.com or Creatrip product page.">
   <meta property="og:title" content="Seoul tickets & tours — palaces, airport trains, theme parks | Seoul in Pocket">
   <meta property="og:description" content="Gyeongbokgung admission, the AREX airport train, Lotte World, DMZ and day tours that leave from Seoul — every card opens the real Klook, Trip.com or Creatrip product page.">
@@ -603,6 +603,7 @@
     }
     .spot-action {
       display: flex;
+      flex-wrap: wrap;
       align-items: flex-end;
       justify-content: space-between;
       gap: 12px;
@@ -610,7 +611,7 @@
       padding: 12px 0 14px;
       margin-top: auto;
     }
-    .price-wrap { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .price-wrap { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 auto; }
     .price-label {
       font-size: .56rem;
       font-weight: 600;
@@ -625,6 +626,9 @@
       color: var(--ink);
       font-variant-numeric: tabular-nums;
     }
+    /* "/ night" is one unit: it never breaks after the slash, so a long price
+       either stays on one line or moves the whole unit down (the row wraps). */
+    .price-unit { white-space: nowrap; }
     .price-was {
       display: block;
       font-size: .64rem;
@@ -634,6 +638,7 @@
     }
     .btn-book {
       flex: 0 0 auto;
+      margin-left: auto;
       background: var(--solid);
       color: #fff;
       border: 1px solid var(--ink);
@@ -1911,6 +1916,51 @@
       background: var(--bg);
     }
 
+    /* A small chevron on the right edge of a sideways row: it says there are
+       more tabs off-screen and taps the row along. A real button, never a mask
+       (see above) — and it hides itself once the row reaches its end. The rail
+       takes the scroller's width so the button sits on the last visible chip. */
+    .chips-rail { position: relative; max-width: var(--maxw); margin: 0 auto; }
+    .rail-next {
+      position: absolute;
+      right: 2px;
+      bottom: 8px;
+      z-index: 12;   /* above .chips-wrapper (z-index 10) so the tap lands here */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      padding: 0 0 2px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 5px rgba(17, 17, 17, .18);
+      font-family: var(--font-sans);
+      font-size: 1.05rem;
+      line-height: 1;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .rail-next[hidden] { display: none; }
+    .rail-next:active { transform: scale(.94); }
+    /* The band behind the chevron eases the cut-off chip into the page colour
+       (a plain gradient, never a mask). */
+    .rail-next::before {
+      content: "";
+      position: absolute;
+      top: -8px;
+      bottom: -8px;
+      right: -3px;
+      width: 50px;
+      z-index: -1;
+      background: linear-gradient(to right, rgba(250, 250, 248, 0) 0%, var(--bg) 62%);
+      pointer-events: none;
+    }
+    .rail-next--hubs::before { top: -3px; bottom: -3px; width: 40px; }
+    @media (min-width: 768px) { .rail-next { bottom: 13px; } }
+
     .list-head {
       display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
       max-width: var(--maxw); margin: 0 auto; padding: 13px var(--pad) 0;
@@ -1944,7 +1994,9 @@
       border-radius: 3px; background: var(--surface); font-family: inherit; font-size: .7rem;
       color: var(--ink); -webkit-appearance: none; appearance: none;
     }
-    .lc-hubs { display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; margin-top: 8px; padding-bottom: 1px; scroll-snap-type: x proximity; background: var(--bg); }
+    .lc-hubs-wrap { position: relative; margin-top: 8px; }
+    .lc-hubs { display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; margin-top: 0; padding-bottom: 1px; scroll-snap-type: x proximity; background: var(--bg); }
+    .rail-next--hubs { right: 0; bottom: 3px; width: 24px; height: 24px; padding-bottom: 1px; font-size: .95rem; }
     .hub-pill { scroll-snap-align: start; }
     .lc-hubs::-webkit-scrollbar { display: none; }
     .hub-pill {
@@ -2373,6 +2425,39 @@
     <a class="chip" href="/guides/" data-chip="guides" data-en="Guides" data-zh="攻略">Guides</a>
     <a class="chip" href="/itinerary/3-days/" data-chip="itinerary" data-en="3-day plan" data-zh="三日路线">3-day plan</a>
   </nav>
+  <button class="rail-next" id="chipNext" type="button" aria-label="More categories" data-aria-en="More categories" data-aria-zh="更多分类">
+    <span aria-hidden="true">›</span>
+  </button>
+  <script>
+  /* The rows of tabs scroll sideways on a phone. A small chevron at the right
+     edge says so and taps the row along; it hides at the end of the row. It is
+     a real button on purpose — a mask on a scroller paints a black strip on iOS. */
+  (function () {
+    function wire(row, btn) {
+      if (!row || !btn) return;
+      function sync() {
+        var max = row.scrollWidth - row.clientWidth;
+        btn.hidden = !(max > 6 && row.scrollLeft < max - 6);
+      }
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        row.scrollBy({ left: Math.max(140, Math.round(row.clientWidth * 0.7)), behavior: 'smooth' });
+        window.setTimeout(sync, 420);
+      });
+      row.addEventListener('scroll', sync, { passive: true });
+      window.addEventListener('resize', sync);
+      window.addEventListener('load', sync);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(sync);
+      sync();
+    }
+    function init() {
+      wire(document.getElementById('chipGroup'), document.getElementById('chipNext'));
+      wire(document.getElementById('sipHubs'), document.getElementById('hubNext'));
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+  })();
+  </script>
   </div>
 
   <!-- List head -->
@@ -2392,6 +2477,7 @@
         <option value="reviews" data-en="Most reviewed" data-zh="评价最多">Most reviewed</option>
       </select>
     </div>
+    <div class="lc-hubs-wrap">
     <div class="lc-hubs" id="sipHubs" role="group" aria-label="Filter by area">
       <button type="button" class="hub-pill is-on" data-hub="all" data-en="All areas" data-zh="全部区域">All areas</button>
       <button type="button" class="hub-pill" data-hub="gangnam" data-en="Gangnam" data-zh="江南">Gangnam</button>
@@ -2399,6 +2485,10 @@
       <button type="button" class="hub-pill" data-hub="hongdae" data-en="Hongdae–Yeonnam" data-zh="弘大–延南">Hongdae–Yeonnam</button>
       <button type="button" class="hub-pill" data-hub="seongsu" data-en="Seongsu–Dongdaemun" data-zh="圣水–东大门">Seongsu–Dongdaemun</button>
       <button type="button" class="hub-pill" data-hub="other" data-en="Elsewhere" data-zh="其他">Elsewhere</button>
+    </div>
+      <button class="rail-next rail-next--hubs" id="hubNext" type="button" aria-label="More areas" data-aria-en="More areas" data-aria-zh="更多区域">
+        <span aria-hidden="true">›</span>
+      </button>
     </div>
     <div class="lc-meta">
       <span class="lc-count" id="sipCount">42 picks</span>
@@ -2630,7 +2720,7 @@
     <!-- Seoul Shilla Hotel -->
 
     <!-- Seoul Sky Lotte World Tower Ticket -->
-    <a class="spot-card" data-category="ticket" data-hub="gangnam" data-title="Seoul Sky Lotte World Tower Ticket" href="https://www.klook.com/en-US/activity/17678-lotte-world-sky-admission/?aid=143260" target="_blank" rel="sponsored noopener">
+    <a class="spot-card" data-category="ticket" data-hub="other" data-title="Seoul Sky Lotte World Tower Ticket" href="https://www.klook.com/en-US/activity/17678-lotte-world-sky-admission/?aid=143260" target="_blank" rel="sponsored noopener">
       <div class="spot-image-box">
         <img src="/images/klook/17678.jpg" srcset="/images/klook/17678-w480.jpg 480w, /images/klook/17678.jpg 1200w" sizes="(min-width: 1200px) 30vw, (min-width: 768px) 46vw, 92vw" alt="Seoul Sky Lotte World Tower Ticket" loading="lazy">
         <span class="tag-badge" data-en="Observatory" data-zh="观景台"> Observatory</span>
@@ -3542,7 +3632,7 @@
     <!-- Best Kpop Dance Class in Myeongdong, Seoul (Photos &amp; Video) -->
 
     <!-- Lotte World School Uniform Rental (Ehwa) -->
-    <a class="spot-card" data-category="ticket" data-hub="gangnam" data-title="Lotte World School Uniform Rental (Ehwa)" href="https://creatrip.com/en/spot/10940?utm_source=AFF-dt27gjl&aff_id=AFF-dt27gjl" target="_blank" rel="sponsored noopener">
+    <a class="spot-card" data-category="ticket" data-hub="other" data-title="Lotte World School Uniform Rental (Ehwa)" href="https://creatrip.com/en/spot/10940?utm_source=AFF-dt27gjl&aff_id=AFF-dt27gjl" target="_blank" rel="sponsored noopener">
       <div class="spot-image-box">
         <img src="/images/creatrip/10940.jpg" srcset="/images/creatrip/10940-w480.jpg 480w, /images/creatrip/10940.jpg 840w" sizes="(min-width: 1200px) 30vw, (min-width: 768px) 46vw, 92vw" alt="Lotte World school uniform rental Ehwa" loading="lazy">
         <span class="tag-badge" data-en="Uniform Rental" data-zh="校服租借"> Uniform Rental</span>
@@ -3677,7 +3767,7 @@
     <!-- Jongno Hanok Gung Guesthouse -->
 
     <!-- Lotte World Ticket in Seoul -->
-    <a class="spot-card" data-category="ticket" data-hub="gangnam" data-title="Lotte World Ticket in Seoul" href="https://www.klook.com/en-US/activity/251-lotte-world-seoul/?aid=143260" target="_blank" rel="sponsored noopener">
+    <a class="spot-card" data-category="ticket" data-hub="other" data-title="Lotte World Ticket in Seoul" href="https://www.klook.com/en-US/activity/251-lotte-world-seoul/?aid=143260" target="_blank" rel="sponsored noopener">
       <div class="spot-image-box">
         <img src="/images/klook/251.jpg" srcset="/images/klook/251-w480.jpg 480w, /images/klook/251.jpg 1200w" sizes="(min-width: 1200px) 30vw, (min-width: 768px) 46vw, 92vw" alt="Lotte World Ticket in Seoul" loading="lazy">
         <span class="tag-badge" data-en="Theme Park" data-zh="主题乐园"> Theme Park</span>
@@ -4375,7 +4465,7 @@
   <div class="bottom-bar" id="bottomBar">
     <div class="bar-inner">
       <div class="social-links">
-        <span>Follow</span>
+        <span data-en="Follow" data-zh="关注我们">Follow</span>
         <a href="https://www.instagram.com/seoulinpocket/" target="_blank" rel="noopener" class="social-btn">IG</a>
         <a href="https://www.tiktok.com/@seoulinpocket" target="_blank" rel="noopener" class="social-btn">TikTok</a>
         <a href="http://xhslink.com/o/4tE6Fn1NFnE" target="_blank" rel="noopener" class="social-btn">小红书</a>
@@ -5125,6 +5215,24 @@
   // end of the switch, so the button never shows a label ahead of the page it belongs to.
   function switchLangLabel(lang) {
     document.documentElement.setAttribute('data-lang', lang);
+    document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-Hans' : 'en');
+  }
+
+  // The browser tab is part of the page: a Chinese reader gets a Chinese title,
+  // and the small chevrons on the scrolling rows get a Chinese screen-reader
+  // label. Both live in attributes so the visible text stays untouched.
+  function switchDocTitle(zh) {
+    const t = document.querySelector('title');
+    if (!t) return;
+    const v = t.getAttribute(zh ? 'data-title-zh' : 'data-title-en');
+    if (v) document.title = v;
+  }
+
+  function switchAriaLabels(zh) {
+    document.querySelectorAll('[data-aria-zh]').forEach(el => {
+      const v = el.getAttribute(zh ? 'data-aria-zh' : 'data-aria-en');
+      if (v) el.setAttribute('aria-label', v);
+    });
   }
 
   let isChinese = false;
@@ -5159,6 +5267,8 @@
         el.textContent = el.getAttribute('data-zh');
       });
       switchLangLabel('zh');
+      switchDocTitle(true);
+      switchAriaLabels(true);
       if (announce) showToast('中文模式');
     } else {
       if (heroTitle) heroTitle.innerHTML = heroTitle.getAttribute('data-en-html') || 'Seoul, <em>street by street</em>.';
@@ -5175,6 +5285,8 @@
         el.textContent = el.getAttribute('data-en');
       });
       switchLangLabel('en');
+      switchDocTitle(false);
+      switchAriaLabels(false);
       if (announce) showToast('Switched to English');
     }
     // Keep the metro banner label in step with the language.

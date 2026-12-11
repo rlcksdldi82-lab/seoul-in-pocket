@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <title>Privacy policy — Seoul in Pocket</title>
+  <title data-title-en="Privacy policy — Seoul in Pocket" data-title-zh="隐私政策 — Seoul in Pocket">Privacy policy — Seoul in Pocket</title>
   <meta name="description" content="What Seoul in Pocket collects: Google Analytics, the newsletter box, partner cookies and how to opt out.">
   <meta property="og:title" content="Privacy policy — Seoul in Pocket">
   <meta property="og:description" content="What Seoul in Pocket collects: Google Analytics, the newsletter box, partner cookies and how to opt out.">
@@ -583,6 +583,7 @@
     }
     .spot-action {
       display: flex;
+      flex-wrap: wrap;
       align-items: flex-end;
       justify-content: space-between;
       gap: 12px;
@@ -590,7 +591,7 @@
       padding: 12px 0 14px;
       margin-top: auto;
     }
-    .price-wrap { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .price-wrap { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 auto; }
     .price-label {
       font-size: .56rem;
       font-weight: 600;
@@ -605,6 +606,9 @@
       color: var(--ink);
       font-variant-numeric: tabular-nums;
     }
+    /* "/ night" is one unit: it never breaks after the slash, so a long price
+       either stays on one line or moves the whole unit down (the row wraps). */
+    .price-unit { white-space: nowrap; }
     .price-was {
       display: block;
       font-size: .64rem;
@@ -614,6 +618,7 @@
     }
     .btn-book {
       flex: 0 0 auto;
+      margin-left: auto;
       background: var(--solid);
       color: #fff;
       border: 1px solid var(--ink);
@@ -1891,6 +1896,51 @@
       background: var(--bg);
     }
 
+    /* A small chevron on the right edge of a sideways row: it says there are
+       more tabs off-screen and taps the row along. A real button, never a mask
+       (see above) — and it hides itself once the row reaches its end. The rail
+       takes the scroller's width so the button sits on the last visible chip. */
+    .chips-rail { position: relative; max-width: var(--maxw); margin: 0 auto; }
+    .rail-next {
+      position: absolute;
+      right: 2px;
+      bottom: 8px;
+      z-index: 12;   /* above .chips-wrapper (z-index 10) so the tap lands here */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      padding: 0 0 2px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 5px rgba(17, 17, 17, .18);
+      font-family: var(--font-sans);
+      font-size: 1.05rem;
+      line-height: 1;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .rail-next[hidden] { display: none; }
+    .rail-next:active { transform: scale(.94); }
+    /* The band behind the chevron eases the cut-off chip into the page colour
+       (a plain gradient, never a mask). */
+    .rail-next::before {
+      content: "";
+      position: absolute;
+      top: -8px;
+      bottom: -8px;
+      right: -3px;
+      width: 50px;
+      z-index: -1;
+      background: linear-gradient(to right, rgba(250, 250, 248, 0) 0%, var(--bg) 62%);
+      pointer-events: none;
+    }
+    .rail-next--hubs::before { top: -3px; bottom: -3px; width: 40px; }
+    @media (min-width: 768px) { .rail-next { bottom: 13px; } }
+
     .list-head {
       display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
       max-width: var(--maxw); margin: 0 auto; padding: 13px var(--pad) 0;
@@ -1924,7 +1974,9 @@
       border-radius: 3px; background: var(--surface); font-family: inherit; font-size: .7rem;
       color: var(--ink); -webkit-appearance: none; appearance: none;
     }
-    .lc-hubs { display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; margin-top: 8px; padding-bottom: 1px; scroll-snap-type: x proximity; background: var(--bg); }
+    .lc-hubs-wrap { position: relative; margin-top: 8px; }
+    .lc-hubs { display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; margin-top: 0; padding-bottom: 1px; scroll-snap-type: x proximity; background: var(--bg); }
+    .rail-next--hubs { right: 0; bottom: 3px; width: 24px; height: 24px; padding-bottom: 1px; font-size: .95rem; }
     .hub-pill { scroll-snap-align: start; }
     .lc-hubs::-webkit-scrollbar { display: none; }
     .hub-pill {
@@ -2311,8 +2363,18 @@
       var zh = false;
       function apply() {
         document.documentElement.setAttribute('data-lang', zh ? 'zh' : 'en');
+        document.documentElement.setAttribute('lang', zh ? 'zh-Hans' : 'en');
         document.querySelectorAll('[data-zh]').forEach(function (el) {
           el.textContent = el.getAttribute(zh ? 'data-zh' : 'data-en');
+        });
+        var t = document.querySelector('title');
+        if (t) {
+          var v = t.getAttribute(zh ? 'data-title-zh' : 'data-title-en');
+          if (v) document.title = v;
+        }
+        document.querySelectorAll('[data-aria-zh]').forEach(function (el) {
+          var v = el.getAttribute(zh ? 'data-aria-zh' : 'data-aria-en');
+          if (v) el.setAttribute('aria-label', v);
         });
         var btn = document.querySelector('[data-lang-toggle]');
         if (btn) btn.textContent = zh ? '中文 / EN' : 'EN / 中文';

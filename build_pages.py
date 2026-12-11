@@ -37,6 +37,7 @@ PAGES = [
     dict(
         slug='beauty', cat='kbeauty', chip='kbeauty',
         title='K-Beauty in Seoul — clinics, hair salons & personal colour | Seoul in Pocket',
+        title_zh='首尔医美美妆 — 皮肤科、发廊与个人色彩诊断 | Seoul in Pocket',
         desc='Skin clinics, hair salons and personal-colour studios in Seoul that treat foreign visitors well — '
              'English-speaking desks, same price as locals, every card opening the real Creatrip or Klook page.',
         h1_en=('Clinics, salons, <em>skin by skin</em>.', 'Clinics, salons, <em>skin by skin</em>.'),
@@ -49,6 +50,7 @@ PAGES = [
     dict(
         slug='kpop', cat='kpop', chip='kpop',
         title='K-Pop in Seoul — dance classes, hanbok & music-show studios | Seoul in Pocket',
+        title_zh='首尔 K-Pop — 舞蹈课、韩服与音乐节目工作室 | Seoul in Pocket',
         desc='K-pop dance classes with a video, hanbok rentals near Gyeongbokgung and the Seoul studios that run '
              'music-show recordings — verified booking links on Creatrip and Klook.',
         h1_en=('K-Pop, <em>in one day</em>.', 'K-Pop, <em>in one day</em>.'),
@@ -61,6 +63,7 @@ PAGES = [
     dict(
         slug='food', cat='cafe', chip='cafe',
         title='Food & cafés in Seoul — chicken, ginseng soup, hanok tea houses | Seoul in Pocket',
+        title_zh='首尔美食与咖啡 — 炸鸡、参鸡汤与韩屋茶室 | Seoul in Pocket',
         desc='Where we actually eat in Seoul: fried chicken delivered to your hotel, ginseng chicken soup in Seochon, '
              'toast at 7am in Myeongdong and tea in a 100-year-old hanok.',
         h1_en=('Eat like <em>a local</em>.', 'Eat like <em>a local</em>.'),
@@ -73,6 +76,7 @@ PAGES = [
     dict(
         slug='stays', cat='stay', chip='stay',
         title='Hanok stays & hotels in Seoul — Bukchon to Gangnam | Seoul in Pocket',
+        title_zh='首尔韩屋与住宿 — 从北村到江南的酒店 | Seoul in Pocket',
         desc='Hanok guesthouses in Bukchon, five-star towers in Gangnam and quiet rooms near the airport bus — '
              'each card opens the live rate on Creatrip, Klook or Trip.com.',
         h1_en=('Sleep in a <em>hanok</em>.', 'Sleep in a <em>hanok</em>.'),
@@ -85,6 +89,7 @@ PAGES = [
     dict(
         slug='tickets', cat='ticket', chip='ticket',
         title='Seoul tickets & tours — palaces, airport trains, theme parks | Seoul in Pocket',
+        title_zh='首尔门票与一日游 — 宫殿、机场快线、主题乐园 | Seoul in Pocket',
         desc='Gyeongbokgung admission, the AREX airport train, Lotte World, DMZ and day tours that leave from Seoul — '
              'every card opens the real Klook, Trip.com or Creatrip product page.',
         h1_en=('Skip the <em>queue</em>.', 'Skip the <em>queue</em>.'),
@@ -97,6 +102,7 @@ PAGES = [
     dict(
         slug='deals', cat='deals', chip='deals',
         title='Seoul deals — discounted stays, tickets and clinics | Seoul in Pocket',
+        title_zh='首尔优惠 — 本周折扣住宿、门票与诊所 | Seoul in Pocket',
         desc='Picks with a struck-through price or a partner discount right now — Seoul stays, tickets, clinics and '
              'tours, with the real booking link on Creatrip, Klook or Trip.com.',
         h1_en=('This week&rsquo;s <em>deals</em>.', 'This week&rsquo;s <em>deals</em>.'),
@@ -123,9 +129,14 @@ def is_deal(card):
     return bool(m and DEAL_BADGE.search(m.group(1)))
 
 
-def seo_block(title, desc, url):
+def _attr(v):
+    """A value for an HTML attribute (titles carry & and ’)."""
+    return v.replace('&', '&amp;').replace('"', '&quot;').replace('<', '&lt;')
+
+
+def seo_block(title, desc, url, title_zh=''):
     return f'''  <!-- SEO:BEGIN -->
-  <title>{title}</title>
+  <title data-title-en="{_attr(title)}" data-title-zh="{_attr(title_zh)}">{title}</title>
   <meta name="description" content="{desc}">
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{desc}">
@@ -182,7 +193,8 @@ def build_category(page):
         dropped = [c for c in cards if card_category(c) != page['cat']]
 
     n = len(kept)
-    s = SEO_RE.sub(lambda m: seo_block(page['title'], page['desc'], SITE + '/' + page['slug'] + '/'), s, count=1)
+    s = SEO_RE.sub(lambda m: seo_block(page['title'], page['desc'], SITE + '/' + page['slug'] + '/',
+                                       page.get('title_zh', '')), s, count=1)
     s = HERO_RE.sub(lambda m: hero_block(page['n_en'], page['n_zh'], page['h1_en'], page['h1_zh'],
                                          page['lede_en'], page['lede_zh']), s, count=1)
 
@@ -215,7 +227,7 @@ def build_map_page():
         'The Seoul Pocket Map — free 4K map & saved Google map | Seoul in Pocket',
         'Download the illustrated Seoul Pocket Map in 4K (English or Chinese) and open the 23 saved spots in one '
         'Google map, plus the four metro hubs we walk friends through.',
-        SITE + '/map/'), s, count=1)
+        SITE + '/map/', '首尔口袋地图 — 免费 4K 地图与谷歌地图收藏 | Seoul in Pocket'), s, count=1)
 
     hero = '''  <section class="hero" id="top">
     <span class="hero-badge" data-en="Free · 4K · EN / 中文" data-zh="免费 · 4K · 中英">Free · 4K · EN / 中文</span>
@@ -251,7 +263,7 @@ LEGAL_SHELL = '''<!DOCTYPE html>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <title>{title}</title>
+  <title data-title-en="{title_attr}" data-title-zh="{title_zh_attr}">{title}</title>
   <meta name="description" content="{desc}">
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{desc}">
@@ -314,8 +326,18 @@ LEGAL_SHELL = '''<!DOCTYPE html>
       var zh = false;
       function apply() {{
         document.documentElement.setAttribute('data-lang', zh ? 'zh' : 'en');
+        document.documentElement.setAttribute('lang', zh ? 'zh-Hans' : 'en');
         document.querySelectorAll('[data-zh]').forEach(function (el) {{
           el.textContent = el.getAttribute(zh ? 'data-zh' : 'data-en');
+        }});
+        var t = document.querySelector('title');
+        if (t) {{
+          var v = t.getAttribute(zh ? 'data-title-zh' : 'data-title-en');
+          if (v) document.title = v;
+        }}
+        document.querySelectorAll('[data-aria-zh]').forEach(function (el) {{
+          var v = el.getAttribute(zh ? 'data-aria-zh' : 'data-aria-en');
+          if (v) el.setAttribute('aria-label', v);
         }});
         var btn = document.querySelector('[data-lang-toggle]');
         if (btn) btn.textContent = zh ? '中文 / EN' : 'EN / 中文';
@@ -334,12 +356,13 @@ LEGAL_SHELL = '''<!DOCTYPE html>
 '''
 
 
-def build_legal(slug, title, desc, body):
+def build_legal(slug, title, desc, body, title_zh):
     s = INDEX
     style = re.search(r'  <style>\n(.*?)\n  </style>', s, re.S).group(1)
     gtag = re.search(r'  <script>\n    \(function \(\) \{\n      var q = location.search.*?  </script>', s, re.S).group(0)
     html_out = LEGAL_SHELL.format(
-        html_tag=HTML_TAG, title=title, desc=desc, url=SITE + '/' + slug + '/', style=style, gtag=gtag, body=body)
+        html_tag=HTML_TAG, title=title, title_attr=_attr(title), title_zh_attr=_attr(title_zh),
+        title_zh=title_zh, desc=desc, url=SITE + '/' + slug + '/', style=style, gtag=gtag, body=body)
     write_page(slug, html_out)
 
 
@@ -425,7 +448,7 @@ import p2_content
 
 STYLE_BLOCK = re.search(r'  <style>\n(.*?)\n  </style>', INDEX, re.S).group(1)
 GTAG_BLOCK = re.search(r'  <script>\n    \(function \(\) \{\n      var q = location.search.*?  </script>', INDEX, re.S).group(0)
-CHIPS_BLOCK = re.search(r'  <div class="chips-rail">.*?</nav>\n  </div>', INDEX, re.S).group(0)
+CHIPS_BLOCK = re.search(r'  <div class="chips-rail">.*?\n  </div>', INDEX, re.S).group(0)
 FOOTER_BLOCK = re.search(r'  <footer class="site-footer">.*?</footer>', INDEX, re.S).group(0)
 # The shared footer's "Seoul Picks" button opens a modal that only exists on the home page.
 FOOTER_BLOCK = re.sub(r'\n\s*<button type="button" class="footer-social-link" onclick="openVipModal\(\)".*?</button>', '', FOOTER_BLOCK, flags=re.S)
@@ -846,6 +869,15 @@ GUIDE_SHELL = '''<!DOCTYPE html>
           var v = el.getAttribute(zh ? 'data-zh' : 'data-en');
           if (v !== null) el.textContent = v;
         });
+        var t = document.querySelector('title');
+        if (t) {
+          var v = t.getAttribute(zh ? 'data-title-zh' : 'data-title-en');
+          if (v) document.title = v;
+        }
+        document.querySelectorAll('[data-aria-zh]').forEach(function (el) {
+          var v = el.getAttribute(zh ? 'data-aria-zh' : 'data-aria-en');
+          if (v) el.setAttribute('aria-label', v);
+        });
       }
       window.toggleGuideLang = function () {
         zh = !zh;
@@ -925,7 +957,7 @@ def _guide_main(g):
         _lang('Prices on the cards are the partner’s live prices on the day you open them; '
               'booking links may earn us a commission at no extra cost to you.',
               '卡片上的价格是你打开当天的合作方实时价格；通过预订链接下单我们可能获得少量佣金，你支付的价格不变。'))
-    seo = seo_block(g['title'], g['desc'], url)
+    seo = seo_block(g['title'], g['desc'], url, g['title_zh'])
     badge = _lang(g['badge_en'], g['badge_zh'])
     h1 = _lang(g['h1_en'], g['h1_zh'])
     lede = _lang(g['lede_en'], g['lede_zh'], prose=True)
@@ -1012,7 +1044,7 @@ def build_guides():
         _lang('Let’s see what you find—send us the good ones\n'
               'on Instagram @seoulinpocket.',
               '发现了好地方，\n就在 Instagram @seoulinpocket 告诉我们。', prose=True))
-    seo = seo_block(it['title'], it['desc'], url)
+    seo = seo_block(it['title'], it['desc'], url, it['title_zh'])
     cta = ('<a class="btn-hero btn-hero--solid" href="#day-1">%s</a>\n'
            '      <a class="btn-hero" href="#sleep">%s</a>'
            % (_lang('Start with Day 1', '从第 1 天开始'), _lang('Where to sleep', '住哪里')))
@@ -1079,7 +1111,7 @@ def build_guides_index():
         _lang('The map and the tickets', '地图与门票'),
         _lang('Free 4K map', '免费 4K 地图'), _lang('Tickets & tours', '门票与一日游'),
         MAP_CARD)
-    seo = seo_block(title, desc, url)
+    seo = seo_block(title, desc, url, '首尔攻略 — 退税、机场换钱、宫殿开放时间、末班车 | Seoul in Pocket')
     cta = ('<a class="btn-hero btn-hero--solid" href="/guides/tax-refund/">%s</a>\n'
            '      <a class="btn-hero" href="/itinerary/3-days/">%s</a>'
            % (_lang('Start with tax refund', '先看退税'), _lang('The 3-day plan', '三日路线')))
@@ -1101,8 +1133,8 @@ if __name__ == '__main__':
         print(f"{page['slug']}: {n} cards")
     build_map_page()
     print('map page built')
-    build_legal('about', 'About Seoul in Pocket — who makes this list', 'Who makes the Seoul in Pocket list, how the 101 picks are chosen, how often it is updated and how the site makes money.', ABOUT_BODY)
-    build_legal('privacy', 'Privacy policy — Seoul in Pocket', 'What Seoul in Pocket collects: Google Analytics, the newsletter box, partner cookies and how to opt out.', PRIVACY_BODY)
+    build_legal('about', 'About Seoul in Pocket — who makes this list', 'Who makes the Seoul in Pocket list, how the 101 picks are chosen, how often it is updated and how the site makes money.', ABOUT_BODY, '关于 Seoul in Pocket — 这份清单是谁做的')
+    build_legal('privacy', 'Privacy policy — Seoul in Pocket', 'What Seoul in Pocket collects: Google Analytics, the newsletter box, partner cookies and how to opt out.', PRIVACY_BODY, '隐私政策 — Seoul in Pocket')
     print('about + privacy built')
     build_guides()
     build_guides_index()

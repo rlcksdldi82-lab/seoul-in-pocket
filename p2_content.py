@@ -21,6 +21,7 @@ TAX_REFUND = dict(
     num='01',
     nav_en='Tax refund', nav_zh='退税',
     title='Korea tax refund 2026 — the ₩15,000 rule, at the till or at the airport | Seoul in Pocket',
+    title_zh='韩国退税 2026 — 1.5 万韩元门槛，收银台或机场办理 | Seoul in Pocket',
     desc='How the Korean VAT refund works in 2026: ₩15,000 minimum per receipt, immediate refund '
          'under ₩1,000,000 at the counter, ₩5,000,000 per trip, the airport desk order, and what no '
          'longer qualifies (clinic and cosmetic procedures ended 31 December 2025).',
@@ -152,6 +153,7 @@ AIRPORT_MONEY = dict(
     slug='airport-exchange',
     nav_en='Airport money', nav_zh='机场换钱',
     title='Money at Incheon Airport — exchange counters, WOWPASS, T-money (2026) | Seoul in Pocket',
+    title_zh='仁川机场换钱 — 兑换柜台、WOWPASS、T-money（2026）| Seoul in Pocket',
     desc='Where the exchange counters are at Incheon T1 and T2 and which are open 24 hours, how WOWPASS '
          'works in 2026 (fees, limits, the CU kiosk that only takes won), what a T-money card costs, and how '
          'much cash a three-day trip really needs.',
@@ -245,6 +247,7 @@ PALACE_HOURS = dict(
     slug='palace-hours',
     nav_en='Palace hours', nav_zh='宫殿时间',
     title='Seoul’s five palaces in 2026 — closing days, hours, tickets and hanbok | Seoul in Pocket',
+    title_zh='首尔五大宫殿 2026 — 休宫日、开放时间、门票与韩服 | Seoul in Pocket',
     desc='Gyeongbokgung closes Tuesdays; Changdeokgung, Changgyeonggung and Deoksugung close Mondays. '
          'Winter hours, ticket prices, the ₩6,000 combined ticket, free entry in hanbok, and how to book '
          'Changdeokgung’s Secret Garden.',
@@ -341,6 +344,7 @@ LAST_TRAIN = dict(
     slug='last-train',
     nav_en='Last train', nav_zh='末班车',
     title='Seoul last trains in 2026 — subway, AREX, night buses and taxis | Seoul in Pocket',
+    title_zh='首尔末班车 2026 — 地铁、机场快线、夜班公交与出租车 | Seoul in Pocket',
     desc='When Seoul’s subway stops (roughly 23:30–00:30 in the centre), the last AREX trains to and from '
          'Incheon Airport, the 14 owl buses that run all night for ₩2,500, and what a late taxi really costs.',
     badge_en='Guide 04 · After midnight', badge_zh='攻略 04 · 午夜之后',
@@ -429,6 +433,7 @@ ITINERARY = dict(
     blurb_zh='第 1 天老城、第 2 天江南与汉江、第 3 天弘大与圣水。\n按宫殿休日排好。',
     slug='3-days',
     title='Three days in Seoul — an hour-by-hour plan with the bookings | Seoul in Pocket',
+    title_zh='首尔三日游 — 按小时排的行程与预订 | Seoul in Pocket',
     desc='A three-day Seoul itinerary that works with palace closing days: the old city on day one, Gangnam and '
          'the river on day two, Hongdae and Seongsu on day three — with the ticket and booking for every stop.',
     badge_en='Itinerary · 3 days', badge_zh='行程 · 三天',
