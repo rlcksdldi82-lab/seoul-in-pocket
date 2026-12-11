@@ -2085,7 +2085,9 @@
        black, burgundy as the one accent, gold only as hairlines and one small
        masthead rule. No new fonts, no particle or snow effects, no layout,
        size or spacing change — so the 393px first screen and every link behave
-       exactly as before.
+       exactly as before. The only exception is the guide pages, where the chips
+       rail moves down 24px so the seasonal pair has a rule to sit on (see the
+       three points below).
        ══════════════════════════════════════════════════════════════════════ */
     html[data-season="holiday"] {
       --bg: #FAF8F1;                 /* warm paper */
@@ -2118,7 +2120,7 @@
        prose), gold dash, forest caps, in the language on screen. */
     html[data-season="holiday"] .hero::before,
     html[data-season="holiday"] .prose::before {
-      content: "Holiday in Seoul · Dec 2026";
+      content: "🎄  Holiday in Seoul · Dec 2026";
       display: block;
       margin-bottom: .7rem;
       padding-left: 13px;
@@ -2136,8 +2138,61 @@
     }
     html[data-season="holiday"][data-lang="zh"] .hero::before,
     html[data-season="holiday"][data-lang="zh"] .prose::before {
-      content: "首尔假日 · 2026 年 12 月";
+      content: "🎄  首尔假日 · 2026 年 12 月";
       letter-spacing: .18em;
+    }
+
+    /* Three small Christmas points, and no more than three. Each one is drawn
+       by a pseudo-element, so the copy, the language swap and the tap targets
+       are untouched: nothing below is inside a link, a button or the text JS
+       rewrites. Delete data-season="holiday" in January and all three go. */
+
+    /* (2) Santa and the reindeer perched on the rule above the category bar.
+       The rail is the chips scroller's box outside, so the pair is never
+       clipped by overflow-x and never sits inside the tap area. */
+    html[data-season="holiday"] .chips-rail {
+      position: relative;
+      max-width: var(--maxw);   /* the rule it sits on is this wide */
+      margin: 0 auto;
+    }
+    html[data-season="holiday"] .chips-rail::before,
+    html[data-season="holiday"] .chips-rail::after {
+      position: absolute;
+      top: 0;
+      font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+      font-size: 15px;
+      line-height: 1;
+      letter-spacing: 0;
+      pointer-events: none;      /* the chips under them stay tappable */
+      user-select: none;
+    }
+    html[data-season="holiday"] .chips-rail::before {
+      content: "🎅";
+      right: calc(var(--pad) + 21px);
+      transform: translateY(-100%);
+    }
+    html[data-season="holiday"] .chips-rail::after {
+      content: "🦌";
+      right: var(--pad);
+      font-size: 16px;
+      transform: translateY(-88%);
+    }
+    /* Under 360px the stats line reaches the right edge, so the pair would sit on
+       the language button. Leave those phones the tree and the gift. */
+    @media (max-width: 359px) {
+      html[data-season="holiday"] .chips-rail::before,
+      html[data-season="holiday"] .chips-rail::after { display: none; }
+    }
+
+    /* (3) One gift beside the list heading. */
+    html[data-season="holiday"] .list-head h2::before {
+      content: "🎁";
+      display: inline-block;
+      margin-right: .34em;
+      font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+      font-size: .78rem;
+      letter-spacing: 0;
+      vertical-align: .08em;
     }
 
     /* Gold hairlines wherever the eye meets a dark band or a rule. */
@@ -2295,12 +2350,19 @@
     .g-tl-body p { font-size: .78rem; line-height: 1.6; color: var(--muted); margin: 0; }
     .g-jump { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
 
+    /* Holiday skin on a guide: the chips bar here has no stats strip above it,
+       so the seasonal santa and reindeer get a rule of their own to sit on. */
+    html[data-season="holiday"] body.guide .chips-rail {
+      margin-top: 24px;
+      border-top: 1px solid var(--line);
+    }
+
   </style>
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@type": "Article", "headline": "Three days in Seoul — an hour-by-hour plan with the bookings | Seoul in Pocket", "description": "A three-day Seoul itinerary that works with palace closing days: the old city on day one, Gangnam and the river on day two, Hongdae and Seongsu on day three — with the ticket and booking for every stop.", "url": "https://seoulinpocket.com/itinerary/3-days/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://seoulinpocket.com/itinerary/3-days/"}, "publisher": {"@type": "Organization", "name": "Seoul in Pocket", "url": "https://seoulinpocket.com/"}, "dateModified": "2026-12-10", "inLanguage": "en"}
   </script>
 </head>
-<body>
+<body class="guide">
 
   <div class="page">
   <header class="site-head">
@@ -2317,6 +2379,7 @@
     </div>
   </header>
 
+  <div class="chips-rail">
   <nav class="chips-wrapper" id="chipGroup" aria-label="Browse by category">
     <a class="chip" href="/" data-chip="all" data-en="All" data-zh="全部">All</a>
     <a class="chip" href="/beauty/" data-chip="kbeauty" data-en="K-Beauty" data-zh="医美美妆">K-Beauty</a>
@@ -2329,6 +2392,7 @@
     <a class="chip" href="/guides/" data-chip="guides" data-en="Guides" data-zh="攻略">Guides</a>
     <a class="chip active" href="/itinerary/3-days/" data-chip="itinerary" data-en="3-day plan" data-zh="三日路线">3-day plan</a>
   </nav>
+  </div>
 
   <section class="hero" id="top">
     <span class="hero-badge"><span class="lang-en">Itinerary · 3 days</span><span class="lang-zh">行程 · 三天</span></span>

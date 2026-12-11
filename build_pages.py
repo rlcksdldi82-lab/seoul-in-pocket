@@ -424,7 +424,7 @@ import p2_content
 
 STYLE_BLOCK = re.search(r'  <style>\n(.*?)\n  </style>', INDEX, re.S).group(1)
 GTAG_BLOCK = re.search(r'  <script>\n    \(function \(\) \{\n      var q = location.search.*?  </script>', INDEX, re.S).group(0)
-CHIPS_BLOCK = re.search(r'  <nav class="chips-wrapper".*?</nav>', INDEX, re.S).group(0)
+CHIPS_BLOCK = re.search(r'  <div class="chips-rail">.*?</nav>\n  </div>', INDEX, re.S).group(0)
 FOOTER_BLOCK = re.search(r'  <footer class="site-footer">.*?</footer>', INDEX, re.S).group(0)
 # The shared footer's "Seoul Picks" button opens a modal that only exists on the home page.
 FOOTER_BLOCK = re.sub(r'\n\s*<button type="button" class="footer-social-link" onclick="openVipModal\(\)".*?</button>', '', FOOTER_BLOCK, flags=re.S)
@@ -626,6 +626,13 @@ GUIDE_CSS = '''
     .g-tl-body strong { display: block; font-size: .86rem; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
     .g-tl-body p { font-size: .78rem; line-height: 1.6; color: var(--muted); margin: 0; }
     .g-jump { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+
+    /* Holiday skin on a guide: the chips bar here has no stats strip above it,
+       so the seasonal santa and reindeer get a rule of their own to sit on. */
+    html[data-season="holiday"] body.guide .chips-rail {
+      margin-top: 24px;
+      border-top: 1px solid var(--line);
+    }
 '''
 
 GUIDE_SHELL = '''<!DOCTYPE html>
@@ -649,7 +656,7 @@ GUIDE_SHELL = '''<!DOCTYPE html>
   </style>
 {{JSONLD}}
 </head>
-<body>
+<body class="guide">
 
   <div class="page">
   <header class="site-head">
