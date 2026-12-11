@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+  <!-- legs, dangling over the rule -->
+  <rect x="9.15" y="18.4" width="2.3" height="4.6" rx="1.1" fill="#133A2C"/>
+  <rect x="12.55" y="18.4" width="2.3" height="4.6" rx="1.1" fill="#133A2C"/>
+  <!-- coat -->
+  <path d="M12 8.2c3.35 0 5.55 2.7 5.55 6 0 3.2-2.45 5.2-5.55 5.2s-5.55-2-5.55-5.2c0-3.3 2.2-6 5.55-6z" fill="#8B1E2B"/>
+  <!-- beard: narrower than the coat, so the red shows as shoulders -->
+  <path d="M12 8.9c2.5 0 4.1 1.9 4.1 4.5 0 2.9-1.75 4.7-4.1 4.7s-4.1-1.8-4.1-4.7c0-2.6 1.6-4.5 4.1-4.5z" fill="#FAF8F1"/>
+  <!-- face -->
+  <circle cx="12" cy="11.5" r="2.45" fill="#F1CDA9"/>
+  <circle cx="11.15" cy="11.3" r=".42" fill="#133A2C"/>
+  <circle cx="12.85" cy="11.3" r=".42" fill="#133A2C"/>
+  <!-- hat: cream brim with one gold hairline on it, so the brim never
+       merges into the beard and the line never crosses the face -->
+  <rect x="6.2" y="6.5" width="11.6" height="2.1" rx="1.05" fill="#FAF8F1"/>
+  <rect x="6.3" y="7.95" width="11.4" height=".45" rx=".22" fill="#CBA24A"/>
+  <path d="M8.1 6.75C8.9 2.9 10.7 1.2 12.7 1.95c1.6.6 2.1 2.8 2.35 4.5l.3.3z" fill="#8B1E2B"/>
+  <!-- pom -->
+  <circle cx="15.6" cy="2.1" r="1.5" fill="#FAF8F1"/>
+</svg>

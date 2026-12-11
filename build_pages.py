@@ -262,6 +262,7 @@ LEGAL_SHELL = '''<!DOCTYPE html>
   <link rel="canonical" href="{url}">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#FAFAF8">
+  <meta name="color-scheme" content="light only">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -644,6 +645,7 @@ GUIDE_SHELL = '''<!DOCTYPE html>
 {{SEO}}
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#FAFAF8">
+  <meta name="color-scheme" content="light only">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

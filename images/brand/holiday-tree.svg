@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+  <!-- star -->
+  <path d="M12 1.2l1.2 2.6 2.65 1.05-2.65 1.05L12 8.5 10.8 5.9 8.15 4.85 10.8 3.8z" fill="#CBA24A"/>
+  <!-- tiers, light to deep -->
+  <path d="M12 6.1l3.05 4.9H8.95z" fill="#26634B"/>
+  <path d="M12 8.9l4.15 6H7.85z" fill="#1B4C3A"/>
+  <path d="M12 12.2l5.15 7.4H6.85z" fill="#133A2C"/>
+  <!-- trunk -->
+  <path d="M10.75 19.4h2.5v3h-2.5z" fill="#8B1E2B"/>
+</svg>

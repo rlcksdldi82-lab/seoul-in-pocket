@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+  <!-- box -->
+  <rect x="3.4" y="10.3" width="17.2" height="10.9" rx="1.4" fill="#8B1E2B"/>
+  <!-- lid -->
+  <rect x="2.6" y="7.3" width="18.8" height="3.7" rx="1.2" fill="#A32433"/>
+  <!-- ribbon, down the middle -->
+  <rect x="10.5" y="7.3" width="3" height="13.9" fill="#CBA24A"/>
+  <!-- bow -->
+  <path d="M12 7.1C10.2 4.2 7 3.8 6.5 5.6c-.5 1.9 2.7 2.5 5.5 1.7z" fill="#CBA24A"/>
+  <path d="M12 7.1c1.8-2.9 5-3.3 5.5-1.5.5 1.9-2.7 2.5-5.5 1.7z" fill="#CBA24A"/>
+  <circle cx="12" cy="7.05" r="1.15" fill="#E2C27A"/>
+</svg>
