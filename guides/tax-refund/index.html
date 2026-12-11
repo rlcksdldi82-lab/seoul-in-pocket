@@ -2476,14 +2476,20 @@
          the plain wrap they had before. */
       .g-wrap h2 { text-wrap: balance; }
       .g-picks .spot-title { text-wrap: balance; }
+      /* Prose gets the same treatment: a sentence block whose last line held one or
+         two words now evens its lines out. Same line count and same height as a
+         plain wrap — the words just sit closer to the measure — so this replaces the
+         forced break we used to put in the copy, without lengthening the page.
+         Blocks longer than the browser's balance limit (about 6 lines) keep the
+         plain wrap, and browsers without 'balance' ignore the line. */
+      .g-wrap .sent, body.guide .hero p .sent, .g-wrap p, .g-wrap li, .g-wrap .g-fact dd,
+      .g-wrap .g-callout p, .g-wrap .g-tl-body p, .g-wrap .g-day-sub, body.guide .hero p {
+        text-wrap: balance;
+      }
       /* The card description under a pick is running text too, but only inside
          the guide pages — index.html keeps its own size. */
       .g-picks .spot-desc { font-size: .785rem; letter-spacing: -.006em; }
     }
-
-    /* A phone break inside a sentence: it holds at 640px and below, and closes up
-       on a wider screen, where the column wraps the sentence by itself. */
-    @media (min-width: 641px) { br.mb { display: none; } }
 
     /* Holiday skin on a guide: the chips bar here has no stats strip above it,
        so the seasonal santa and reindeer get a rule of their own to sit on. The
@@ -2579,28 +2585,28 @@
   <article class="g-wrap">
   <p class="g-meta"><span class="lang-en"><span class="sent">Checked 10 December 2026</span><span class="sent">Korea Customs Service</span><span class="sent">VAT special rules for foreign tourists</span></span><span class="lang-zh"><span class="sent">核对日期：2026 年 12 月 10 日</span><span class="sent">韩国关税厅指南</span><span class="sent">外国游客增值税特例规定</span></span></p>
 
-  <p><span class="lang-en"><span class="sent">The short version: shop where you see a <strong>TAX FREE</strong> sign and hand over your passport at the till.</span><span class="sent">The cashier takes the tax off the price<br class="mb"> before you pay.</span><span class="sent">Anything the till cannot handle becomes a paper slip you claim before you fly.</span></span><span class="lang-zh"><span class="sent">一句话版本：在门口有 <strong>TAX FREE</strong> 标志的店，结账时出示护照。</span><span class="sent">收银员会在你付款前直接扣掉税金。</span><span class="sent">收银台处理不了的金额会给你一张退税单，离境前再办理。</span></span></p>
+  <p><span class="lang-en"><span class="sent">The short version: shop where you see a <strong>TAX FREE</strong> sign and hand over your passport at the till.</span><span class="sent">The cashier takes the tax off the price before you pay.</span><span class="sent">Anything the till cannot handle becomes a paper slip you claim before you fly.</span></span><span class="lang-zh"><span class="sent">一句话版本：在门口有 <strong>TAX FREE</strong> 标志的店，结账时出示护照。</span><span class="sent">收银员会在你付款前直接扣掉税金。</span><span class="sent">收银台处理不了的金额会给你一张退税单，离境前再办理。</span></span></p>
 
   <h2><span class="lang-en">Three ways to get the money</span><span class="lang-zh">三种拿回钱的方式</span></h2>
 
   <dl class="g-facts">
     <div class="g-fact"><dt><span class="lang-en">At the till</span><span class="lang-zh">收银台即时退税</span></dt><dd><span class="lang-en">Before you pay — the tax is already off the price</span><span class="lang-zh">付款前直接少付，税金当场扣掉</span></dd></div>
-    <div class="g-fact"><dt><span class="lang-en">In town</span><span class="lang-zh">市区退税</span></dt><dd><span class="lang-en"><span class="sent">Before you fly, with the shop’s slip<br class="mb"> at a refund counter or kiosk</span></span><span class="lang-zh">离境前，用店里的退税单到市区退税点或机器办理</span></dd></div>
+    <div class="g-fact"><dt><span class="lang-en">In town</span><span class="lang-zh">市区退税</span></dt><dd><span class="lang-en"><span class="sent">Before you fly, with the shop’s slip at a refund counter or kiosk</span></span><span class="lang-zh">离境前，用店里的退税单到市区退税点或机器办理</span></dd></div>
     <div class="g-fact"><dt><span class="lang-en">At the airport</span><span class="lang-zh">机场退税</span></dt><dd><span class="lang-en">On departure day, after the customs check</span><span class="lang-zh">离境当天，海关确认之后办理</span></dd></div>
   </dl>
 
   <dl class="g-facts">
     <div class="g-fact"><dt><span class="lang-en">Minimum</span><span class="lang-zh">最低金额</span></dt><dd><span class="lang-en">₩15,000 per receipt, tax included</span><span class="lang-zh">每张小票 1.5 万韩元（含税）</span></dd></div>
-    <div class="g-fact"><dt><span class="lang-en">At the till</span><span class="lang-zh">收银台上限</span></dt><dd><span class="lang-en"><span class="sent">One receipt under ₩1,000,000;<br class="mb"> ₩5,000,000 in total per trip</span></span><span class="lang-zh">单张小票低于 100 万韩元；每人每次入境合计 500 万韩元</span></dd></div>
+    <div class="g-fact"><dt><span class="lang-en">At the till</span><span class="lang-zh">收银台上限</span></dt><dd><span class="lang-en"><span class="sent">One receipt under ₩1,000,000; ₩5,000,000 in total per trip</span></span><span class="lang-zh">单张小票低于 100 万韩元；每人每次入境合计 500 万韩元</span></dd></div>
     <div class="g-fact"><dt><span class="lang-en">In town</span><span class="lang-zh">市区上限</span></dt><dd><span class="lang-en">One receipt up to ₩6,000,000</span><span class="lang-zh">单张小票最多 600 万韩元</span></dd></div>
-    <div class="g-fact"><dt><span class="lang-en">Deadline</span><span class="lang-zh">期限</span></dt><dd><span class="lang-en"><span class="sent">Leave Korea within 3 months<br class="mb"> of the purchase, goods unused</span></span><span class="lang-zh">购买后 3 个月内离境，商品未使用</span></dd></div>
+    <div class="g-fact"><dt><span class="lang-en">Deadline</span><span class="lang-zh">期限</span></dt><dd><span class="lang-en"><span class="sent">Leave Korea within 3 months of the purchase, goods unused</span></span><span class="lang-zh">购买后 3 个月内离境，商品未使用</span></dd></div>
   </dl>
 
-  <div class="g-callout"><p><span class="lang-en"><span class="sent">The ₩15,000 floor has been the rule since 1 January 2024 — a lot of older blog posts still say ₩30,000.</span><span class="sent">The ₩1,000,000 and ₩5,000,000 ceilings came up to their current level on the same date.</span></span><span class="lang-zh"><span class="sent">1.5 万韩元的下限从 2024 年 1 月 1 日起就是规定 ——<br class="mb"> 很多旧攻略还写着 3 万韩元。</span><span class="sent">100 万韩元和 500 万韩元的额度也是同一天调整到现在的水平。</span></span></p></div>
+  <div class="g-callout"><p><span class="lang-en"><span class="sent">The ₩15,000 floor has been the rule since 1 January 2024 — a lot of older blog posts still say ₩30,000.</span><span class="sent">The ₩1,000,000 and ₩5,000,000 ceilings came up to their current level on the same date.</span></span><span class="lang-zh"><span class="sent">1.5 万韩元的下限从 2024 年 1 月 1 日起就是规定 —— 很多旧攻略还写着 3 万韩元。</span><span class="sent">100 万韩元和 500 万韩元的额度也是同一天调整到现在的水平。</span></span></p></div>
 
   <h2><span class="lang-en">Who can claim it</span><span class="lang-zh">谁可以退</span></h2>
 
-  <div class="lang-en"><ul><li>Foreign nationals staying in Korea for less than six months, not working or doing business here.</li><li><span class="sent">Overseas Koreans, two years abroad or more,<br class="mb"> visiting for three months or less.</span></li><li>Not eligible: diplomats, stationed military personnel, anyone on a longer stay, and purchases made in a company’s name or through an agent.</li><li><span class="sent">Bring the original passport —<br class="mb"> a photo of it on your phone is not enough,<br class="mb"> because the shop scans the document.</span></li></ul></div>
+  <div class="lang-en"><ul><li>Foreign nationals staying in Korea for less than six months, not working or doing business here.</li><li><span class="sent">Overseas Koreans, two years abroad or more, visiting for three months or less.</span></li><li>Not eligible: diplomats, stationed military personnel, anyone on a longer stay, and purchases made in a company’s name or through an agent.</li><li><span class="sent">Bring the original passport — a photo of it on your phone is not enough, because the shop scans the document.</span></li></ul></div>
   <div class="lang-zh"><ul><li>在韩国停留不满 6 个月、且不在韩国工作或经商的外国人。</li><li>在海外居住满 2 年、本次停留不超过 3 个月的海外韩人。</li><li>不能退：外交人员、驻韩军人、长期停留者，以及以公司名义或通过代办购买的商品。</li><li>必须带护照原件 —— 手机里的照片不行，店里要扫护照。</li></ul></div>
 
   <h2><span class="lang-en">At the till, in four steps</span><span class="lang-zh">收银台退税，四步</span></h2>
@@ -2612,25 +2618,25 @@
     <li><span class="lang-en">Pay the reduced price and keep the refund slip — customs may want it on the way out.</span><span class="lang-zh">按折后价付款，并保留退税单 —— 出境时海关可能会看。</span></li>
   </ol>
 
-  <div class="g-callout"><p><span class="lang-en"><span class="sent">One receipt, one calculation.</span><span class="sent">Three ₩6,000 items paid separately get nothing; the same ₩18,000 paid together is a refund.</span><span class="sent">Never split one purchase into two receipts<br class="mb"> to slip under a limit — shops can lose their tax-free licence for that.</span></span><span class="lang-zh"><span class="sent">一张小票算一次。</span><span class="sent">三件 6,000 韩元的商品分开付，一分钱都退不到；合成一张 18,000 韩元的就能退。</span><span class="sent">千万不要为了压低金额而把一笔消费拆成两张小票 —— 店家可能因此被取消退税资格。</span></span></p></div>
+  <div class="g-callout"><p><span class="lang-en"><span class="sent">One receipt, one calculation.</span><span class="sent">Three ₩6,000 items paid separately get nothing; the same ₩18,000 paid together is a refund.</span><span class="sent">Never split one purchase into two receipts to slip under a limit — shops can lose their tax-free licence for that.</span></span><span class="lang-zh"><span class="sent">一张小票算一次。</span><span class="sent">三件 6,000 韩元的商品分开付，一分钱都退不到；合成一张 18,000 韩元的就能退。</span><span class="sent">千万不要为了压低金额而把一笔消费拆成两张小票 —— 店家可能因此被取消退税资格。</span></span></p></div>
 
   <h2><span class="lang-en">How much actually comes back</span><span class="lang-zh">实际能退回多少</span></h2>
 
-  <p><span class="lang-en"><span class="sent">The VAT inside a Korean price is one eleventh of it — ₩9,090 on a ₩100,000 receipt.</span><span class="sent">The refund operator keeps a fee, so you see roughly ₩6,000–7,500 of that.</span><span class="sent">Plan on about 5–8% of the receipt, and treat it as a discount rather than a windfall.</span></span><span class="lang-zh"><span class="sent">韩国标价里的增值税约为价格的十一分之一 —— 10 万韩元的小票里有 9,090 韩元税。</span><span class="sent">退税公司会收一点手续费，<br class="mb"> 所以你实际拿到大约 6,000–7,500 韩元。</span><span class="sent">按小票金额的 5–8% 估算，把它当作折扣，而不是意外之财。</span></span></p>
+  <p><span class="lang-en"><span class="sent">The VAT inside a Korean price is one eleventh of it — ₩9,090 on a ₩100,000 receipt.</span><span class="sent">The refund operator keeps a fee, so you see roughly ₩6,000–7,500 of that.</span><span class="sent">Plan on about 5–8% of the receipt, and treat it as a discount rather than a windfall.</span></span><span class="lang-zh"><span class="sent">韩国标价里的增值税约为价格的十一分之一 —— 10 万韩元的小票里有 9,090 韩元税。</span><span class="sent">退税公司会收一点手续费，所以你实际拿到大约 6,000–7,500 韩元。</span><span class="sent">按小票金额的 5–8% 估算，把它当作折扣，而不是意外之财。</span></span></p>
 
   <h2><span class="lang-en">At the airport: the order matters</span><span class="lang-zh">机场退税：顺序很重要</span></h2>
 
   <p><span class="lang-en"><span class="sent">Incheon’s refund desks and kiosks are in the departure hall on level 3, before security.</span><span class="sent">The mistake people make is checking a bag that holds the goods and then being asked to show them.</span></span><span class="lang-zh"><span class="sent">仁川机场的退税柜台和退税机在 3 楼出发大厅、安检之前。</span><span class="sent">最常见的失误是：把装着商品的行李先托运了，结果被要求出示商品。</span></span></p>
 
   <ol class="g-steps">
-    <li><span class="lang-en"><span class="sent">Arrive three hours early if any single receipt<br class="mb"> is ₩1,000,000 or more —<br class="mb"> those need a customs stamp.</span></span><span class="lang-zh">如果有一张 100 万韩元以上的小票，请提前 3 小时到机场 —— 这种需要海关盖章。</span></li>
+    <li><span class="lang-en"><span class="sent">Arrive three hours early if any single receipt is ₩1,000,000 or more — those need a customs stamp.</span></span><span class="lang-zh">如果有一张 100 万韩元以上的小票，请提前 3 小时到机场 —— 这种需要海关盖章。</span></li>
     <li><span class="lang-en">Do the refund step <strong>before</strong> you check the bag that holds the shopping.</span><span class="lang-zh">先办理退税，<strong>再</strong>托运装着商品的行李。</span></li>
-    <li><span class="lang-en"><span class="sent">At the kiosk, scan your passport<br class="mb"> and each refund slip.</span><span class="sent">The screen shows the amount in won.</span></span><span class="lang-zh">在退税机上扫描护照和每一张退税单，屏幕会显示可退韩元金额。</span></li>
-    <li><span class="lang-en"><span class="sent">Choose cash (won, dollars, yen or yuan)<br class="mb"> or a card refund.</span><span class="sent">Cash at the counter is instant;<br class="mb"> card refunds take a few weeks.</span></span><span class="lang-zh"><span class="sent">选择现金（韩元、美元、日元、人民币）或退回银行卡。</span><span class="sent">柜台现金当场拿到，退卡需要几周。</span></span></li>
+    <li><span class="lang-en"><span class="sent">At the kiosk, scan your passport and each refund slip.</span><span class="sent">The screen shows the amount in won.</span></span><span class="lang-zh">在退税机上扫描护照和每一张退税单，屏幕会显示可退韩元金额。</span></li>
+    <li><span class="lang-en"><span class="sent">Choose cash (won, dollars, yen or yuan) or a card refund.</span><span class="sent">Cash at the counter is instant; card refunds take a few weeks.</span></span><span class="lang-zh"><span class="sent">选择现金（韩元、美元、日元、人民币）或退回银行卡。</span><span class="sent">柜台现金当场拿到，退卡需要几周。</span></span></li>
     <li><span class="lang-en">Then check in, go through security, and spend the won you just got.</span><span class="lang-zh">然后办登机、过安检，把刚拿到的韩元花掉。</span></li>
   </ol>
 
-  <p><span class="lang-en"><span class="sent">Goods have to be unused and packed so a customs officer can look at them.</span><span class="sent">If you post the refund slip instead, or skip the customs step on a big-ticket receipt,<br class="mb"> the refund can be cancelled.</span></span><span class="lang-zh"><span class="sent">商品必须未使用、且方便海关查看。</span><span class="sent">如果是邮寄退税单，<br class="mb"> 或大额小票忘了海关确认，退税款可能被取消。</span></span></p>
+  <p><span class="lang-en"><span class="sent">Goods have to be unused and packed so a customs officer can look at them.</span><span class="sent">If you post the refund slip instead, or skip the customs step on a big-ticket receipt, the refund can be cancelled.</span></span><span class="lang-zh"><span class="sent">商品必须未使用、且方便海关查看。</span><span class="sent">如果是邮寄退税单，或大额小票忘了海关确认，退税款可能被取消。</span></span></p>
 
   <h2><span class="lang-en">What stopped qualifying in 2026</span><span class="lang-zh">2026 年起不再能退的项目</span></h2>
 

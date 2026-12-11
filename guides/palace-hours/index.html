@@ -2476,14 +2476,20 @@
          the plain wrap they had before. */
       .g-wrap h2 { text-wrap: balance; }
       .g-picks .spot-title { text-wrap: balance; }
+      /* Prose gets the same treatment: a sentence block whose last line held one or
+         two words now evens its lines out. Same line count and same height as a
+         plain wrap — the words just sit closer to the measure — so this replaces the
+         forced break we used to put in the copy, without lengthening the page.
+         Blocks longer than the browser's balance limit (about 6 lines) keep the
+         plain wrap, and browsers without 'balance' ignore the line. */
+      .g-wrap .sent, body.guide .hero p .sent, .g-wrap p, .g-wrap li, .g-wrap .g-fact dd,
+      .g-wrap .g-callout p, .g-wrap .g-tl-body p, .g-wrap .g-day-sub, body.guide .hero p {
+        text-wrap: balance;
+      }
       /* The card description under a pick is running text too, but only inside
          the guide pages — index.html keeps its own size. */
       .g-picks .spot-desc { font-size: .785rem; letter-spacing: -.006em; }
     }
-
-    /* A phone break inside a sentence: it holds at 640px and below, and closes up
-       on a wider screen, where the column wraps the sentence by itself. */
-    @media (min-width: 641px) { br.mb { display: none; } }
 
     /* Holiday skin on a guide: the chips bar here has no stats strip above it,
        so the seasonal santa and reindeer get a rule of their own to sit on. The
@@ -2584,7 +2590,7 @@
   <dl class="g-facts">
     <div class="g-fact"><dt><span class="lang-en">Mondays</span><span class="lang-zh">周一休</span></dt><dd><span class="lang-en">Changdeokgung, Changgyeonggung, Deoksugung, the royal tombs, Sungnyemun (Namdaemun)</span><span class="lang-zh">昌德宫、昌庆宫、德寿宫、朝鲜王陵、崇礼门（南大门）</span></dd></div>
     <div class="g-fact"><dt><span class="lang-en">Tuesdays</span><span class="lang-zh">周二休</span></dt><dd><span class="lang-en">Gyeongbokgung, Jongmyo, Chilgung</span><span class="lang-zh">景福宫、宗庙、七宫</span></dd></div>
-    <div class="g-fact"><dt><span class="lang-en">If a holiday lands on it</span><span class="lang-zh">若遇公休日</span></dt><dd><span class="lang-en"><span class="sent">The palace opens that day and closes<br class="mb"> on the next non-holiday day instead</span></span><span class="lang-zh">当天照常开放，改为下一个非公休日休息</span></dd></div>
+    <div class="g-fact"><dt><span class="lang-en">If a holiday lands on it</span><span class="lang-zh">若遇公休日</span></dt><dd><span class="lang-en"><span class="sent">The palace opens that day and closes on the next non-holiday day instead</span></span><span class="lang-zh">当天照常开放，改为下一个非公休日休息</span></dd></div>
   </dl>
 
   <div class="g-callout"><p><span class="lang-en"><span class="sent">The practical rule: Monday is Gyeongbokgung day, Tuesday is Changdeokgung day.</span><span class="sent">If your only full day in Seoul is a Monday, go to Gyeongbokgung and Bukchon; on a Tuesday, go to Changdeokgung and Insadong.</span></span><span class="lang-zh"><span class="sent">实用规则：周一去景福宫，周二去昌德宫。</span><span class="sent">如果你在首尔只有一天完整时间 —— 周一就去景福宫和北村，周二就去昌德宫和仁寺洞。</span></span></p></div>
@@ -2608,24 +2614,24 @@
     <div class="g-fact"><dt><span class="lang-en">Changdeokgung</span><span class="lang-zh">昌德宫</span></dt><dd><span class="lang-en">₩3,000; Secret Garden (Huwon) ₩5,000 extra and needs a palace ticket too</span><span class="lang-zh">3,000 韩元；后苑另收 5,000 韩元，且需同时持有宫殿门票</span></dd></div>
     <div class="g-fact"><dt><span class="lang-en">Changgyeonggung · Deoksugung · Jongmyo</span><span class="lang-zh">昌庆宫·德寿宫·宗庙</span></dt><dd><span class="lang-en">₩1,000 each</span><span class="lang-zh">各 1,000 韩元</span></dd></div>
     <div class="g-fact"><dt><span class="lang-en">Combined ticket</span><span class="lang-zh">通票</span></dt><dd><span class="lang-en">₩6,000 for the four palaces plus Jongmyo, one visit each, valid six months</span><span class="lang-zh">6,000 韩元，四大宫加宗庙各一次，六个月内有效</span></dd></div>
-    <div class="g-fact"><dt><span class="lang-en">Free entry</span><span class="lang-zh">免费入场</span></dt><dd><span class="lang-en"><span class="sent">Under 19 and 65+ (ID), anyone in hanbok,<br class="mb"> and every Wednesday except Gyeongbokgung<br class="mb"> and the Secret Garden</span></span><span class="lang-zh"><span class="sent">18 岁及以下、65 岁以上（需证件）、穿韩服者，<br class="mb"> 以及每周三（景福宫与后苑除外）</span></span></dd></div>
+    <div class="g-fact"><dt><span class="lang-en">Free entry</span><span class="lang-zh">免费入场</span></dt><dd><span class="lang-en"><span class="sent">Under 19 and 65+ (ID), anyone in hanbok, and every Wednesday except Gyeongbokgung and the Secret Garden</span></span><span class="lang-zh"><span class="sent">18 岁及以下、65 岁以上（需证件）、穿韩服者，以及每周三（景福宫与后苑除外）</span></span></dd></div>
   </dl>
 
-  <p><span class="lang-en"><span class="sent">The ₩6,000 combined ticket pays for itself at the third palace and is sold at any of the five ticket offices.</span><span class="sent">It is also the cheapest way<br class="mb"> to see two palaces in one day:<br class="mb"> Gyeongbokgung in the morning,<br class="mb"> Changdeokgung after lunch,<br class="mb"> a 20-minute walk between them.</span></span><span class="lang-zh"><span class="sent">6,000 韩元的通票看到第三座宫就回本，五个售票处都能买。</span><span class="sent">它也是一天看两座宫最便宜的方式 ——<br class="mb"> 上午景福宫、午后昌德宫，<br class="mb"> 两处步行约 20 分钟。</span></span></p>
+  <p><span class="lang-en"><span class="sent">The ₩6,000 combined ticket pays for itself at the third palace and is sold at any of the five ticket offices.</span><span class="sent">It is also the cheapest way to see two palaces in one day: Gyeongbokgung in the morning, Changdeokgung after lunch, a 20-minute walk between them.</span></span><span class="lang-zh"><span class="sent">6,000 韩元的通票看到第三座宫就回本，五个售票处都能买。</span><span class="sent">它也是一天看两座宫最便宜的方式 —— 上午景福宫、午后昌德宫，两处步行约 20 分钟。</span></span></p>
 
   <h2><span class="lang-en">Hanbok: wear it and the gate is free</span><span class="lang-zh">韩服：穿上就免门票</span></h2>
 
-  <p><span class="lang-en"><span class="sent">Anyone in hanbok enters free,<br class="mb"> whatever their nationality —<br class="mb"> that is the actual rule, not a tourist promotion.</span><span class="sent">Rental shops cluster around Gyeongbokgung station and the west gate.</span><span class="sent">A basic two-hour rental starts around ₩10,000; ₩25,000–35,000 buys hair styling and a bag.</span><span class="sent">Shops open at 09:00 and the good ones are booked out on weekends.</span></span><span class="lang-zh"><span class="sent">穿韩服者不分国籍一律免费 ——<br class="mb"> 这是正式规定，不是旅游促销。</span><span class="sent">租借店集中在景福宫站和西门一带。</span><span class="sent">基本两小时约 1 万韩元起；2.5–3.5 万韩元可含发型和手袋。</span><span class="sent">店家 09:00 开门，周末好店会被订满。</span></span></p>
+  <p><span class="lang-en"><span class="sent">Anyone in hanbok enters free, whatever their nationality — that is the actual rule, not a tourist promotion.</span><span class="sent">Rental shops cluster around Gyeongbokgung station and the west gate.</span><span class="sent">A basic two-hour rental starts around ₩10,000; ₩25,000–35,000 buys hair styling and a bag.</span><span class="sent">Shops open at 09:00 and the good ones are booked out on weekends.</span></span><span class="lang-zh"><span class="sent">穿韩服者不分国籍一律免费 —— 这是正式规定，不是旅游促销。</span><span class="sent">租借店集中在景福宫站和西门一带。</span><span class="sent">基本两小时约 1 万韩元起；2.5–3.5 万韩元可含发型和手袋。</span><span class="sent">店家 09:00 开门，周末好店会被订满。</span></span></p>
 
   <p><span class="lang-en"><span class="sent">Two things nobody tells you.</span><span class="sent">The palace stone paths are uneven, so bring flat shoes.</span><span class="sent">In winter the hanbok skirt is warmer than it looks, but the walk between Gyeongbokgung and Bukchon is uphill in places.</span></span><span class="lang-zh"><span class="sent">两个没人提醒的细节。</span><span class="sent">宫内石板路不平，请穿平底鞋。</span><span class="sent">冬天韩服裙子比看起来暖和，但从景福宫走到北村有几段上坡。</span></span></p>
 
   <h2><span class="lang-en">The one booking that sells out</span><span class="lang-zh">唯一会卖完的预约</span></h2>
 
-  <p><span class="lang-en"><span class="sent">Changdeokgung’s Secret Garden (Huwon)<br class="mb"> is a separate, timed, guided walk —<br class="mb"> not part of the palace ticket.</span><span class="sent">In December and January the English tour leaves at 10:30, 11:30 and 14:30, and each slot is capped.</span><span class="sent">Online booking opens six days ahead at 10:00; the rest is sold at the gate from 09:00.</span><span class="sent">Spring and autumn sell out within minutes.</span></span><span class="lang-zh"><span class="sent">昌德宫后苑（秘苑）是单独收费、定时、需随解说员进入的路线，不含在宫殿门票里。</span><span class="sent">12–1 月的英语场次为 10:30、11:30、14:30，每场限人数。</span><span class="sent">网上预约在参观日前 6 天 10:00 开放，其余名额当天 09:00 起现场发售。</span><span class="sent">春秋两季几分钟内售完。</span></span></p>
+  <p><span class="lang-en"><span class="sent">Changdeokgung’s Secret Garden (Huwon) is a separate, timed, guided walk — not part of the palace ticket.</span><span class="sent">In December and January the English tour leaves at 10:30, 11:30 and 14:30, and each slot is capped.</span><span class="sent">Online booking opens six days ahead at 10:00; the rest is sold at the gate from 09:00.</span><span class="sent">Spring and autumn sell out within minutes.</span></span><span class="lang-zh"><span class="sent">昌德宫后苑（秘苑）是单独收费、定时、需随解说员进入的路线，不含在宫殿门票里。</span><span class="sent">12–1 月的英语场次为 10:30、11:30、14:30，每场限人数。</span><span class="sent">网上预约在参观日前 6 天 10:00 开放，其余名额当天 09:00 起现场发售。</span><span class="sent">春秋两季几分钟内售完。</span></span></p>
 
   <h2><span class="lang-en">The guard ceremony, and the evening openers</span><span class="lang-zh">换岗仪式与夜间开放</span></h2>
 
-  <p><span class="lang-en"><span class="sent">Gyeongbokgung’s royal guard changing ceremony runs at 10:00 and 14:00 at Gwanghwamun, about 20 minutes, free, and not on Tuesdays.</span><span class="sent">The 09:35 public training inside the gate<br class="mb"> is the quieter photo.</span><span class="sent">For an evening palace, Deoksugung and Changgyeonggung stay open until 21:00 all year;</span><span class="sent">Gyeongbokgung’s night opening is a separate<br class="mb"> seasonal programme with its own booking,<br class="mb"> not a year-round late closing.</span></span><span class="lang-zh"><span class="sent">景福宫守门将换岗仪式在光化门 10:00 与 14:00 各一场，约 20 分钟，免费，周二不举行。</span><span class="sent">门前 09:35 的公开训练人更少，更好拍照。</span><span class="sent">想看夜间的宫殿，德寿宫与昌庆宫全年开放到 21:00；景福宫夜间开放是另行预约的季节性项目，不是全年延时。</span></span></p>
+  <p><span class="lang-en"><span class="sent">Gyeongbokgung’s royal guard changing ceremony runs at 10:00 and 14:00 at Gwanghwamun, about 20 minutes, free, and not on Tuesdays.</span><span class="sent">The 09:35 public training inside the gate is the quieter photo.</span><span class="sent">For an evening palace, Deoksugung and Changgyeonggung stay open until 21:00 all year;</span><span class="sent">Gyeongbokgung’s night opening is a separate seasonal programme with its own booking, not a year-round late closing.</span></span><span class="lang-zh"><span class="sent">景福宫守门将换岗仪式在光化门 10:00 与 14:00 各一场，约 20 分钟，免费，周二不举行。</span><span class="sent">门前 09:35 的公开训练人更少，更好拍照。</span><span class="sent">想看夜间的宫殿，德寿宫与昌庆宫全年开放到 21:00；景福宫夜间开放是另行预约的季节性项目，不是全年延时。</span></span></p>
 
   <div class="g-picks" id="picks">
     <div class="g-picks-head"><h3><span class="lang-en">Book the palace day</span><span class="lang-zh">订好这一天的宫殿行程</span></h3><span>Creatrip · Klook · Trip.com</span></div>
@@ -2802,9 +2808,9 @@
   </div>
 
 
-  <p><span class="lang-en"><span class="sent">The gate ticket is ₩3,000; the cards below are the online versions and tours, which cost a little more and save you the ticket queue.</span><span class="sent">If you plan four or more paid attractions,<br class="mb"> the Discover Seoul Pass usually works out<br class="mb"> cheaper than buying each one.</span></span><span class="lang-zh"><span class="sent">现场门票 3,000 韩元；下面这些卡片是在线票和含导览的产品，价格略高但省去排队。</span><span class="sent">如果你打算去四个以上收费景点，Discover Seoul Pass 通常比单买便宜。</span></span></p>
+  <p><span class="lang-en"><span class="sent">The gate ticket is ₩3,000; the cards below are the online versions and tours, which cost a little more and save you the ticket queue.</span><span class="sent">If you plan four or more paid attractions, the Discover Seoul Pass usually works out cheaper than buying each one.</span></span><span class="lang-zh"><span class="sent">现场门票 3,000 韩元；下面这些卡片是在线票和含导览的产品，价格略高但省去排队。</span><span class="sent">如果你打算去四个以上收费景点，Discover Seoul Pass 通常比单买便宜。</span></span></p>
 
-  <p><span class="lang-en"><span class="sent">More tickets — the airport train, theme parks, DMZ — sit on the <a href="/tickets/">Tickets &amp; Tours shelf</a>.</span><span class="sent">The hanbok shops that photograph best<br class="mb"> are on the <a href="/kpop/">K-Pop shelf</a>.</span></span><span class="lang-zh"><span class="sent">机场铁路、主题乐园、DMZ 等门票<br class="mb"> 在<a href="/tickets/">门票与一日游页</a>。</span><span class="sent">最好拍的韩服店在<a href="/kpop/">K-Pop 打卡页</a>。</span></span></p>
+  <p><span class="lang-en"><span class="sent">More tickets — the airport train, theme parks, DMZ — sit on the <a href="/tickets/">Tickets &amp; Tours shelf</a>.</span><span class="sent">The hanbok shops that photograph best are on the <a href="/kpop/">K-Pop shelf</a>.</span></span><span class="lang-zh"><span class="sent">机场铁路、主题乐园、DMZ 等门票在<a href="/tickets/">门票与一日游页</a>。</span><span class="sent">最好拍的韩服店在<a href="/kpop/">K-Pop 打卡页</a>。</span></span></p>
   </article>
 
   <section class="g-end" id="map">

@@ -2476,14 +2476,20 @@
          the plain wrap they had before. */
       .g-wrap h2 { text-wrap: balance; }
       .g-picks .spot-title { text-wrap: balance; }
+      /* Prose gets the same treatment: a sentence block whose last line held one or
+         two words now evens its lines out. Same line count and same height as a
+         plain wrap — the words just sit closer to the measure — so this replaces the
+         forced break we used to put in the copy, without lengthening the page.
+         Blocks longer than the browser's balance limit (about 6 lines) keep the
+         plain wrap, and browsers without 'balance' ignore the line. */
+      .g-wrap .sent, body.guide .hero p .sent, .g-wrap p, .g-wrap li, .g-wrap .g-fact dd,
+      .g-wrap .g-callout p, .g-wrap .g-tl-body p, .g-wrap .g-day-sub, body.guide .hero p {
+        text-wrap: balance;
+      }
       /* The card description under a pick is running text too, but only inside
          the guide pages — index.html keeps its own size. */
       .g-picks .spot-desc { font-size: .785rem; letter-spacing: -.006em; }
     }
-
-    /* A phone break inside a sentence: it holds at 640px and below, and closes up
-       on a wider screen, where the column wraps the sentence by itself. */
-    @media (min-width: 641px) { br.mb { display: none; } }
 
     /* Holiday skin on a guide: the chips bar here has no stats strip above it,
        so the seasonal santa and reindeer get a rule of their own to sit on. The
@@ -2583,8 +2589,8 @@
 
   <ol class="g-steps">
     <li><span class="lang-en"><span class="sent">Walk out of arrivals and find a bank counter on the same floor.</span><span class="sent">Incheon’s best ones are open 24 hours.</span></span><span class="lang-zh"><span class="sent">出关后就在同一层找银行窗口。</span><span class="sent">仁川最好的几个窗口是 24 小时营业的。</span></span></li>
-    <li><span class="lang-en"><span class="sent">Change what you need for two days —<br class="mb"> ₩50,000 to ₩100,000 —<br class="mb"> not your whole budget.</span></span><span class="lang-zh">只换两天的量 —— 5 万到 10 万韩元 —— 不要一次把预算全换掉。</span></li>
-    <li><span class="lang-en">Buy a T-money card at the CU or GS25 and load ₩20,000–30,000 on it.</span><span class="lang-zh"><span class="sent">在 CU 或 GS25 买一张 T-money 卡，<br class="mb"> 并充值 2–3 万韩元。</span></span></li>
+    <li><span class="lang-en"><span class="sent">Change what you need for two days — ₩50,000 to ₩100,000 — not your whole budget.</span></span><span class="lang-zh">只换两天的量 —— 5 万到 10 万韩元 —— 不要一次把预算全换掉。</span></li>
+    <li><span class="lang-en">Buy a T-money card at the CU or GS25 and load ₩20,000–30,000 on it.</span><span class="lang-zh"><span class="sent">在 CU 或 GS25 买一张 T-money 卡，并充值 2–3 万韩元。</span></span></li>
     <li><span class="lang-en"><span class="sent">Take the AREX or the limousine bus into town.</span><span class="sent">Keep the receipt for nothing in particular.</span></span><span class="lang-zh">坐机场铁路或机场大巴进城。</span></li>
   </ol>
 
@@ -2594,9 +2600,9 @@
     <div class="g-fact"><dt><span class="lang-en">ATMs</span><span class="lang-zh">ATM</span></dt><dd><span class="lang-en"><span class="sent">Global ATMs on the same floor, 24h</span><span class="sent">your bank’s foreign fee applies</span></span><span class="lang-zh">同一层有 24 小时环球 ATM，按你发卡行的境外手续费计算</span></dd></div>
   </dl>
 
-  <p><span class="lang-en"><span class="sent">Airport counters are convenient, not cheap: expect a spread of a few percent.</span><span class="sent">If you are changing a large amount in US dollars, the private booths around Myeongdong usually beat the airport by 1–3%.</span><span class="sent">Change a little at the airport and the rest in town.</span></span><span class="lang-zh"><span class="sent">机场窗口方便，但不便宜：买卖差价通常有几个百分点。</span><span class="sent">如果要换较大金额的美元，<br class="mb"> 明洞一带的私人兑换所通常比机场好 1–3%。</span><span class="sent">机场少换一点，其余进城再换。</span></span></p>
+  <p><span class="lang-en"><span class="sent">Airport counters are convenient, not cheap: expect a spread of a few percent.</span><span class="sent">If you are changing a large amount in US dollars, the private booths around Myeongdong usually beat the airport by 1–3%.</span><span class="sent">Change a little at the airport and the rest in town.</span></span><span class="lang-zh"><span class="sent">机场窗口方便，但不便宜：买卖差价通常有几个百分点。</span><span class="sent">如果要换较大金额的美元，明洞一带的私人兑换所通常比机场好 1–3%。</span><span class="sent">机场少换一点，其余进城再换。</span></span></p>
 
-  <div class="g-callout"><p><span class="lang-en"><span class="sent">Do not buy won back at the airport<br class="mb"> on the way home.</span><span class="sent">You lose the spread twice in one trip,<br class="mb"> and the arrival counters are the busiest,<br class="mb"> worst-priced place to do it.</span></span><span class="lang-zh"><span class="sent">回程时不要在机场把韩元换回去。</span><span class="sent">一趟旅程里会吃两次差价，<br class="mb"> 而且到达层的窗口是价格最差、人最多的地方。</span></span></p></div>
+  <div class="g-callout"><p><span class="lang-en"><span class="sent">Do not buy won back at the airport on the way home.</span><span class="sent">You lose the spread twice in one trip, and the arrival counters are the busiest, worst-priced place to do it.</span></span><span class="lang-zh"><span class="sent">回程时不要在机场把韩元换回去。</span><span class="sent">一趟旅程里会吃两次差价，而且到达层的窗口是价格最差、人最多的地方。</span></span></p></div>
 
   <h2><span class="lang-en">WOWPASS in 2026: what changed</span><span class="lang-zh">2026 年的 WOWPASS 有什么变化</span></h2>
 
@@ -2610,15 +2616,15 @@
     <div class="g-fact"><dt><span class="lang-en">Withdrawal</span><span class="lang-zh">取现</span></dt><dd><span class="lang-en">₩1,000 per withdrawal, up to ₩100,000 at a time</span><span class="lang-zh">每次手续费 1,000 韩元，单次最多 10 万韩元</span></dd></div>
   </dl>
 
-  <div class="g-callout"><p><span class="lang-en"><span class="sent">The WOWPASS machines inside Incheon T1 and T2<br class="mb"> are in the CU convenience stores<br class="mb"> and take <strong>won cash only</strong> —<br class="mb"> they will not exchange your dollars.</span><span class="sent">Change money at a bank counter first,<br class="mb"> or use a machine in Seoul<br class="mb"> (Gimpo Airport’s machine does everything).</span></span><span class="lang-zh"><span class="sent">仁川 T1、T2 的 WOWPASS 机器设在 CU 便利店里，<strong>只收韩元现金</strong>，不能把美元换进去。</span><span class="sent">先在银行窗口换钱，或到首尔再找机器（金浦机场的机器功能齐全）。</span></span></p></div>
+  <div class="g-callout"><p><span class="lang-en"><span class="sent">The WOWPASS machines inside Incheon T1 and T2 are in the CU convenience stores and take <strong>won cash only</strong> — they will not exchange your dollars.</span><span class="sent">Change money at a bank counter first, or use a machine in Seoul (Gimpo Airport’s machine does everything).</span></span><span class="lang-zh"><span class="sent">仁川 T1、T2 的 WOWPASS 机器设在 CU 便利店里，<strong>只收韩元现金</strong>，不能把美元换进去。</span><span class="sent">先在银行窗口换钱，或到首尔再找机器（金浦机场的机器功能齐全）。</span></span></p></div>
 
   <h2><span class="lang-en">T-money: the card you will use every day</span><span class="lang-zh">T-money：每天都会用的那张卡</span></h2>
 
-  <p><span class="lang-en"><span class="sent">A T-money card costs ₩2,500 at any convenience store (some tourist designs are ₩4,000).</span><span class="sent">You load it with cash at the counter<br class="mb"> or at a station machine.</span><span class="sent">It pays for the subway, city buses, the airport train and most taxis, and it is the difference between ₩1,550 and ₩1,650 on every subway ride.</span></span><span class="lang-zh"><span class="sent">T-money 卡在任何便利店 2,500 韩元（部分观光设计款 4,000 韩元）。</span><span class="sent">在柜台或地铁站机器用现金充值。</span><span class="sent">可用于地铁、市内公交、机场铁路和大部分出租车；刷卡地铁每次 1,550 韩元，现金则要 1,650 韩元。</span></span></p>
+  <p><span class="lang-en"><span class="sent">A T-money card costs ₩2,500 at any convenience store (some tourist designs are ₩4,000).</span><span class="sent">You load it with cash at the counter or at a station machine.</span><span class="sent">It pays for the subway, city buses, the airport train and most taxis, and it is the difference between ₩1,550 and ₩1,650 on every subway ride.</span></span><span class="lang-zh"><span class="sent">T-money 卡在任何便利店 2,500 韩元（部分观光设计款 4,000 韩元）。</span><span class="sent">在柜台或地铁站机器用现金充值。</span><span class="sent">可用于地铁、市内公交、机场铁路和大部分出租车；刷卡地铁每次 1,550 韩元，现金则要 1,650 韩元。</span></span></p>
 
   <dl class="g-facts">
     <div class="g-fact"><dt><span class="lang-en">Subway</span><span class="lang-zh">地铁</span></dt><dd><span class="lang-en">₩1,550 with a card, ₩1,650 in cash (10 km base)</span><span class="lang-zh">刷卡 1,550 韩元，现金 1,650 韩元（10 公里内）</span></dd></div>
-    <div class="g-fact"><dt><span class="lang-en">Transfers</span><span class="lang-zh">换乘</span></dt><dd><span class="lang-en">Bus ↔ subway free within 30 minutes — 60 minutes between 21:00 and 07:00</span><span class="lang-zh"><span class="sent">公交与地铁 30 分钟内换乘免费 ——<br class="mb"> 21:00 至次日 07:00 为 60 分钟</span></span></dd></div>
+    <div class="g-fact"><dt><span class="lang-en">Transfers</span><span class="lang-zh">换乘</span></dt><dd><span class="lang-en">Bus ↔ subway free within 30 minutes — 60 minutes between 21:00 and 07:00</span><span class="lang-zh"><span class="sent">公交与地铁 30 分钟内换乘免费 —— 21:00 至次日 07:00 为 60 分钟</span></span></dd></div>
     <div class="g-fact"><dt><span class="lang-en">Refund</span><span class="lang-zh">退卡</span></dt><dd><span class="lang-en">Return the card at a convenience store before you fly: balance back minus ₩500, in cash</span><span class="lang-zh">回国前在便利店退卡：余额扣除 500 韩元后以现金退还</span></dd></div>
   </dl>
 
@@ -2630,7 +2636,7 @@
 
   <h2><span class="lang-en">Changing money in Myeongdong</span><span class="lang-zh">在明洞换钱</span></h2>
 
-  <p><span class="lang-en"><span class="sent">The private exchange booths around Myeongdong Station and the Chinese embassy building generally beat bank and airport rates on US dollars.</span><span class="sent">They give the best rate on clean $100 notes.</span><span class="sent">Bring unmarked, untorn notes;<br class="mb"> a passport is sometimes asked for,<br class="mb"> and the booths close in the evening.</span></span><span class="lang-zh"><span class="sent">明洞站与中国大使馆一带的私人兑换所，美元汇率通常好于银行和机场。</span><span class="sent">干净的 100 美元纸币汇率最好。</span><span class="sent">请带无涂写、无破损的纸币；偶尔会被要求出示护照；这些兑换所晚上会关门。</span></span></p>
+  <p><span class="lang-en"><span class="sent">The private exchange booths around Myeongdong Station and the Chinese embassy building generally beat bank and airport rates on US dollars.</span><span class="sent">They give the best rate on clean $100 notes.</span><span class="sent">Bring unmarked, untorn notes; a passport is sometimes asked for, and the booths close in the evening.</span></span><span class="lang-zh"><span class="sent">明洞站与中国大使馆一带的私人兑换所，美元汇率通常好于银行和机场。</span><span class="sent">干净的 100 美元纸币汇率最好。</span><span class="sent">请带无涂写、无破损的纸币；偶尔会被要求出示护照；这些兑换所晚上会关门。</span></span></p>
 
   <div class="g-picks" id="picks">
     <div class="g-picks-head"><h3><span class="lang-en">Book before you land</span><span class="lang-zh">落地前先订好</span></h3><span>Creatrip · Klook · Trip.com</span></div>

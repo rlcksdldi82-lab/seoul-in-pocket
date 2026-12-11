@@ -2476,14 +2476,20 @@
          the plain wrap they had before. */
       .g-wrap h2 { text-wrap: balance; }
       .g-picks .spot-title { text-wrap: balance; }
+      /* Prose gets the same treatment: a sentence block whose last line held one or
+         two words now evens its lines out. Same line count and same height as a
+         plain wrap — the words just sit closer to the measure — so this replaces the
+         forced break we used to put in the copy, without lengthening the page.
+         Blocks longer than the browser's balance limit (about 6 lines) keep the
+         plain wrap, and browsers without 'balance' ignore the line. */
+      .g-wrap .sent, body.guide .hero p .sent, .g-wrap p, .g-wrap li, .g-wrap .g-fact dd,
+      .g-wrap .g-callout p, .g-wrap .g-tl-body p, .g-wrap .g-day-sub, body.guide .hero p {
+        text-wrap: balance;
+      }
       /* The card description under a pick is running text too, but only inside
          the guide pages — index.html keeps its own size. */
       .g-picks .spot-desc { font-size: .785rem; letter-spacing: -.006em; }
     }
-
-    /* A phone break inside a sentence: it holds at 640px and below, and closes up
-       on a wider screen, where the column wraps the sentence by itself. */
-    @media (min-width: 641px) { br.mb { display: none; } }
 
     /* Holiday skin on a guide: the chips bar here has no stats strip above it,
        so the seasonal santa and reindeer get a rule of their own to sit on. The
@@ -2587,17 +2593,17 @@
   </a>
   <a class="g-row" href="/guides/airport-exchange/">
     <span class="g-row-num">02</span>
-    <span class="g-row-body"><span class="g-row-title"><span class="lang-en">Airport money</span><span class="lang-zh">机场换钱</span></span><span class="g-row-sub"><span class="lang-en"><span class="sent">The 24-hour counters at T1 and T2,<br class="mb"> WOWPASS fees and limits.</span><span class="sent">Then T-money, how much cash to carry, and where to change money in Myeongdong.</span></span><span class="lang-zh"><span class="sent">T1、T2 的 24 小时窗口、WOWPASS 的费用与额度。</span><span class="sent">还有 T-money、该带多少现金，以及在明洞去哪里换钱。</span></span></span></span>
+    <span class="g-row-body"><span class="g-row-title"><span class="lang-en">Airport money</span><span class="lang-zh">机场换钱</span></span><span class="g-row-sub"><span class="lang-en"><span class="sent">The 24-hour counters at T1 and T2, WOWPASS fees and limits.</span><span class="sent">Then T-money, how much cash to carry, and where to change money in Myeongdong.</span></span><span class="lang-zh"><span class="sent">T1、T2 的 24 小时窗口、WOWPASS 的费用与额度。</span><span class="sent">还有 T-money、该带多少现金，以及在明洞去哪里换钱。</span></span></span></span>
     <span class="g-row-arrow" aria-hidden="true">→</span>
   </a>
   <a class="g-row" href="/guides/palace-hours/">
     <span class="g-row-num">03</span>
-    <span class="g-row-body"><span class="g-row-title"><span class="lang-en">Palace hours</span><span class="lang-zh">宫殿时间</span></span><span class="g-row-sub"><span class="lang-en"><span class="sent">Three palaces close Monday, two close Tuesday.</span><span class="sent">Winter hours, ₩6,000 combined ticket,<br class="mb"> free entry in hanbok.</span></span><span class="lang-zh"><span class="sent">三座宫周一休、两座周二休。</span><span class="sent">冬季时间、6,000 韩元通票、穿韩服免费入场。</span></span></span></span>
+    <span class="g-row-body"><span class="g-row-title"><span class="lang-en">Palace hours</span><span class="lang-zh">宫殿时间</span></span><span class="g-row-sub"><span class="lang-en"><span class="sent">Three palaces close Monday, two close Tuesday.</span><span class="sent">Winter hours, ₩6,000 combined ticket, free entry in hanbok.</span></span><span class="lang-zh"><span class="sent">三座宫周一休、两座周二休。</span><span class="sent">冬季时间、6,000 韩元通票、穿韩服免费入场。</span></span></span></span>
     <span class="g-row-arrow" aria-hidden="true">→</span>
   </a>
   <a class="g-row" href="/guides/last-train/">
     <span class="g-row-num">04</span>
-    <span class="g-row-body"><span class="g-row-title"><span class="lang-en">Last train</span><span class="lang-zh">末班车</span></span><span class="g-row-sub"><span class="lang-en"><span class="sent">When the subway stops,<br class="mb"> the last AREX to and from the airport.</span><span class="sent">The 14 owl buses, and what a late taxi costs.</span></span><span class="lang-zh"><span class="sent">地铁几点停、机场铁路往返末班。</span><span class="sent">14 条深夜巴士，以及深夜出租车要多少钱。</span></span></span></span>
+    <span class="g-row-body"><span class="g-row-title"><span class="lang-en">Last train</span><span class="lang-zh">末班车</span></span><span class="g-row-sub"><span class="lang-en"><span class="sent">When the subway stops, the last AREX to and from the airport.</span><span class="sent">The 14 owl buses, and what a late taxi costs.</span></span><span class="lang-zh"><span class="sent">地铁几点停、机场铁路往返末班。</span><span class="sent">14 条深夜巴士，以及深夜出租车要多少钱。</span></span></span></span>
     <span class="g-row-arrow" aria-hidden="true">→</span>
   </a>
   <a class="g-row" href="/itinerary/3-days/">

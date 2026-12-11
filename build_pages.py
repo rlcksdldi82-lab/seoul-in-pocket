@@ -476,11 +476,11 @@ MISSING_CARDS = []
 # becomes <span class="sent">, which GUIDE_CSS stacks as a block with a few pixels
 # of air — the line break plus a small gap between ideas.
 #
-# An explicit \n is a phone break. Where it falls mid-sentence (the last chunk does
-# not end on a full stop) the join is kept as <br class="mb">, which only breaks at
-# 640px and below: the phone gets the shorter line it needs, and the desktop column
-# still reads as one sentence. A \n after a full stop is a new idea, so it stays a
-# block at every width.
+# An explicit \n left in the copy is not a break any more. It used to become a
+# forced <br> on the phone, which cut a sentence that fits its line into two stubs
+# and made the pages long to scroll. A \n that falls mid-sentence now closes up with
+# a space inside the same block and the phone wraps the sentence by itself; only a
+# sentence end (or a '·' between facts) starts a new block.
 SENT_ZH = re.compile(r'(?<=[。！？])(?!</)')
 SENT_EN = re.compile(r'(?<=[.!?])\s+(?=<(?!/)|[A-Z0-9\u201c\u2018"₩])', re.U)
 # A semicolon between two full clauses is a break too; a list's "x; y" stays.
@@ -494,9 +494,18 @@ MARK = '\x00'
 ENTITIES = (('&amp;', '\x01'), ('&#39;', '\x02'), ('&quot;', '\x03'), ('&nbsp;', '\x04'))
 
 
+# A cut that lands mid-sentence is closed up rather than broken: a space between
+# words, nothing between two CJK glyphs (a space there reads as a gap).
+CJK_END = re.compile(r'[\u3000-\u303f\u3400-\u9fff\uff00-\uffef]$')
+
+
+def _join(prev, nxt):
+    return prev + nxt if CJK_END.search(prev) else prev + ' ' + nxt
+
+
 def _units(s, dots=False):
-    """Prose string -> [(text, joins_previous)]. `joins_previous` is True for a
-    break that only holds on a phone (a \n that falls mid-sentence)."""
+    """Prose string -> [text], one entry per block. A \n that falls mid-sentence is
+    joined into its block instead of starting a new one."""
     out = []
     for k, v in ENTITIES:
         s = s.replace(k, v)
@@ -529,25 +538,22 @@ def _units(s, dots=False):
             first = False
     for k, v in ENTITIES:
         out = [(u.replace(v, k), soft) for u, soft in out]
-    return out
+    merged = []
+    for text, soft in out:
+        if soft and merged:
+            merged[-1] = _join(merged[-1], text)
+            continue
+        merged.append(text)
+    return merged
 
 
 def _prose(s, dots=False):
     units = _units(s, dots)
-    if len(units) < 2:
+    if not units:
         return s
-    html, open_span = [], False
-    for text, soft in units:
-        if soft and open_span:
-            html.append('<br class="mb"> ' + text)
-            continue
-        if open_span:
-            html.append('</span>')
-        html.append('<span class="sent">' + text)
-        open_span = True
-    if open_span:
-        html.append('</span>')
-    return ''.join(html)
+    if len(units) < 2 and '\n' not in s:
+        return s
+    return ''.join('<span class="sent">' + u + '</span>' for u in units)
 
 
 def _prose_html(s):
@@ -782,14 +788,20 @@ GUIDE_CSS = '''
          the plain wrap they had before. */
       .g-wrap h2 { text-wrap: balance; }
       .g-picks .spot-title { text-wrap: balance; }
+      /* Prose gets the same treatment: a sentence block whose last line held one or
+         two words now evens its lines out. Same line count and same height as a
+         plain wrap — the words just sit closer to the measure — so this replaces the
+         forced break we used to put in the copy, without lengthening the page.
+         Blocks longer than the browser's balance limit (about 6 lines) keep the
+         plain wrap, and browsers without 'balance' ignore the line. */
+      .g-wrap .sent, body.guide .hero p .sent, .g-wrap p, .g-wrap li, .g-wrap .g-fact dd,
+      .g-wrap .g-callout p, .g-wrap .g-tl-body p, .g-wrap .g-day-sub, body.guide .hero p {
+        text-wrap: balance;
+      }
       /* The card description under a pick is running text too, but only inside
          the guide pages — index.html keeps its own size. */
       .g-picks .spot-desc { font-size: .785rem; letter-spacing: -.006em; }
     }
-
-    /* A phone break inside a sentence: it holds at 640px and below, and closes up
-       on a wider screen, where the column wraps the sentence by itself. */
-    @media (min-width: 641px) { br.mb { display: none; } }
 
     /* Holiday skin on a guide: the chips bar here has no stats strip above it,
        so the seasonal santa and reindeer get a rule of their own to sit on. The
@@ -1031,7 +1043,7 @@ def build_guides():
               'but keeps Changdeokgung.',
               '如果第一天完整日是周三到周日，就照这个顺序走。\n'
               '第一天是周一，先从第 2 天开始。\n'
-              '是周二，第 1 天去掉景福宫、改去昌德宫。',
+              '如果是周二，第 1 天去掉景福宫、改去昌德宫。',
               prose=True),
         '\n'.join(jump), _lang('Where to sleep', '住哪里'),
         '\n'.join(days),
