@@ -446,7 +446,55 @@ for _c in CARD_RE.findall(INDEX):
 MISSING_CARDS = []
 
 
-def _lang(en, zh):
+# ── One idea per line ──────────────────────────────────────────────────────
+# Mobile reads best when a paragraph is set as short blocks instead of one wall of
+# text. Every prose string is cut at an explicit \n, at a sentence end (. ! ? for
+# English, 。！？ for Chinese) and, for meta / opening-hour strings, at the '·'
+# separator. Each unit becomes <span class="sent">, which GUIDE_CSS stacks as a
+# block with a few pixels of air — the line break plus a small gap between ideas.
+SENT_ZH = re.compile(r'(?<=[。！？])(?!</)')
+SENT_EN = re.compile(r'(?<=[.!?])\s+(?=<(?!/)|[A-Z0-9\u201c\u2018"₩])', re.U)
+# A semicolon between two full clauses is a break too; a list's "x; y" stays.
+SEMI_EN = re.compile(r'(?<=;)\s+(?=[A-Z])')
+# A sentence that ends inside a <strong>/<em> closes its tag first; break after it too.
+TAG_END = re.compile(r'(?<=</strong>)\s+(?=<(?!/)|[A-Z0-9\u201c\u2018"₩])')
+DOT = re.compile(r'\s*·\s*')
+MARK = '\x00'
+
+
+def _units(s, dots=False):
+    out = []
+    for chunk in s.split('\n'):
+        chunk = chunk.strip()
+        if not chunk:
+            continue
+        if dots:
+            out.extend(p.strip() for p in DOT.split(chunk) if p.strip())
+            continue
+        parts = SENT_ZH.sub(MARK, chunk)
+        parts = SENT_EN.sub(MARK, parts)
+        parts = SEMI_EN.sub('\x00', parts)
+        parts = TAG_END.sub(MARK, parts)
+        out.extend(p.strip() for p in parts.split(MARK) if p.strip())
+    return out
+
+
+def _prose(s, dots=False):
+    units = _units(s, dots)
+    if len(units) < 2:
+        return s
+    return ''.join('<span class="sent">%s</span>' % u for u in units)
+
+
+def _prose_html(s):
+    """Same treatment inside list markup — one <li> at a time, so no span ever
+    opens before a tag and closes after it."""
+    return re.sub(r'<li>(.*?)</li>', lambda m: '<li>%s</li>' % _prose(m.group(1)), s, flags=re.S)
+
+
+def _lang(en, zh, prose=False, dots=False):
+    if prose or dots:
+        en, zh = _prose(en, dots), _prose(zh, dots)
     return ('<span class="lang-en">%s</span><span class="lang-zh">%s</span>' % (en, zh))
 
 
@@ -477,19 +525,20 @@ def _guide_blocks(blocks):
         if t == 'h2':
             out.append('  <h2>%s</h2>' % _lang(b['en'], b['zh']))
         elif t == 'p':
-            out.append('  <p>%s</p>' % _lang(b['en'], b['zh']))
+            out.append('  <p>%s</p>' % _lang(b['en'], b['zh'], prose=True))
         elif t == 'html':
-            out.append('  <div class="lang-en">%s</div>\n  <div class="lang-zh">%s</div>' % (b['en'], b['zh']))
+            out.append('  <div class="lang-en">%s</div>\n  <div class="lang-zh">%s</div>'
+                       % (_prose_html(b['en']), _prose_html(b['zh'])))
         elif t == 'callout':
-            out.append('  <div class="g-callout"><p>%s</p></div>' % _lang(b['en'], b['zh']))
+            out.append('  <div class="g-callout"><p>%s</p></div>' % _lang(b['en'], b['zh'], prose=True))
         elif t == 'facts':
             rows = []
             for label_en, label_zh, val_en, val_zh in b['rows']:
                 rows.append('    <div class="g-fact"><dt>%s</dt><dd>%s</dd></div>'
-                            % (_lang(label_en, label_zh), _lang(val_en, val_zh)))
+                            % (_lang(label_en, label_zh), _lang(val_en, val_zh, prose=True, dots=True)))
             out.append('  <dl class="g-facts">\n%s\n  </dl>' % '\n'.join(rows))
         elif t == 'steps':
-            lis = ['    <li>%s</li>' % _lang(en, zh) for en, zh in zip(b['en'], b['zh'])]
+            lis = ['    <li>%s</li>' % _lang(en, zh, prose=True) for en, zh in zip(b['en'], b['zh'])]
             out.append('  <ol class="g-steps">\n%s\n  </ol>' % '\n'.join(lis))
         elif t == 'picks':
             anchor = '' if picks_seen else 'picks'
@@ -515,35 +564,49 @@ GUIDE_CSS = '''
 
     .g-wrap { max-width: 760px; margin: 0 auto; padding: 4px var(--pad) 34px; }
     .g-meta {
-      font-size: .6rem; line-height: 1.5; letter-spacing: .1em; text-transform: uppercase;
-      color: var(--faint); border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 22px;
+      font-size: .6rem; line-height: 1.62; letter-spacing: .09em; text-transform: uppercase;
+      color: var(--faint); border-bottom: 1px solid var(--line); padding-bottom: 14px; margin-bottom: 24px;
     }
+    .g-meta .sent { display: block; }
+    .g-meta .sent + .sent { margin-top: 4px; }
     .g-wrap h2 {
-      font-family: var(--font-serif); font-weight: 400; font-size: 1.52rem; line-height: 1.14;
-      letter-spacing: -.01em; margin: 30px 0 10px;
+      font-family: var(--font-serif); font-weight: 400; font-size: 1.52rem; line-height: 1.2;
+      letter-spacing: -.01em; margin: 32px 0 12px;
     }
     .g-wrap h3 { font-family: var(--font-serif); font-weight: 400; font-size: 1.12rem; margin: 0; }
-    .g-wrap p, .g-wrap li { font-size: .9rem; line-height: 1.72; color: var(--ink-soft); }
-    .g-wrap p { margin-bottom: 12px; }
-    .g-wrap ul, .g-wrap ol { margin: 0 0 16px; padding-left: 20px; }
-    .g-wrap li { margin-bottom: 6px; }
+    .g-wrap p, .g-wrap li { font-size: .9rem; line-height: 1.62; color: var(--ink-soft); }
+    .g-wrap p { margin-bottom: 14px; }
+    .g-wrap ul, .g-wrap ol { margin: 0 0 18px; padding-left: 20px; }
+    .g-wrap li { margin-bottom: 8px; }
+    /* One idea per line: each .sent is its own block, with a few px between ideas. */
+    .sent { display: block; }
+    .sent + .sent { margin-top: 5px; }
+    .g-wrap p .sent + .sent, .g-wrap li .sent + .sent { margin-top: 5px; }
     .g-wrap strong { color: var(--ink); font-weight: 600; }
     .g-wrap a { color: var(--accent); text-underline-offset: 2px; }
     .g-wrap .eyebrow { display: block; margin-bottom: 6px; }
 
+    /* The hero lede on guide pages is set the same way, with a little more air
+       between the units than the body copy. */
+    body.guide .hero p { line-height: 1.62; }
+    body.guide .hero p .sent + .sent { margin-top: 5px; }
+    body.guide .hero-cta { margin-top: 18px; }
+
     .g-callout {
       border-left: 2px solid var(--accent); background: var(--accent-soft);
-      padding: 11px 14px; margin: 16px 0 20px;
+      padding: 13px 15px; margin: 18px 0 22px;
     }
-    .g-callout p { font-size: .84rem; line-height: 1.65; margin: 0; color: var(--ink); }
+    .g-callout p { font-size: .84rem; line-height: 1.62; margin: 0; color: var(--ink); }
+    .g-callout p .sent + .sent { margin-top: 5px; }
 
-    .g-facts { border-top: 1px solid var(--ink); margin: 6px 0 20px; }
-    .g-fact { display: block; padding: 9px 0; border-bottom: 1px solid var(--line); }
+    .g-facts { border-top: 1px solid var(--ink); margin: 6px 0 22px; }
+    .g-fact { display: block; padding: 11px 0; border-bottom: 1px solid var(--line); }
     .g-fact dt {
       font-size: .62rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
-      color: var(--muted); margin-bottom: 2px;
+      color: var(--muted); margin-bottom: 3px;
     }
-    .g-fact dd { font-size: .84rem; line-height: 1.6; color: var(--ink); }
+    .g-fact dd { font-size: .84rem; line-height: 1.62; color: var(--ink); }
+    .g-fact dd .sent + .sent { margin-top: 3px; }
     @media (min-width: 620px) {
       .g-fact { display: flex; gap: 16px; align-items: baseline; }
       .g-fact dt { flex: 0 0 34%; margin-bottom: 0; }
@@ -592,7 +655,7 @@ GUIDE_CSS = '''
     .g-list { border-top: 1px solid var(--ink); }
     .g-row {
       display: flex; gap: 14px; align-items: flex-start;
-      padding: 16px 0; border-bottom: 1px solid var(--line);
+      padding: 18px 0; border-bottom: 1px solid var(--line);
       text-decoration: none; color: inherit;
     }
     .g-row:hover .g-row-title { color: var(--accent); }
@@ -602,31 +665,37 @@ GUIDE_CSS = '''
     }
     .g-row-body { flex: 1 1 auto; display: block; }
     .g-row-title {
-      display: block; font-family: var(--font-serif); font-size: 1.24rem; line-height: 1.16;
+      display: block; font-family: var(--font-serif); font-size: 1.24rem; line-height: 1.22;
       color: var(--ink); transition: color .18s ease;
     }
-    .g-row-sub { display: block; font-size: .74rem; line-height: 1.55; color: var(--muted); margin-top: 4px; }
+    .g-row-sub { display: block; font-size: .74rem; line-height: 1.62; color: var(--muted); margin-top: 6px; }
     .g-row-arrow { flex: 0 0 auto; color: var(--faint); font-size: .9rem; padding-top: 4px; }
 
     /* itinerary */
     .g-day { padding-top: 6px; }
-    .g-day + .g-day { border-top: 1px solid var(--ink); margin-top: 30px; padding-top: 22px; }
+    .g-day + .g-day { border-top: 1px solid var(--ink); margin-top: 34px; padding-top: 24px; }
     .g-day-label {
       display: inline-block; font-size: .58rem; font-weight: 700; letter-spacing: .16em;
-      text-transform: uppercase; color: var(--accent); margin-bottom: 4px;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 5px;
     }
-    .g-day h2 { margin: 2px 0 6px; }
-    .g-day-sub { font-size: .7rem; letter-spacing: .04em; color: var(--muted); margin-bottom: 12px; }
+    .g-day h2 { margin: 2px 0 8px; }
+    .g-day-sub {
+      font-size: .7rem; line-height: 1.62; letter-spacing: .04em; color: var(--muted); margin-bottom: 14px;
+    }
+    .g-day-sub .sent + .sent { margin-top: 2px; }
     .g-tl { list-style: none; padding-left: 0; margin: 4px 0 0; border-top: 1px solid var(--line); }
-    .g-tl li { display: flex; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line-soft); margin: 0; }
+    .g-tl li { display: flex; gap: 13px; padding: 14px 0; border-bottom: 1px solid var(--line-soft); margin: 0; }
     .g-tl-time {
       flex: 0 0 46px; font-size: .68rem; font-weight: 700; letter-spacing: .02em;
       color: var(--accent); padding-top: 2px;
     }
     .g-tl-body { flex: 1 1 auto; }
-    .g-tl-body strong { display: block; font-size: .86rem; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
-    .g-tl-body p { font-size: .78rem; line-height: 1.6; color: var(--muted); margin: 0; }
-    .g-jump { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+    .g-tl-body strong {
+      display: block; font-size: .86rem; font-weight: 600; line-height: 1.32; color: var(--ink); margin-bottom: 5px;
+    }
+    .g-tl-body p { font-size: .78rem; line-height: 1.62; color: var(--muted); margin: 0; }
+    .g-tl-body p .sent + .sent { margin-top: 4px; }
+    .g-jump { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 10px; }
 
     /* Holiday skin on a guide: the chips bar here has no stats strip above it,
        so the seasonal santa and reindeer get a rule of their own to sit on. The
@@ -778,7 +847,7 @@ def _guide_main(g):
         '    </div>\n'
         '  </section>\n'
     ) % (
-        _lang(g['meta_en'], g['meta_zh']), body,
+        _lang(g['meta_en'], g['meta_zh'], dots=True), body,
         _lang('Keep going', '继续看'),
         _lang('Other pages for this trip', '这趟旅程的其他页面'),
         related, MAP_CARD,
@@ -788,7 +857,7 @@ def _guide_main(g):
     seo = seo_block(g['title'], g['desc'], url)
     badge = _lang(g['badge_en'], g['badge_zh'])
     h1 = _lang(g['h1_en'], g['h1_zh'])
-    lede = _lang(g['lede_en'], g['lede_zh'])
+    lede = _lang(g['lede_en'], g['lede_zh'], prose=True)
     cta = ('<a class="btn-hero btn-hero--solid" href="#picks">%s</a>\n'
            '      <a class="btn-hero" href="#map">%s</a>'
            % (_lang('The picks', '相关推荐'), _lang('Free 4K map', '免费 4K 地图')))
@@ -813,7 +882,7 @@ def build_guides():
         jump.append('      <a class="g-catlink" href="#day-%d">%s</a>' % (i, _lang(day['label_en'], day['label_zh'])))
         stops = '\n'.join(
             '        <li><span class="g-tl-time">%s</span><div class="g-tl-body"><strong>%s</strong>'
-            '<p>%s</p></div></li>' % (time, _lang(t_en, t_zh), _lang(d_en, d_zh))
+            '<p>%s</p></div></li>' % (time, _lang(t_en, t_zh), _lang(d_en, d_zh, prose=True))
             for time, t_en, d_en, t_zh, d_zh in day['stops'])
         days.append(
             '  <section class="g-day" id="day-%d">\n'
@@ -825,8 +894,8 @@ def build_guides():
             '  </section>\n' % (
                 i, _lang(day['label_en'], day['label_zh']),
                 _lang(day['title_en'], day['title_zh']),
-                _lang(day['sub_en'], day['sub_zh']),
-                _lang(day['note_en'], day['note_zh']),
+                _lang(day['sub_en'], day['sub_zh'], prose=True, dots=True),
+                _lang(day['note_en'], day['note_zh'], prose=True),
                 stops,
                 _cards_block(day['items'], day['picks_en'], day['picks_zh'])))
 
@@ -851,16 +920,19 @@ def build_guides():
         '    </div>\n'
         '  </section>\n'
     ) % (
-        _lang(it['meta_en'], it['meta_zh']),
-        _lang('Run it as written if your first full day is Wednesday to Sunday. On a Monday, start with Day 2; '
-              'on a Tuesday, Day 1 loses Gyeongbokgung but keeps Changdeokgung.',
-              '如果第一天完整日是周三到周日，就照这个顺序走。第一天是周一，先从第 2 天开始；'
-              '是周二，第 1 天去掉景福宫、改去昌德宫。'),
+        _lang(it['meta_en'], it['meta_zh'], dots=True),
+        _lang('Run it as written if your first full day is Wednesday to Sunday.\n'
+              'On a Monday, start with Day 2.\n'
+              'On a Tuesday, Day 1 loses Gyeongbokgung but keeps Changdeokgung.',
+              '如果第一天完整日是周三到周日，就照这个顺序走。\n'
+              '第一天是周一，先从第 2 天开始。\n'
+              '是周二，第 1 天去掉景福宫、改去昌德宫。',
+              prose=True),
         '\n'.join(jump), _lang('Where to sleep', '住哪里'),
         '\n'.join(days),
         _lang('Keep going', '继续看'),
         _lang(it['stay_en'], it['stay_zh']),
-        _lang(it['stay_note_en'], it['stay_note_zh']),
+        _lang(it['stay_note_en'], it['stay_note_zh'], prose=True),
         ''.join('      <a class="g-catlink" href="%s">%s <span aria-hidden="true">→</span></a>\n'
                 % (href, _lang(en, zh)) for href, en, zh in it['related']),
         stay,
@@ -871,7 +943,7 @@ def build_guides():
            '      <a class="btn-hero" href="#sleep">%s</a>'
            % (_lang('Start with Day 1', '从第 1 天开始'), _lang('Where to sleep', '住哪里')))
     page = _page(seo, 'Itinerary · 3 days', _lang(it['badge_en'], it['badge_zh']),
-                 _lang(it['h1_en'], it['h1_zh']), _lang(it['lede_en'], it['lede_zh']), cta, main,
+                 _lang(it['h1_en'], it['h1_zh']), _lang(it['lede_en'], it['lede_zh'], prose=True), cta, main,
                  '/itinerary/3-days/', _jsonld(it['title'], it['desc'], url))
     d = ROOT / 'itinerary' / '3-days'
     d.mkdir(parents=True, exist_ok=True)
@@ -926,7 +998,8 @@ def build_guides_index():
         _lang('Checked 10 December 2026', '核对日期：2026 年 12 月 10 日'),
         _lang('The questions that cost people money or a wasted morning, written out once and kept current. '
               'Prices and opening hours are checked against the official source, not another blog.',
-              '我们把最容易让人破财、或白跑一个上午的问题写清楚，只写一次、持续更新。价格与开放时间都对照官方来源，而不是抄别的博客。'),
+              '我们把最容易让人破财、或白跑一个上午的问题写清楚，只写一次、持续更新。价格与开放时间都对照官方来源，而不是抄别的博客。',
+              prose=True),
         '\n'.join(rows),
         _lang('Before you fly', '出发前'),
         _lang('The map and the tickets', '地图与门票'),

@@ -2270,35 +2270,49 @@
 
     .g-wrap { max-width: 760px; margin: 0 auto; padding: 4px var(--pad) 34px; }
     .g-meta {
-      font-size: .6rem; line-height: 1.5; letter-spacing: .1em; text-transform: uppercase;
-      color: var(--faint); border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 22px;
+      font-size: .6rem; line-height: 1.62; letter-spacing: .09em; text-transform: uppercase;
+      color: var(--faint); border-bottom: 1px solid var(--line); padding-bottom: 14px; margin-bottom: 24px;
     }
+    .g-meta .sent { display: block; }
+    .g-meta .sent + .sent { margin-top: 4px; }
     .g-wrap h2 {
-      font-family: var(--font-serif); font-weight: 400; font-size: 1.52rem; line-height: 1.14;
-      letter-spacing: -.01em; margin: 30px 0 10px;
+      font-family: var(--font-serif); font-weight: 400; font-size: 1.52rem; line-height: 1.2;
+      letter-spacing: -.01em; margin: 32px 0 12px;
     }
     .g-wrap h3 { font-family: var(--font-serif); font-weight: 400; font-size: 1.12rem; margin: 0; }
-    .g-wrap p, .g-wrap li { font-size: .9rem; line-height: 1.72; color: var(--ink-soft); }
-    .g-wrap p { margin-bottom: 12px; }
-    .g-wrap ul, .g-wrap ol { margin: 0 0 16px; padding-left: 20px; }
-    .g-wrap li { margin-bottom: 6px; }
+    .g-wrap p, .g-wrap li { font-size: .9rem; line-height: 1.62; color: var(--ink-soft); }
+    .g-wrap p { margin-bottom: 14px; }
+    .g-wrap ul, .g-wrap ol { margin: 0 0 18px; padding-left: 20px; }
+    .g-wrap li { margin-bottom: 8px; }
+    /* One idea per line: each .sent is its own block, with a few px between ideas. */
+    .sent { display: block; }
+    .sent + .sent { margin-top: 5px; }
+    .g-wrap p .sent + .sent, .g-wrap li .sent + .sent { margin-top: 5px; }
     .g-wrap strong { color: var(--ink); font-weight: 600; }
     .g-wrap a { color: var(--accent); text-underline-offset: 2px; }
     .g-wrap .eyebrow { display: block; margin-bottom: 6px; }
 
+    /* The hero lede on guide pages is set the same way, with a little more air
+       between the units than the body copy. */
+    body.guide .hero p { line-height: 1.62; }
+    body.guide .hero p .sent + .sent { margin-top: 5px; }
+    body.guide .hero-cta { margin-top: 18px; }
+
     .g-callout {
       border-left: 2px solid var(--accent); background: var(--accent-soft);
-      padding: 11px 14px; margin: 16px 0 20px;
+      padding: 13px 15px; margin: 18px 0 22px;
     }
-    .g-callout p { font-size: .84rem; line-height: 1.65; margin: 0; color: var(--ink); }
+    .g-callout p { font-size: .84rem; line-height: 1.62; margin: 0; color: var(--ink); }
+    .g-callout p .sent + .sent { margin-top: 5px; }
 
-    .g-facts { border-top: 1px solid var(--ink); margin: 6px 0 20px; }
-    .g-fact { display: block; padding: 9px 0; border-bottom: 1px solid var(--line); }
+    .g-facts { border-top: 1px solid var(--ink); margin: 6px 0 22px; }
+    .g-fact { display: block; padding: 11px 0; border-bottom: 1px solid var(--line); }
     .g-fact dt {
       font-size: .62rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
-      color: var(--muted); margin-bottom: 2px;
+      color: var(--muted); margin-bottom: 3px;
     }
-    .g-fact dd { font-size: .84rem; line-height: 1.6; color: var(--ink); }
+    .g-fact dd { font-size: .84rem; line-height: 1.62; color: var(--ink); }
+    .g-fact dd .sent + .sent { margin-top: 3px; }
     @media (min-width: 620px) {
       .g-fact { display: flex; gap: 16px; align-items: baseline; }
       .g-fact dt { flex: 0 0 34%; margin-bottom: 0; }
@@ -2347,7 +2361,7 @@
     .g-list { border-top: 1px solid var(--ink); }
     .g-row {
       display: flex; gap: 14px; align-items: flex-start;
-      padding: 16px 0; border-bottom: 1px solid var(--line);
+      padding: 18px 0; border-bottom: 1px solid var(--line);
       text-decoration: none; color: inherit;
     }
     .g-row:hover .g-row-title { color: var(--accent); }
@@ -2357,31 +2371,37 @@
     }
     .g-row-body { flex: 1 1 auto; display: block; }
     .g-row-title {
-      display: block; font-family: var(--font-serif); font-size: 1.24rem; line-height: 1.16;
+      display: block; font-family: var(--font-serif); font-size: 1.24rem; line-height: 1.22;
       color: var(--ink); transition: color .18s ease;
     }
-    .g-row-sub { display: block; font-size: .74rem; line-height: 1.55; color: var(--muted); margin-top: 4px; }
+    .g-row-sub { display: block; font-size: .74rem; line-height: 1.62; color: var(--muted); margin-top: 6px; }
     .g-row-arrow { flex: 0 0 auto; color: var(--faint); font-size: .9rem; padding-top: 4px; }
 
     /* itinerary */
     .g-day { padding-top: 6px; }
-    .g-day + .g-day { border-top: 1px solid var(--ink); margin-top: 30px; padding-top: 22px; }
+    .g-day + .g-day { border-top: 1px solid var(--ink); margin-top: 34px; padding-top: 24px; }
     .g-day-label {
       display: inline-block; font-size: .58rem; font-weight: 700; letter-spacing: .16em;
-      text-transform: uppercase; color: var(--accent); margin-bottom: 4px;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 5px;
     }
-    .g-day h2 { margin: 2px 0 6px; }
-    .g-day-sub { font-size: .7rem; letter-spacing: .04em; color: var(--muted); margin-bottom: 12px; }
+    .g-day h2 { margin: 2px 0 8px; }
+    .g-day-sub {
+      font-size: .7rem; line-height: 1.62; letter-spacing: .04em; color: var(--muted); margin-bottom: 14px;
+    }
+    .g-day-sub .sent + .sent { margin-top: 2px; }
     .g-tl { list-style: none; padding-left: 0; margin: 4px 0 0; border-top: 1px solid var(--line); }
-    .g-tl li { display: flex; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line-soft); margin: 0; }
+    .g-tl li { display: flex; gap: 13px; padding: 14px 0; border-bottom: 1px solid var(--line-soft); margin: 0; }
     .g-tl-time {
       flex: 0 0 46px; font-size: .68rem; font-weight: 700; letter-spacing: .02em;
       color: var(--accent); padding-top: 2px;
     }
     .g-tl-body { flex: 1 1 auto; }
-    .g-tl-body strong { display: block; font-size: .86rem; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
-    .g-tl-body p { font-size: .78rem; line-height: 1.6; color: var(--muted); margin: 0; }
-    .g-jump { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+    .g-tl-body strong {
+      display: block; font-size: .86rem; font-weight: 600; line-height: 1.32; color: var(--ink); margin-bottom: 5px;
+    }
+    .g-tl-body p { font-size: .78rem; line-height: 1.62; color: var(--muted); margin: 0; }
+    .g-tl-body p .sent + .sent { margin-top: 4px; }
+    .g-jump { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 10px; }
 
     /* Holiday skin on a guide: the chips bar here has no stats strip above it,
        so the seasonal santa and reindeer get a rule of their own to sit on. The
@@ -2436,18 +2456,18 @@
   <section class="hero" id="top">
     <span class="hero-badge"><span class="lang-en">Guide 02 · First hour</span><span class="lang-zh">攻略 02 · 落地第一小时</span></span>
     <h1><span class="lang-en">Money, sorted <em>before the taxi</em>.</span><span class="lang-zh"><em>上车之前</em>，把钱弄好。</span></h1>
-    <p><span class="lang-en">You land with a foreign card, a suitcase and no won. Twelve minutes later you can have cash, a transit card and a way into the city — if you know which counter to walk to and which one to skip.</span><span class="lang-zh">落地时你只有外国银行卡、一只行李箱和零韩元。十二分钟后，你就能拿到现金、交通卡和进城的车票 —— 前提是知道该走哪个窗口、跳过哪个。</span></p>
+    <p><span class="lang-en"><span class="sent">You land with a foreign card, a suitcase and no won.</span><span class="sent">Twelve minutes later you can have cash, a transit card and a way into the city — if you know which counter to walk to and which one to skip.</span></span><span class="lang-zh"><span class="sent">落地时你只有外国银行卡、一只行李箱和零韩元。</span><span class="sent">十二分钟后，你就能拿到现金、交通卡和进城的车票 —— 前提是知道该走哪个窗口、跳过哪个。</span></span></p>
     <div class="hero-cta"><a class="btn-hero btn-hero--solid" href="#picks"><span class="lang-en">The picks</span><span class="lang-zh">相关推荐</span></a>
       <a class="btn-hero" href="#map"><span class="lang-en">Free 4K map</span><span class="lang-zh">免费 4K 地图</span></a></div>
   </section>
 
   <article class="g-wrap">
-  <p class="g-meta"><span class="lang-en">Checked 10 December 2026 · Incheon Airport facility list, WOWPASS card terms, Seoul fare table</span><span class="lang-zh">核对日期：2026 年 12 月 10 日 · 依据仁川机场设施信息、WOWPASS 卡条款、首尔运费表</span></p>
+  <p class="g-meta"><span class="lang-en"><span class="sent">Checked 10 December 2026</span><span class="sent">Incheon Airport facility list, WOWPASS card terms, Seoul fare table</span></span><span class="lang-zh"><span class="sent">核对日期：2026 年 12 月 10 日</span><span class="sent">依据仁川机场设施信息、WOWPASS 卡条款、首尔运费表</span></span></p>
 
   <h2><span class="lang-en">The first thirty minutes</span><span class="lang-zh">落地后的三十分钟</span></h2>
 
   <ol class="g-steps">
-    <li><span class="lang-en">Walk out of arrivals and find a bank counter on the same floor. Incheon’s best ones are open 24 hours.</span><span class="lang-zh">出关后就在同一层找银行窗口。仁川最好的几个窗口是 24 小时营业的。</span></li>
+    <li><span class="lang-en"><span class="sent">Walk out of arrivals and find a bank counter on the same floor.</span><span class="sent">Incheon’s best ones are open 24 hours.</span></span><span class="lang-zh"><span class="sent">出关后就在同一层找银行窗口。</span><span class="sent">仁川最好的几个窗口是 24 小时营业的。</span></span></li>
     <li><span class="lang-en">Change what you need for two days — ₩50,000 to ₩100,000 — not your whole budget.</span><span class="lang-zh">只换两天的量 —— 5 万到 10 万韩元 —— 不要一次把预算全换掉。</span></li>
     <li><span class="lang-en">Buy a T-money card at the CU or GS25 and load ₩20,000–30,000 on it.</span><span class="lang-zh">在 CU 或 GS25 买一张 T-money 卡，并充值 2–3 万韩元。</span></li>
     <li><span class="lang-en">Take the AREX train or the limousine bus into town and keep the receipt for nothing in particular.</span><span class="lang-zh">坐机场铁路或机场大巴进城。</span></li>
@@ -2459,13 +2479,13 @@
     <div class="g-fact"><dt><span class="lang-en">ATMs</span><span class="lang-zh">ATM</span></dt><dd><span class="lang-en">Global ATMs on the same floor, 24h; your bank’s foreign fee applies</span><span class="lang-zh">同一层有 24 小时环球 ATM，按你发卡行的境外手续费计算</span></dd></div>
   </dl>
 
-  <p><span class="lang-en">Airport counters are convenient, not cheap: expect a spread of a few percent. If you are changing a large amount in US dollars, the private booths around Myeongdong usually beat the airport by 1–3%. Change a little at the airport and the rest in town.</span><span class="lang-zh">机场窗口方便，但不便宜：买卖差价通常有几个百分点。如果要换较大金额的美元，明洞一带的私人兑换所通常比机场好 1–3%。机场少换一点，其余进城再换。</span></p>
+  <p><span class="lang-en"><span class="sent">Airport counters are convenient, not cheap: expect a spread of a few percent.</span><span class="sent">If you are changing a large amount in US dollars, the private booths around Myeongdong usually beat the airport by 1–3%.</span><span class="sent">Change a little at the airport and the rest in town.</span></span><span class="lang-zh"><span class="sent">机场窗口方便，但不便宜：买卖差价通常有几个百分点。</span><span class="sent">如果要换较大金额的美元，明洞一带的私人兑换所通常比机场好 1–3%。</span><span class="sent">机场少换一点，其余进城再换。</span></span></p>
 
-  <div class="g-callout"><p><span class="lang-en">Do not buy won back at the airport on the way home. You lose the spread twice in one trip, and the arrival counters are the busiest, worst-priced place to do it.</span><span class="lang-zh">回程时不要在机场把韩元换回去。一趟旅程里会吃两次差价，而且到达层的窗口是价格最差、人最多的地方。</span></p></div>
+  <div class="g-callout"><p><span class="lang-en"><span class="sent">Do not buy won back at the airport on the way home.</span><span class="sent">You lose the spread twice in one trip, and the arrival counters are the busiest, worst-priced place to do it.</span></span><span class="lang-zh"><span class="sent">回程时不要在机场把韩元换回去。</span><span class="sent">一趟旅程里会吃两次差价，而且到达层的窗口是价格最差、人最多的地方。</span></span></p></div>
 
   <h2><span class="lang-en">WOWPASS in 2026: what changed</span><span class="lang-zh">2026 年的 WOWPASS 有什么变化</span></h2>
 
-  <p><span class="lang-en">WOWPASS is a prepaid won card for visitors: a machine scans your passport, you feed in foreign cash, and it comes out as a won balance you can tap anywhere cards work. There is no exchange fee on top of the rate, and the rate is usually better than the airport counter.</span><span class="lang-zh">WOWPASS 是给游客用的韩元预付卡：机器扫描护照，你放入外币现金，换成可刷卡的韩元余额。汇率之外不收兑换手续费，汇率通常比机场窗口好。</span></p>
+  <p><span class="lang-en"><span class="sent">WOWPASS is a prepaid won card for visitors: a machine scans your passport, you feed in foreign cash, and it comes out as a won balance you can tap anywhere cards work.</span><span class="sent">There is no exchange fee on top of the rate, and the rate is usually better than the airport counter.</span></span><span class="lang-zh"><span class="sent">WOWPASS 是给游客用的韩元预付卡：机器扫描护照，你放入外币现金，换成可刷卡的韩元余额。</span><span class="sent">汇率之外不收兑换手续费，汇率通常比机场窗口好。</span></span></p>
 
   <dl class="g-facts">
     <div class="g-fact"><dt><span class="lang-en">Card fee</span><span class="lang-zh">发卡费</span></dt><dd><span class="lang-en">₩5,000–6,000 one time, not refundable (the current FAQ lists ₩6,000; promos often waive it)</span><span class="lang-zh">一次性 5,000–6,000 韩元，不退（现行 FAQ 写 6,000 韩元；活动常免）</span></dd></div>
@@ -2475,11 +2495,11 @@
     <div class="g-fact"><dt><span class="lang-en">Withdrawal</span><span class="lang-zh">取现</span></dt><dd><span class="lang-en">₩1,000 per withdrawal, up to ₩100,000 at a time</span><span class="lang-zh">每次手续费 1,000 韩元，单次最多 10 万韩元</span></dd></div>
   </dl>
 
-  <div class="g-callout"><p><span class="lang-en">The WOWPASS machines inside Incheon T1 and T2 are in the CU convenience stores and take <strong>won cash only</strong> — they will not exchange your dollars. Change money at a bank counter first, or use a machine in Seoul (Gimpo Airport’s machine does everything).</span><span class="lang-zh">仁川 T1、T2 的 WOWPASS 机器设在 CU 便利店里，<strong>只收韩元现金</strong>，不能把美元换进去。先在银行窗口换钱，或到首尔再找机器（金浦机场的机器功能齐全）。</span></p></div>
+  <div class="g-callout"><p><span class="lang-en"><span class="sent">The WOWPASS machines inside Incheon T1 and T2 are in the CU convenience stores and take <strong>won cash only</strong> — they will not exchange your dollars.</span><span class="sent">Change money at a bank counter first, or use a machine in Seoul (Gimpo Airport’s machine does everything).</span></span><span class="lang-zh"><span class="sent">仁川 T1、T2 的 WOWPASS 机器设在 CU 便利店里，<strong>只收韩元现金</strong>，不能把美元换进去。</span><span class="sent">先在银行窗口换钱，或到首尔再找机器（金浦机场的机器功能齐全）。</span></span></p></div>
 
   <h2><span class="lang-en">T-money: the card you will use every day</span><span class="lang-zh">T-money：每天都会用的那张卡</span></h2>
 
-  <p><span class="lang-en">A T-money card costs ₩2,500 at any convenience store (some tourist designs are ₩4,000) and you load it with cash at the counter or at a station machine. It pays for the subway, city buses, the airport train and most taxis, and it is the difference between ₩1,550 and ₩1,650 on every subway ride.</span><span class="lang-zh">T-money 卡在任何便利店 2,500 韩元（部分观光设计款 4,000 韩元），在柜台或地铁站机器用现金充值。可用于地铁、市内公交、机场铁路和大部分出租车；刷卡地铁每次 1,550 韩元，现金则要 1,650 韩元。</span></p>
+  <p><span class="lang-en"><span class="sent">A T-money card costs ₩2,500 at any convenience store (some tourist designs are ₩4,000) and you load it with cash at the counter or at a station machine.</span><span class="sent">It pays for the subway, city buses, the airport train and most taxis, and it is the difference between ₩1,550 and ₩1,650 on every subway ride.</span></span><span class="lang-zh"><span class="sent">T-money 卡在任何便利店 2,500 韩元（部分观光设计款 4,000 韩元），在柜台或地铁站机器用现金充值。</span><span class="sent">可用于地铁、市内公交、机场铁路和大部分出租车；刷卡地铁每次 1,550 韩元，现金则要 1,650 韩元。</span></span></p>
 
   <dl class="g-facts">
     <div class="g-fact"><dt><span class="lang-en">Subway</span><span class="lang-zh">地铁</span></dt><dd><span class="lang-en">₩1,550 with a card, ₩1,650 in cash (10 km base)</span><span class="lang-zh">刷卡 1,550 韩元，现金 1,650 韩元（10 公里内）</span></dd></div>
@@ -2487,15 +2507,15 @@
     <div class="g-fact"><dt><span class="lang-en">Refund</span><span class="lang-zh">退卡</span></dt><dd><span class="lang-en">Return the card at a convenience store before you fly: balance back minus ₩500, in cash</span><span class="lang-zh">回国前在便利店退卡：余额扣除 500 韩元后以现金退还</span></dd></div>
   </dl>
 
-  <p><span class="lang-en">Some souvenir T-money cards cannot be refunded — check before you pick the pretty one. And a balance left on the card is not lost money: the convenience store gives it back in won.</span><span class="lang-zh">部分纪念款 T-money 不能退款 —— 挑好看的那张之前先问清楚。卡里的余额不会浪费：便利店会用韩元退给你。</span></p>
+  <p><span class="lang-en"><span class="sent">Some souvenir T-money cards cannot be refunded — check before you pick the pretty one.</span><span class="sent">And a balance left on the card is not lost money: the convenience store gives it back in won.</span></span><span class="lang-zh"><span class="sent">部分纪念款 T-money 不能退款 —— 挑好看的那张之前先问清楚。</span><span class="sent">卡里的余额不会浪费：便利店会用韩元退给你。</span></span></p>
 
   <h2><span class="lang-en">How much cash, really</span><span class="lang-zh">到底要带多少现金</span></h2>
 
-  <p><span class="lang-en">Korea is close to cashless: cards work in taxis, cafés, markets and most small shops. Cash matters for street food, some traditional markets, temple donation boxes, and the occasional shop that will not take a foreign card. Three days: ₩50,000–100,000 in cash, everything else on a card.</span><span class="lang-zh">韩国几乎无现金化：出租车、咖啡店、市场、大多数小店都能刷卡。真正需要现金的是路边摊、部分传统市场、寺庙功德箱，以及少数不收外国卡的店。三天行程带 5–10 万韩元现金，其余刷卡即可。</span></p>
+  <p><span class="lang-en"><span class="sent">Korea is close to cashless: cards work in taxis, cafés, markets and most small shops.</span><span class="sent">Cash matters for street food, some traditional markets, temple donation boxes, and the occasional shop that will not take a foreign card.</span><span class="sent">Three days: ₩50,000–100,000 in cash, everything else on a card.</span></span><span class="lang-zh"><span class="sent">韩国几乎无现金化：出租车、咖啡店、市场、大多数小店都能刷卡。</span><span class="sent">真正需要现金的是路边摊、部分传统市场、寺庙功德箱，以及少数不收外国卡的店。</span><span class="sent">三天行程带 5–10 万韩元现金，其余刷卡即可。</span></span></p>
 
   <h2><span class="lang-en">Changing money in Myeongdong</span><span class="lang-zh">在明洞换钱</span></h2>
 
-  <p><span class="lang-en">The private exchange booths around Myeongdong Station and the Chinese embassy building generally beat bank and airport rates on US dollars, especially for clean $100 notes. Bring unmarked, untorn notes; a passport is sometimes asked for, and the booths close in the evening.</span><span class="lang-zh">明洞站与中国大使馆一带的私人兑换所，美元汇率通常好于银行和机场，尤其是干净的 100 美元纸币。请带无涂写、无破损的纸币；偶尔会被要求出示护照；这些兑换所晚上会关门。</span></p>
+  <p><span class="lang-en"><span class="sent">The private exchange booths around Myeongdong Station and the Chinese embassy building generally beat bank and airport rates on US dollars, especially for clean $100 notes.</span><span class="sent">Bring unmarked, untorn notes; a passport is sometimes asked for, and the booths close in the evening.</span></span><span class="lang-zh"><span class="sent">明洞站与中国大使馆一带的私人兑换所，美元汇率通常好于银行和机场，尤其是干净的 100 美元纸币。</span><span class="sent">请带无涂写、无破损的纸币；偶尔会被要求出示护照；这些兑换所晚上会关门。</span></span></p>
 
   <div class="g-picks" id="picks">
     <div class="g-picks-head"><h3><span class="lang-en">Book before you land</span><span class="lang-zh">落地前先订好</span></h3><span>Creatrip · Klook · Trip.com</span></div>

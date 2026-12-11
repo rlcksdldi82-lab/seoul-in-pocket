@@ -2270,35 +2270,49 @@
 
     .g-wrap { max-width: 760px; margin: 0 auto; padding: 4px var(--pad) 34px; }
     .g-meta {
-      font-size: .6rem; line-height: 1.5; letter-spacing: .1em; text-transform: uppercase;
-      color: var(--faint); border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 22px;
+      font-size: .6rem; line-height: 1.62; letter-spacing: .09em; text-transform: uppercase;
+      color: var(--faint); border-bottom: 1px solid var(--line); padding-bottom: 14px; margin-bottom: 24px;
     }
+    .g-meta .sent { display: block; }
+    .g-meta .sent + .sent { margin-top: 4px; }
     .g-wrap h2 {
-      font-family: var(--font-serif); font-weight: 400; font-size: 1.52rem; line-height: 1.14;
-      letter-spacing: -.01em; margin: 30px 0 10px;
+      font-family: var(--font-serif); font-weight: 400; font-size: 1.52rem; line-height: 1.2;
+      letter-spacing: -.01em; margin: 32px 0 12px;
     }
     .g-wrap h3 { font-family: var(--font-serif); font-weight: 400; font-size: 1.12rem; margin: 0; }
-    .g-wrap p, .g-wrap li { font-size: .9rem; line-height: 1.72; color: var(--ink-soft); }
-    .g-wrap p { margin-bottom: 12px; }
-    .g-wrap ul, .g-wrap ol { margin: 0 0 16px; padding-left: 20px; }
-    .g-wrap li { margin-bottom: 6px; }
+    .g-wrap p, .g-wrap li { font-size: .9rem; line-height: 1.62; color: var(--ink-soft); }
+    .g-wrap p { margin-bottom: 14px; }
+    .g-wrap ul, .g-wrap ol { margin: 0 0 18px; padding-left: 20px; }
+    .g-wrap li { margin-bottom: 8px; }
+    /* One idea per line: each .sent is its own block, with a few px between ideas. */
+    .sent { display: block; }
+    .sent + .sent { margin-top: 5px; }
+    .g-wrap p .sent + .sent, .g-wrap li .sent + .sent { margin-top: 5px; }
     .g-wrap strong { color: var(--ink); font-weight: 600; }
     .g-wrap a { color: var(--accent); text-underline-offset: 2px; }
     .g-wrap .eyebrow { display: block; margin-bottom: 6px; }
 
+    /* The hero lede on guide pages is set the same way, with a little more air
+       between the units than the body copy. */
+    body.guide .hero p { line-height: 1.62; }
+    body.guide .hero p .sent + .sent { margin-top: 5px; }
+    body.guide .hero-cta { margin-top: 18px; }
+
     .g-callout {
       border-left: 2px solid var(--accent); background: var(--accent-soft);
-      padding: 11px 14px; margin: 16px 0 20px;
+      padding: 13px 15px; margin: 18px 0 22px;
     }
-    .g-callout p { font-size: .84rem; line-height: 1.65; margin: 0; color: var(--ink); }
+    .g-callout p { font-size: .84rem; line-height: 1.62; margin: 0; color: var(--ink); }
+    .g-callout p .sent + .sent { margin-top: 5px; }
 
-    .g-facts { border-top: 1px solid var(--ink); margin: 6px 0 20px; }
-    .g-fact { display: block; padding: 9px 0; border-bottom: 1px solid var(--line); }
+    .g-facts { border-top: 1px solid var(--ink); margin: 6px 0 22px; }
+    .g-fact { display: block; padding: 11px 0; border-bottom: 1px solid var(--line); }
     .g-fact dt {
       font-size: .62rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
-      color: var(--muted); margin-bottom: 2px;
+      color: var(--muted); margin-bottom: 3px;
     }
-    .g-fact dd { font-size: .84rem; line-height: 1.6; color: var(--ink); }
+    .g-fact dd { font-size: .84rem; line-height: 1.62; color: var(--ink); }
+    .g-fact dd .sent + .sent { margin-top: 3px; }
     @media (min-width: 620px) {
       .g-fact { display: flex; gap: 16px; align-items: baseline; }
       .g-fact dt { flex: 0 0 34%; margin-bottom: 0; }
@@ -2347,7 +2361,7 @@
     .g-list { border-top: 1px solid var(--ink); }
     .g-row {
       display: flex; gap: 14px; align-items: flex-start;
-      padding: 16px 0; border-bottom: 1px solid var(--line);
+      padding: 18px 0; border-bottom: 1px solid var(--line);
       text-decoration: none; color: inherit;
     }
     .g-row:hover .g-row-title { color: var(--accent); }
@@ -2357,31 +2371,37 @@
     }
     .g-row-body { flex: 1 1 auto; display: block; }
     .g-row-title {
-      display: block; font-family: var(--font-serif); font-size: 1.24rem; line-height: 1.16;
+      display: block; font-family: var(--font-serif); font-size: 1.24rem; line-height: 1.22;
       color: var(--ink); transition: color .18s ease;
     }
-    .g-row-sub { display: block; font-size: .74rem; line-height: 1.55; color: var(--muted); margin-top: 4px; }
+    .g-row-sub { display: block; font-size: .74rem; line-height: 1.62; color: var(--muted); margin-top: 6px; }
     .g-row-arrow { flex: 0 0 auto; color: var(--faint); font-size: .9rem; padding-top: 4px; }
 
     /* itinerary */
     .g-day { padding-top: 6px; }
-    .g-day + .g-day { border-top: 1px solid var(--ink); margin-top: 30px; padding-top: 22px; }
+    .g-day + .g-day { border-top: 1px solid var(--ink); margin-top: 34px; padding-top: 24px; }
     .g-day-label {
       display: inline-block; font-size: .58rem; font-weight: 700; letter-spacing: .16em;
-      text-transform: uppercase; color: var(--accent); margin-bottom: 4px;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 5px;
     }
-    .g-day h2 { margin: 2px 0 6px; }
-    .g-day-sub { font-size: .7rem; letter-spacing: .04em; color: var(--muted); margin-bottom: 12px; }
+    .g-day h2 { margin: 2px 0 8px; }
+    .g-day-sub {
+      font-size: .7rem; line-height: 1.62; letter-spacing: .04em; color: var(--muted); margin-bottom: 14px;
+    }
+    .g-day-sub .sent + .sent { margin-top: 2px; }
     .g-tl { list-style: none; padding-left: 0; margin: 4px 0 0; border-top: 1px solid var(--line); }
-    .g-tl li { display: flex; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line-soft); margin: 0; }
+    .g-tl li { display: flex; gap: 13px; padding: 14px 0; border-bottom: 1px solid var(--line-soft); margin: 0; }
     .g-tl-time {
       flex: 0 0 46px; font-size: .68rem; font-weight: 700; letter-spacing: .02em;
       color: var(--accent); padding-top: 2px;
     }
     .g-tl-body { flex: 1 1 auto; }
-    .g-tl-body strong { display: block; font-size: .86rem; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
-    .g-tl-body p { font-size: .78rem; line-height: 1.6; color: var(--muted); margin: 0; }
-    .g-jump { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+    .g-tl-body strong {
+      display: block; font-size: .86rem; font-weight: 600; line-height: 1.32; color: var(--ink); margin-bottom: 5px;
+    }
+    .g-tl-body p { font-size: .78rem; line-height: 1.62; color: var(--muted); margin: 0; }
+    .g-tl-body p .sent + .sent { margin-top: 4px; }
+    .g-jump { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 10px; }
 
     /* Holiday skin on a guide: the chips bar here has no stats strip above it,
        so the seasonal santa and reindeer get a rule of their own to sit on. The
@@ -2436,15 +2456,15 @@
   <section class="hero" id="top">
     <span class="hero-badge"><span class="lang-en">Guide 01 · Money back</span><span class="lang-zh">攻略 01 · 退税</span></span>
     <h1><span class="lang-en"><em>Tax refund</em>, without the airport panic.</span><span class="lang-zh"><em>退税</em>，别在机场慌。</span></h1>
-    <p><span class="lang-en">Korea gives the 10% VAT back on most of what you buy and take home. The floor is ₩15,000 per receipt, the till can only refund under ₩1,000,000, and you have three months to leave the country with the goods. This is the whole system, in the order you meet it.</span><span class="lang-zh">在韩国，大部分买下并带出境的商品都能退回 10% 增值税。每张小票满 1.5 万韩元起，收银台即时退税单笔须低于 100 万韩元，且必须在三个月内带着商品离境。下面按你会遇到的顺序，把整套流程讲清楚。</span></p>
+    <p><span class="lang-en"><span class="sent">Korea gives the 10% VAT back on most of what you buy and take home.</span><span class="sent">The floor is ₩15,000 per receipt, the till can only refund under ₩1,000,000, and you have three months to leave the country with the goods.</span><span class="sent">This is the whole system, in the order you meet it.</span></span><span class="lang-zh"><span class="sent">在韩国，大部分买下并带出境的商品都能退回 10% 增值税。</span><span class="sent">每张小票满 1.5 万韩元起，收银台即时退税单笔须低于 100 万韩元，且必须在三个月内带着商品离境。</span><span class="sent">下面按你会遇到的顺序，把整套流程讲清楚。</span></span></p>
     <div class="hero-cta"><a class="btn-hero btn-hero--solid" href="#picks"><span class="lang-en">The picks</span><span class="lang-zh">相关推荐</span></a>
       <a class="btn-hero" href="#map"><span class="lang-en">Free 4K map</span><span class="lang-zh">免费 4K 地图</span></a></div>
   </section>
 
   <article class="g-wrap">
-  <p class="g-meta"><span class="lang-en">Checked 10 December 2026 · Korea Customs Service guidance and the VAT special rules for foreign tourists</span><span class="lang-zh">核对日期：2026 年 12 月 10 日 · 依据韩国关税厅指南与《外国游客增值税特例规定》</span></p>
+  <p class="g-meta"><span class="lang-en"><span class="sent">Checked 10 December 2026</span><span class="sent">Korea Customs Service guidance and the VAT special rules for foreign tourists</span></span><span class="lang-zh"><span class="sent">核对日期：2026 年 12 月 10 日</span><span class="sent">依据韩国关税厅指南与《外国游客增值税特例规定》</span></span></p>
 
-  <p><span class="lang-en">The short version: shop where you see a <strong>TAX FREE</strong> sign, hand over your passport at the till, and the cashier takes the tax off the price before you pay. Anything the till cannot handle becomes a paper slip you claim before you fly.</span><span class="lang-zh">一句话版本：在门口有 <strong>TAX FREE</strong> 标志的店，结账时出示护照，收银员会在你付款前直接扣掉税金。收银台处理不了的金额会给你一张退税单，离境前再办理。</span></p>
+  <p><span class="lang-en"><span class="sent">The short version: shop where you see a <strong>TAX FREE</strong> sign, hand over your passport at the till, and the cashier takes the tax off the price before you pay.</span><span class="sent">Anything the till cannot handle becomes a paper slip you claim before you fly.</span></span><span class="lang-zh"><span class="sent">一句话版本：在门口有 <strong>TAX FREE</strong> 标志的店，结账时出示护照，收银员会在你付款前直接扣掉税金。</span><span class="sent">收银台处理不了的金额会给你一张退税单，离境前再办理。</span></span></p>
 
   <h2><span class="lang-en">Three ways to get the money</span><span class="lang-zh">三种拿回钱的方式</span></h2>
 
@@ -2461,7 +2481,7 @@
     <div class="g-fact"><dt><span class="lang-en">Deadline</span><span class="lang-zh">期限</span></dt><dd><span class="lang-en">Leave Korea within 3 months of the purchase, goods unused</span><span class="lang-zh">购买后 3 个月内离境，商品未使用</span></dd></div>
   </dl>
 
-  <div class="g-callout"><p><span class="lang-en">The ₩15,000 floor has been the rule since 1 January 2024 — a lot of older blog posts still say ₩30,000. The ₩1,000,000 and ₩5,000,000 ceilings came up to their current level on the same date.</span><span class="lang-zh">1.5 万韩元的下限从 2024 年 1 月 1 日起就是规定 —— 很多旧攻略还写着 3 万韩元。100 万韩元和 500 万韩元的额度也是同一天调整到现在的水平。</span></p></div>
+  <div class="g-callout"><p><span class="lang-en"><span class="sent">The ₩15,000 floor has been the rule since 1 January 2024 — a lot of older blog posts still say ₩30,000.</span><span class="sent">The ₩1,000,000 and ₩5,000,000 ceilings came up to their current level on the same date.</span></span><span class="lang-zh"><span class="sent">1.5 万韩元的下限从 2024 年 1 月 1 日起就是规定 —— 很多旧攻略还写着 3 万韩元。</span><span class="sent">100 万韩元和 500 万韩元的额度也是同一天调整到现在的水平。</span></span></p></div>
 
   <h2><span class="lang-en">Who can claim it</span><span class="lang-zh">谁可以退</span></h2>
 
@@ -2472,34 +2492,34 @@
 
   <ol class="g-steps">
     <li><span class="lang-en">Shop at a store with a TAX FREE / Tax Refund sticker, or ask at the counter before you pay.</span><span class="lang-zh">在有 TAX FREE / Tax Refund 标志的店购物，或在付款前先问收银台。</span></li>
-    <li><span class="lang-en">Show your passport. The cashier scans it and checks your remaining allowance for this trip.</span><span class="lang-zh">出示护照。收银员会扫描护照，并确认你本次入境的剩余额度。</span></li>
-    <li><span class="lang-en">Keep one receipt under ₩1,000,000 including tax. At exactly ₩1,000,000 it stops being a till refund.</span><span class="lang-zh">单张小票含税金额须低于 100 万韩元。刚好 100 万韩元就不能在收银台退了。</span></li>
+    <li><span class="lang-en"><span class="sent">Show your passport.</span><span class="sent">The cashier scans it and checks your remaining allowance for this trip.</span></span><span class="lang-zh"><span class="sent">出示护照。</span><span class="sent">收银员会扫描护照，并确认你本次入境的剩余额度。</span></span></li>
+    <li><span class="lang-en"><span class="sent">Keep one receipt under ₩1,000,000 including tax.</span><span class="sent">At exactly ₩1,000,000 it stops being a till refund.</span></span><span class="lang-zh"><span class="sent">单张小票含税金额须低于 100 万韩元。</span><span class="sent">刚好 100 万韩元就不能在收银台退了。</span></span></li>
     <li><span class="lang-en">Pay the reduced price and keep the refund slip — customs may want it on the way out.</span><span class="lang-zh">按折后价付款，并保留退税单 —— 出境时海关可能会看。</span></li>
   </ol>
 
-  <div class="g-callout"><p><span class="lang-en">One receipt, one calculation. Three ₩6,000 items paid separately get nothing; the same ₩18,000 paid together is a refund. Never split one purchase into two receipts to slip under a limit — shops can lose their tax-free licence for that.</span><span class="lang-zh">一张小票算一次。三件 6,000 韩元的商品分开付，一分钱都退不到；合成一张 18,000 韩元的就能退。千万不要为了压低金额而把一笔消费拆成两张小票 —— 店家可能因此被取消退税资格。</span></p></div>
+  <div class="g-callout"><p><span class="lang-en"><span class="sent">One receipt, one calculation.</span><span class="sent">Three ₩6,000 items paid separately get nothing; the same ₩18,000 paid together is a refund.</span><span class="sent">Never split one purchase into two receipts to slip under a limit — shops can lose their tax-free licence for that.</span></span><span class="lang-zh"><span class="sent">一张小票算一次。</span><span class="sent">三件 6,000 韩元的商品分开付，一分钱都退不到；合成一张 18,000 韩元的就能退。</span><span class="sent">千万不要为了压低金额而把一笔消费拆成两张小票 —— 店家可能因此被取消退税资格。</span></span></p></div>
 
   <h2><span class="lang-en">How much actually comes back</span><span class="lang-zh">实际能退回多少</span></h2>
 
-  <p><span class="lang-en">The VAT inside a Korean price is one eleventh of it — ₩9,090 on a ₩100,000 receipt. The refund operator keeps a fee, so you see roughly ₩6,000–7,500 of that. Plan on about 5–8% of the receipt, and treat it as a discount rather than a windfall.</span><span class="lang-zh">韩国标价里的增值税约为价格的十一分之一 —— 10 万韩元的小票里有 9,090 韩元税。退税公司会收一点手续费，所以你实际拿到大约 6,000–7,500 韩元。按小票金额的 5–8% 估算，把它当作折扣，而不是意外之财。</span></p>
+  <p><span class="lang-en"><span class="sent">The VAT inside a Korean price is one eleventh of it — ₩9,090 on a ₩100,000 receipt.</span><span class="sent">The refund operator keeps a fee, so you see roughly ₩6,000–7,500 of that.</span><span class="sent">Plan on about 5–8% of the receipt, and treat it as a discount rather than a windfall.</span></span><span class="lang-zh"><span class="sent">韩国标价里的增值税约为价格的十一分之一 —— 10 万韩元的小票里有 9,090 韩元税。</span><span class="sent">退税公司会收一点手续费，所以你实际拿到大约 6,000–7,500 韩元。</span><span class="sent">按小票金额的 5–8% 估算，把它当作折扣，而不是意外之财。</span></span></p>
 
   <h2><span class="lang-en">At the airport: the order matters</span><span class="lang-zh">机场退税：顺序很重要</span></h2>
 
-  <p><span class="lang-en">Incheon’s refund desks and kiosks are in the departure hall on level 3, before security. The mistake people make is checking a bag that holds the goods and then being asked to show them.</span><span class="lang-zh">仁川机场的退税柜台和退税机在 3 楼出发大厅、安检之前。最常见的失误是：把装着商品的行李先托运了，结果被要求出示商品。</span></p>
+  <p><span class="lang-en"><span class="sent">Incheon’s refund desks and kiosks are in the departure hall on level 3, before security.</span><span class="sent">The mistake people make is checking a bag that holds the goods and then being asked to show them.</span></span><span class="lang-zh"><span class="sent">仁川机场的退税柜台和退税机在 3 楼出发大厅、安检之前。</span><span class="sent">最常见的失误是：把装着商品的行李先托运了，结果被要求出示商品。</span></span></p>
 
   <ol class="g-steps">
     <li><span class="lang-en">Arrive three hours early if any single receipt is ₩1,000,000 or more — those need a customs stamp.</span><span class="lang-zh">如果有一张 100 万韩元以上的小票，请提前 3 小时到机场 —— 这种需要海关盖章。</span></li>
     <li><span class="lang-en">Do the refund step <strong>before</strong> you check the bag that holds the shopping.</span><span class="lang-zh">先办理退税，<strong>再</strong>托运装着商品的行李。</span></li>
-    <li><span class="lang-en">At the kiosk, scan your passport and each refund slip. The screen shows the amount in won.</span><span class="lang-zh">在退税机上扫描护照和每一张退税单，屏幕会显示可退韩元金额。</span></li>
-    <li><span class="lang-en">Choose cash (won, dollars, yen or yuan) or a card refund. Cash at the counter is instant; card refunds take a few weeks.</span><span class="lang-zh">选择现金（韩元、美元、日元、人民币）或退回银行卡。柜台现金当场拿到，退卡需要几周。</span></li>
+    <li><span class="lang-en"><span class="sent">At the kiosk, scan your passport and each refund slip.</span><span class="sent">The screen shows the amount in won.</span></span><span class="lang-zh">在退税机上扫描护照和每一张退税单，屏幕会显示可退韩元金额。</span></li>
+    <li><span class="lang-en"><span class="sent">Choose cash (won, dollars, yen or yuan) or a card refund.</span><span class="sent">Cash at the counter is instant; card refunds take a few weeks.</span></span><span class="lang-zh"><span class="sent">选择现金（韩元、美元、日元、人民币）或退回银行卡。</span><span class="sent">柜台现金当场拿到，退卡需要几周。</span></span></li>
     <li><span class="lang-en">Then check in, go through security, and spend the won you just got.</span><span class="lang-zh">然后办登机、过安检，把刚拿到的韩元花掉。</span></li>
   </ol>
 
-  <p><span class="lang-en">Goods have to be unused and packed so a customs officer can look at them. If you post the refund slip instead, or forget the customs step on a big-ticket receipt, the refund can be cancelled.</span><span class="lang-zh">商品必须未使用、且方便海关查看。如果是邮寄退税单，或大额小票忘了海关确认，退税款可能被取消。</span></p>
+  <p><span class="lang-en"><span class="sent">Goods have to be unused and packed so a customs officer can look at them.</span><span class="sent">If you post the refund slip instead, or forget the customs step on a big-ticket receipt, the refund can be cancelled.</span></span><span class="lang-zh"><span class="sent">商品必须未使用、且方便海关查看。</span><span class="sent">如果是邮寄退税单，或大额小票忘了海关确认，退税款可能被取消。</span></span></p>
 
   <h2><span class="lang-en">What stopped qualifying in 2026</span><span class="lang-zh">2026 年起不再能退的项目</span></h2>
 
-  <p><span class="lang-en">The VAT refund on <strong>medical and cosmetic procedures</strong> — skin clinics, surgery, non-surgical treatments — ended on 31 December 2025. A bill to bring it back has been tabled in the National Assembly, but as of December 2026 it has not passed. If a clinic still advertises “10% VAT refund”, ask them to show you the current rule.</span><span class="lang-zh"><strong>医疗与美容项目</strong>的增值税退税（皮肤科、整形、非手术项目）已于 2025 年 12 月 31 日结束。国会已有恢复该制度的法案，但截至 2026 年 12 月尚未通过。如果哪家诊所还在宣传“退 10% 增值税”，请让对方出示现行规定。</span></p>
+  <p><span class="lang-en"><span class="sent">The VAT refund on <strong>medical and cosmetic procedures</strong> — skin clinics, surgery, non-surgical treatments — ended on 31 December 2025.</span><span class="sent">A bill to bring it back has been tabled in the National Assembly, but as of December 2026 it has not passed.</span><span class="sent">If a clinic still advertises “10% VAT refund”, ask them to show you the current rule.</span></span><span class="lang-zh"><span class="sent"><strong>医疗与美容项目</strong>的增值税退税（皮肤科、整形、非手术项目）已于 2025 年 12 月 31 日结束。</span><span class="sent">国会已有恢复该制度的法案，但截至 2026 年 12 月尚未通过。</span><span class="sent">如果哪家诊所还在宣传“退 10% 增值税”，请让对方出示现行规定。</span></span></p>
 
   <div class="lang-en"><p>Also excluded:</p><ul><li>Services — massages, spa treatments, restaurant meals, hotel nights, tours.</li><li>Anything you open or use before leaving, clothes worn out of the shop included.</li><li>Tobacco, weapons, cultural assets, addictive medicines, and anything already bought duty-free.</li><li>Goods bought more than three months before departure, or goods you leave in Korea.</li></ul></div>
   <div class="lang-zh"><p>同样不能退的还有：</p><ul><li>服务类 —— 按摩、SPA、餐厅、酒店住宿、一日游。</li><li>离境前已开封或使用的商品，包括穿出店门的衣服。</li><li>烟草、武器、文物、成瘾性药品，以及已在免税店购买的商品。</li><li>离境前三个月以上购买的商品，或留在韩国不带走的东西。</li></ul></div>

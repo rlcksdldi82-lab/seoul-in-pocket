@@ -2270,35 +2270,49 @@
 
     .g-wrap { max-width: 760px; margin: 0 auto; padding: 4px var(--pad) 34px; }
     .g-meta {
-      font-size: .6rem; line-height: 1.5; letter-spacing: .1em; text-transform: uppercase;
-      color: var(--faint); border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 22px;
+      font-size: .6rem; line-height: 1.62; letter-spacing: .09em; text-transform: uppercase;
+      color: var(--faint); border-bottom: 1px solid var(--line); padding-bottom: 14px; margin-bottom: 24px;
     }
+    .g-meta .sent { display: block; }
+    .g-meta .sent + .sent { margin-top: 4px; }
     .g-wrap h2 {
-      font-family: var(--font-serif); font-weight: 400; font-size: 1.52rem; line-height: 1.14;
-      letter-spacing: -.01em; margin: 30px 0 10px;
+      font-family: var(--font-serif); font-weight: 400; font-size: 1.52rem; line-height: 1.2;
+      letter-spacing: -.01em; margin: 32px 0 12px;
     }
     .g-wrap h3 { font-family: var(--font-serif); font-weight: 400; font-size: 1.12rem; margin: 0; }
-    .g-wrap p, .g-wrap li { font-size: .9rem; line-height: 1.72; color: var(--ink-soft); }
-    .g-wrap p { margin-bottom: 12px; }
-    .g-wrap ul, .g-wrap ol { margin: 0 0 16px; padding-left: 20px; }
-    .g-wrap li { margin-bottom: 6px; }
+    .g-wrap p, .g-wrap li { font-size: .9rem; line-height: 1.62; color: var(--ink-soft); }
+    .g-wrap p { margin-bottom: 14px; }
+    .g-wrap ul, .g-wrap ol { margin: 0 0 18px; padding-left: 20px; }
+    .g-wrap li { margin-bottom: 8px; }
+    /* One idea per line: each .sent is its own block, with a few px between ideas. */
+    .sent { display: block; }
+    .sent + .sent { margin-top: 5px; }
+    .g-wrap p .sent + .sent, .g-wrap li .sent + .sent { margin-top: 5px; }
     .g-wrap strong { color: var(--ink); font-weight: 600; }
     .g-wrap a { color: var(--accent); text-underline-offset: 2px; }
     .g-wrap .eyebrow { display: block; margin-bottom: 6px; }
 
+    /* The hero lede on guide pages is set the same way, with a little more air
+       between the units than the body copy. */
+    body.guide .hero p { line-height: 1.62; }
+    body.guide .hero p .sent + .sent { margin-top: 5px; }
+    body.guide .hero-cta { margin-top: 18px; }
+
     .g-callout {
       border-left: 2px solid var(--accent); background: var(--accent-soft);
-      padding: 11px 14px; margin: 16px 0 20px;
+      padding: 13px 15px; margin: 18px 0 22px;
     }
-    .g-callout p { font-size: .84rem; line-height: 1.65; margin: 0; color: var(--ink); }
+    .g-callout p { font-size: .84rem; line-height: 1.62; margin: 0; color: var(--ink); }
+    .g-callout p .sent + .sent { margin-top: 5px; }
 
-    .g-facts { border-top: 1px solid var(--ink); margin: 6px 0 20px; }
-    .g-fact { display: block; padding: 9px 0; border-bottom: 1px solid var(--line); }
+    .g-facts { border-top: 1px solid var(--ink); margin: 6px 0 22px; }
+    .g-fact { display: block; padding: 11px 0; border-bottom: 1px solid var(--line); }
     .g-fact dt {
       font-size: .62rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
-      color: var(--muted); margin-bottom: 2px;
+      color: var(--muted); margin-bottom: 3px;
     }
-    .g-fact dd { font-size: .84rem; line-height: 1.6; color: var(--ink); }
+    .g-fact dd { font-size: .84rem; line-height: 1.62; color: var(--ink); }
+    .g-fact dd .sent + .sent { margin-top: 3px; }
     @media (min-width: 620px) {
       .g-fact { display: flex; gap: 16px; align-items: baseline; }
       .g-fact dt { flex: 0 0 34%; margin-bottom: 0; }
@@ -2347,7 +2361,7 @@
     .g-list { border-top: 1px solid var(--ink); }
     .g-row {
       display: flex; gap: 14px; align-items: flex-start;
-      padding: 16px 0; border-bottom: 1px solid var(--line);
+      padding: 18px 0; border-bottom: 1px solid var(--line);
       text-decoration: none; color: inherit;
     }
     .g-row:hover .g-row-title { color: var(--accent); }
@@ -2357,31 +2371,37 @@
     }
     .g-row-body { flex: 1 1 auto; display: block; }
     .g-row-title {
-      display: block; font-family: var(--font-serif); font-size: 1.24rem; line-height: 1.16;
+      display: block; font-family: var(--font-serif); font-size: 1.24rem; line-height: 1.22;
       color: var(--ink); transition: color .18s ease;
     }
-    .g-row-sub { display: block; font-size: .74rem; line-height: 1.55; color: var(--muted); margin-top: 4px; }
+    .g-row-sub { display: block; font-size: .74rem; line-height: 1.62; color: var(--muted); margin-top: 6px; }
     .g-row-arrow { flex: 0 0 auto; color: var(--faint); font-size: .9rem; padding-top: 4px; }
 
     /* itinerary */
     .g-day { padding-top: 6px; }
-    .g-day + .g-day { border-top: 1px solid var(--ink); margin-top: 30px; padding-top: 22px; }
+    .g-day + .g-day { border-top: 1px solid var(--ink); margin-top: 34px; padding-top: 24px; }
     .g-day-label {
       display: inline-block; font-size: .58rem; font-weight: 700; letter-spacing: .16em;
-      text-transform: uppercase; color: var(--accent); margin-bottom: 4px;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 5px;
     }
-    .g-day h2 { margin: 2px 0 6px; }
-    .g-day-sub { font-size: .7rem; letter-spacing: .04em; color: var(--muted); margin-bottom: 12px; }
+    .g-day h2 { margin: 2px 0 8px; }
+    .g-day-sub {
+      font-size: .7rem; line-height: 1.62; letter-spacing: .04em; color: var(--muted); margin-bottom: 14px;
+    }
+    .g-day-sub .sent + .sent { margin-top: 2px; }
     .g-tl { list-style: none; padding-left: 0; margin: 4px 0 0; border-top: 1px solid var(--line); }
-    .g-tl li { display: flex; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line-soft); margin: 0; }
+    .g-tl li { display: flex; gap: 13px; padding: 14px 0; border-bottom: 1px solid var(--line-soft); margin: 0; }
     .g-tl-time {
       flex: 0 0 46px; font-size: .68rem; font-weight: 700; letter-spacing: .02em;
       color: var(--accent); padding-top: 2px;
     }
     .g-tl-body { flex: 1 1 auto; }
-    .g-tl-body strong { display: block; font-size: .86rem; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
-    .g-tl-body p { font-size: .78rem; line-height: 1.6; color: var(--muted); margin: 0; }
-    .g-jump { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+    .g-tl-body strong {
+      display: block; font-size: .86rem; font-weight: 600; line-height: 1.32; color: var(--ink); margin-bottom: 5px;
+    }
+    .g-tl-body p { font-size: .78rem; line-height: 1.62; color: var(--muted); margin: 0; }
+    .g-tl-body p .sent + .sent { margin-top: 4px; }
+    .g-jump { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 10px; }
 
     /* Holiday skin on a guide: the chips bar here has no stats strip above it,
        so the seasonal santa and reindeer get a rule of their own to sit on. The
@@ -2436,14 +2456,14 @@
   <section class="hero" id="top">
     <span class="hero-badge"><span class="lang-en">Itinerary · 3 days</span><span class="lang-zh">行程 · 三天</span></span>
     <h1><span class="lang-en">Three days, <em>no wasted mornings</em>.</span><span class="lang-zh">三天，<em>一个上午都不浪费</em>。</span></h1>
-    <p><span class="lang-en">A first-trip order that respects the things that break plans: Monday and Tuesday palace closures, the 10:00 guard ceremony, sunset at 17:15 in December, and the last train. Each stop that needs a ticket has the booking next to it.</span><span class="lang-zh">这套顺序专为容易打乱计划的事而排：周一与周二的宫殿休日、10:00 的换岗仪式、12 月 17:15 左右的日落，以及末班车。每个需要门票的停留点旁边都放了预订卡片。</span></p>
+    <p><span class="lang-en"><span class="sent">A first-trip order that respects the things that break plans:</span><span class="sent">Monday and Tuesday palace closures,</span><span class="sent">the 10:00 guard ceremony,</span><span class="sent">sunset at 17:15 in December,</span><span class="sent">and the last train.</span><span class="sent">Each stop that needs a ticket has the booking next to it.</span></span><span class="lang-zh"><span class="sent">这套顺序专为容易打乱计划的事而排：</span><span class="sent">周一与周二的宫殿休日、</span><span class="sent">10:00 的换岗仪式、</span><span class="sent">12 月 17:15 左右的日落、</span><span class="sent">以及末班车。</span><span class="sent">每个需要门票的停留点旁边都放了预订卡片。</span></span></p>
     <div class="hero-cta"><a class="btn-hero btn-hero--solid" href="#day-1"><span class="lang-en">Start with Day 1</span><span class="lang-zh">从第 1 天开始</span></a>
       <a class="btn-hero" href="#sleep"><span class="lang-en">Where to sleep</span><span class="lang-zh">住哪里</span></a></div>
   </section>
 
   <article class="g-wrap">
-  <p class="g-meta"><span class="lang-en">Built for winter 2026 · palace hours checked against the Royal Palaces and Tombs Center · walking times from the metro exit</span><span class="lang-zh">按 2026 年冬季编排 · 宫殿时间依据宫陵遗址本部 · 步行时间从地铁出口算起</span></p>
-  <p><span class="lang-en">Run it as written if your first full day is Wednesday to Sunday. On a Monday, start with Day 2; on a Tuesday, Day 1 loses Gyeongbokgung but keeps Changdeokgung.</span><span class="lang-zh">如果第一天完整日是周三到周日，就照这个顺序走。第一天是周一，先从第 2 天开始；是周二，第 1 天去掉景福宫、改去昌德宫。</span></p>
+  <p class="g-meta"><span class="lang-en"><span class="sent">Built for winter 2026</span><span class="sent">palace hours checked against the Royal Palaces and Tombs Center</span><span class="sent">walking times from the metro exit</span></span><span class="lang-zh"><span class="sent">按 2026 年冬季编排</span><span class="sent">宫殿时间依据宫陵遗址本部</span><span class="sent">步行时间从地铁出口算起</span></span></p>
+  <p><span class="lang-en"><span class="sent">Run it as written if your first full day is Wednesday to Sunday.</span><span class="sent">On a Monday, start with Day 2.</span><span class="sent">On a Tuesday, Day 1 loses Gyeongbokgung but keeps Changdeokgung.</span></span><span class="lang-zh"><span class="sent">如果第一天完整日是周三到周日，就照这个顺序走。</span><span class="sent">第一天是周一，先从第 2 天开始。</span><span class="sent">是周二，第 1 天去掉景福宫、改去昌德宫。</span></span></p>
   <div class="g-jump">
       <a class="g-catlink" href="#day-1"><span class="lang-en">Day 1</span><span class="lang-zh">第 1 天</span></a>
       <a class="g-catlink" href="#day-2"><span class="lang-en">Day 2</span><span class="lang-zh">第 2 天</span></a>
@@ -2454,19 +2474,19 @@
   <section class="g-day" id="day-1">
     <span class="g-day-label"><span class="lang-en">Day 1</span><span class="lang-zh">第 1 天</span></span>
     <h2><span class="lang-en">The old city: palace, hanbok, tea</span><span class="lang-zh">老城：宫殿、韩服、茶</span></h2>
-    <p class="g-day-sub"><span class="lang-en">Jongno–Myeongdong · 08:30–21:30 · Line 3 to Gyeongbokgung, then everything on foot</span><span class="lang-zh">钟路–明洞 · 08:30–21:30 · 3 号线到景福宫，之后全程步行</span></p>
-    <div class="g-callout"><p><span class="lang-en">Works Wednesday to Sunday. Gyeongbokgung is closed on Tuesdays and Changdeokgung on Mondays — if your day one is a Monday, run Day 2 and come back on Wednesday.</span><span class="lang-zh">适合周三到周日。景福宫周二休、昌德宫周一休 —— 如果你第一天是周一，就先走第 2 天，周三再回来。</span></p></div>
+    <p class="g-day-sub"><span class="lang-en"><span class="sent">Jongno–Myeongdong</span><span class="sent">08:30–21:30</span><span class="sent">Line 3 to Gyeongbokgung, then everything on foot</span></span><span class="lang-zh"><span class="sent">钟路–明洞</span><span class="sent">08:30–21:30</span><span class="sent">3 号线到景福宫，之后全程步行</span></span></p>
+    <div class="g-callout"><p><span class="lang-en"><span class="sent">Works Wednesday to Sunday.</span><span class="sent">Gyeongbokgung is closed on Tuesdays and Changdeokgung on Mondays.</span><span class="sent">If your day one is a Monday, run Day 2 and come back on Wednesday.</span></span><span class="lang-zh"><span class="sent">适合周三到周日。</span><span class="sent">景福宫周二休、昌德宫周一休。</span><span class="sent">如果你第一天是周一，就先走第 2 天，周三再回来。</span></span></p></div>
     <ol class="g-tl">
-        <li><span class="g-tl-time">08:30</span><div class="g-tl-body"><strong><span class="lang-en">Hanbok rental by Gyeongbokgung</span><span class="lang-zh">景福宫旁租韩服</span></strong><p><span class="lang-en">Pick up hanbok at a shop near exit 4 — hair styling takes 20 minutes and the gate is free in hanbok.</span><span class="lang-zh">在 4 号出口附近的店取韩服 —— 做发型约 20 分钟，穿韩服进宫免门票。</span></p></div></li>
-        <li><span class="g-tl-time">09:00</span><div class="g-tl-body"><strong><span class="lang-en">Gyeongbokgung</span><span class="lang-zh">景福宫</span></strong><p><span class="lang-en">Geunjeongjeon, Gyeonghoeru and the pond before the crowds. Entry until 16:00 in winter.</span><span class="lang-zh">人少时先看勤政殿、庆会楼与池塘。冬季 16:00 停止入场。</span></p></div></li>
-        <li><span class="g-tl-time">10:00</span><div class="g-tl-body"><strong><span class="lang-en">Royal guard changing at Gwanghwamun</span><span class="lang-zh">光化门换岗仪式</span></strong><p><span class="lang-en">Twenty minutes, free, twice a day (10:00 and 14:00), never on Tuesdays.</span><span class="lang-zh">20 分钟，免费，每天两场（10:00、14:00），周二不举行。</span></p></div></li>
-        <li><span class="g-tl-time">11:30</span><div class="g-tl-body"><strong><span class="lang-en">Bukchon Hanok Village</span><span class="lang-zh">北村韩屋村</span></strong><p><span class="lang-en">Uphill lanes of 100-year-old houses; keep your voice down, people live here.</span><span class="lang-zh">百年老屋的上坡小巷；请小声，这里仍有人住。</span></p></div></li>
-        <li><span class="g-tl-time">12:30</span><div class="g-tl-body"><strong><span class="lang-en">Lunch: samgyetang at Tosokchon</span><span class="lang-zh">午餐：土俗村参鸡汤</span></strong><p><span class="lang-en">Ginseng chicken soup, ₩20,000-ish, queue moves fast.</span><span class="lang-zh">人参鸡汤，约 2 万韩元，队伍走得很快。</span></p></div></li>
-        <li><span class="g-tl-time">14:00</span><div class="g-tl-body"><strong><span class="lang-en">Changdeokgung + Secret Garden</span><span class="lang-zh">昌德宫 + 后苑</span></strong><p><span class="lang-en">English garden tour at 14:30 in December — book six days ahead.</span><span class="lang-zh">12 月英语后苑导览 14:30 —— 提前六天预约。</span></p></div></li>
-        <li><span class="g-tl-time">16:30</span><div class="g-tl-body"><strong><span class="lang-en">Tea in a hanok: Korea House Kohojae</span><span class="lang-zh">韩屋茶：Korea House Kohojae</span></strong><p><span class="lang-en">One pot of tea in a hanok room, no rush. Last entry around 18:00.</span><span class="lang-zh">在韩屋里喝一壶茶，不赶时间。最后入场约 18:00。</span></p></div></li>
-        <li><span class="g-tl-time">18:00</span><div class="g-tl-body"><strong><span class="lang-en">Cheonggyecheon stream walk</span><span class="lang-zh">清溪川散步</span></strong><p><span class="lang-en">Lit after dark, 20 minutes to Myeongdong.</span><span class="lang-zh">天黑后亮灯，走 20 分钟到明洞。</span></p></div></li>
-        <li><span class="g-tl-time">19:00</span><div class="g-tl-body"><strong><span class="lang-en">Dinner: Korean fried chicken</span><span class="lang-zh">晚餐：韩式炸鸡</span></strong><p><span class="lang-en">BHC or Puradak deliver to hotels; eat in Myeongdong if you want the noise.</span><span class="lang-zh">BHC 或 Puradak 可送到酒店；想热闹就在明洞吃。</span></p></div></li>
-        <li><span class="g-tl-time">21:00</span><div class="g-tl-body"><strong><span class="lang-en">Deoksugung night walk</span><span class="lang-zh">德寿宫夜游</span></strong><p><span class="lang-en">Open until 21:00 all year — the only palace you can see after dinner.</span><span class="lang-zh">全年开到 21:00 —— 唯一能在晚饭后进的宫殿。</span></p></div></li>
+        <li><span class="g-tl-time">08:30</span><div class="g-tl-body"><strong><span class="lang-en">Hanbok rental by Gyeongbokgung</span><span class="lang-zh">景福宫旁租韩服</span></strong><p><span class="lang-en"><span class="sent">Pick up hanbok at a shop near exit 4.</span><span class="sent">Hair styling takes 20 minutes, and the gate is free in hanbok.</span></span><span class="lang-zh"><span class="sent">在 4 号出口附近的店取韩服。</span><span class="sent">做发型约 20 分钟，穿韩服进宫免门票。</span></span></p></div></li>
+        <li><span class="g-tl-time">09:00</span><div class="g-tl-body"><strong><span class="lang-en">Gyeongbokgung</span><span class="lang-zh">景福宫</span></strong><p><span class="lang-en"><span class="sent">Geunjeongjeon, Gyeonghoeru and the pond before the crowds.</span><span class="sent">Entry until 16:00 in winter.</span></span><span class="lang-zh"><span class="sent">人少时先看勤政殿、庆会楼与池塘。</span><span class="sent">冬季 16:00 停止入场。</span></span></p></div></li>
+        <li><span class="g-tl-time">10:00</span><div class="g-tl-body"><strong><span class="lang-en">Royal guard changing at Gwanghwamun</span><span class="lang-zh">光化门换岗仪式</span></strong><p><span class="lang-en"><span class="sent">Twenty minutes, free, twice a day (10:00 and 14:00).</span><span class="sent">Never on Tuesdays.</span></span><span class="lang-zh"><span class="sent">20 分钟，免费，每天两场（10:00、14:00）。</span><span class="sent">周二不举行。</span></span></p></div></li>
+        <li><span class="g-tl-time">11:30</span><div class="g-tl-body"><strong><span class="lang-en">Bukchon Hanok Village</span><span class="lang-zh">北村韩屋村</span></strong><p><span class="lang-en"><span class="sent">Uphill lanes of 100-year-old houses.</span><span class="sent">Keep your voice down — people live here.</span></span><span class="lang-zh"><span class="sent">百年老屋的上坡小巷。</span><span class="sent">请小声，这里仍有人住。</span></span></p></div></li>
+        <li><span class="g-tl-time">12:30</span><div class="g-tl-body"><strong><span class="lang-en">Lunch: samgyetang at Tosokchon</span><span class="lang-zh">午餐：土俗村参鸡汤</span></strong><p><span class="lang-en"><span class="sent">Ginseng chicken soup, ₩20,000-ish.</span><span class="sent">The queue moves fast.</span></span><span class="lang-zh"><span class="sent">人参鸡汤，约 2 万韩元。</span><span class="sent">队伍走得很快。</span></span></p></div></li>
+        <li><span class="g-tl-time">14:00</span><div class="g-tl-body"><strong><span class="lang-en">Changdeokgung + Secret Garden</span><span class="lang-zh">昌德宫 + 后苑</span></strong><p><span class="lang-en"><span class="sent">English garden tour at 14:30 in December.</span><span class="sent">Book six days ahead.</span></span><span class="lang-zh"><span class="sent">12 月英语后苑导览 14:30。</span><span class="sent">提前六天预约。</span></span></p></div></li>
+        <li><span class="g-tl-time">16:30</span><div class="g-tl-body"><strong><span class="lang-en">Tea in a hanok: Korea House Kohojae</span><span class="lang-zh">韩屋茶：Korea House Kohojae</span></strong><p><span class="lang-en"><span class="sent">One pot of tea in a hanok room, no rush.</span><span class="sent">Last entry around 18:00.</span></span><span class="lang-zh"><span class="sent">在韩屋里喝一壶茶，不赶时间。</span><span class="sent">最后入场约 18:00。</span></span></p></div></li>
+        <li><span class="g-tl-time">18:00</span><div class="g-tl-body"><strong><span class="lang-en">Cheonggyecheon stream walk</span><span class="lang-zh">清溪川散步</span></strong><p><span class="lang-en"><span class="sent">Lit after dark.</span><span class="sent">Twenty minutes to Myeongdong.</span></span><span class="lang-zh"><span class="sent">天黑后亮灯。</span><span class="sent">走 20 分钟到明洞。</span></span></p></div></li>
+        <li><span class="g-tl-time">19:00</span><div class="g-tl-body"><strong><span class="lang-en">Dinner: Korean fried chicken</span><span class="lang-zh">晚餐：韩式炸鸡</span></strong><p><span class="lang-en"><span class="sent">BHC or Puradak deliver to hotels.</span><span class="sent">Eat in Myeongdong if you want the noise.</span></span><span class="lang-zh"><span class="sent">BHC 或 Puradak 可送到酒店。</span><span class="sent">想热闹就在明洞吃。</span></span></p></div></li>
+        <li><span class="g-tl-time">21:00</span><div class="g-tl-body"><strong><span class="lang-en">Deoksugung night walk</span><span class="lang-zh">德寿宫夜游</span></strong><p><span class="lang-en"><span class="sent">Open until 21:00 all year.</span><span class="sent">The only palace you can see after dinner.</span></span><span class="lang-zh"><span class="sent">全年开到 21:00。</span><span class="sent">唯一能在晚饭后进的宫殿。</span></span></p></div></li>
     </ol>
   <div class="g-picks">
     <div class="g-picks-head"><h3><span class="lang-en">Book for Day 1</span><span class="lang-zh">第 1 天预订</span></h3><span>Creatrip · Klook · Trip.com</span></div>
@@ -2644,16 +2664,16 @@
   <section class="g-day" id="day-2">
     <span class="g-day-label"><span class="lang-en">Day 2</span><span class="lang-zh">第 2 天</span></span>
     <h2><span class="lang-en">Gangnam, the river and the skyline</span><span class="lang-zh">江南、汉江与天际线</span></h2>
-    <p class="g-day-sub"><span class="lang-en">Gangnam · 09:30–22:00 · Line 2 to Samseong, Line 2/8 to Jamsil</span><span class="lang-zh">江南 · 09:30–22:00 · 2 号线到三成，2/8 号线到蚕室</span></p>
-    <div class="g-callout"><p><span class="lang-en">Every stop on this day is indoors or covered, which makes it the right day for rain or a hangover.</span><span class="lang-zh">这一天几乎都在室内或有遮挡，下雨或宿醉的日子就排它。</span></p></div>
+    <p class="g-day-sub"><span class="lang-en"><span class="sent">Gangnam</span><span class="sent">09:30–22:00</span><span class="sent">Line 2 to Samseong, Line 2/8 to Jamsil</span></span><span class="lang-zh"><span class="sent">江南</span><span class="sent">09:30–22:00</span><span class="sent">2 号线到三成，2/8 号线到蚕室</span></span></p>
+    <div class="g-callout"><p><span class="lang-en"><span class="sent">Every stop on this day is indoors or covered.</span><span class="sent">That makes it the right day for rain or a hangover.</span></span><span class="lang-zh"><span class="sent">这一天几乎都在室内或有遮挡。</span><span class="sent">下雨或宿醉的日子就排它。</span></span></p></div>
     <ol class="g-tl">
-        <li><span class="g-tl-time">09:30</span><div class="g-tl-body"><strong><span class="lang-en">K-pop dance class in Gangnam</span><span class="lang-zh">江南 K-pop 舞蹈课</span></strong><p><span class="lang-en">A class with a video at the end; no experience needed, and the teachers work in English.</span><span class="lang-zh">下课后会拿到视频；零基础可上，老师用英语带课。</span></p></div></li>
+        <li><span class="g-tl-time">09:30</span><div class="g-tl-body"><strong><span class="lang-en">K-pop dance class in Gangnam</span><span class="lang-zh">江南 K-pop 舞蹈课</span></strong><p><span class="lang-en"><span class="sent">A class with a video at the end.</span><span class="sent">No experience needed, and the teachers work in English.</span></span><span class="lang-zh"><span class="sent">下课后会拿到视频。</span><span class="sent">零基础可上，老师用英语带课。</span></span></p></div></li>
         <li><span class="g-tl-time">12:00</span><div class="g-tl-body"><strong><span class="lang-en">Lunch around Samseong</span><span class="lang-zh">三成一带午餐</span></strong><p><span class="lang-en">Department-store basements are the safest bet for a group with different tastes.</span><span class="lang-zh">口味不一时，百货地下美食层最稳妥。</span></p></div></li>
-        <li><span class="g-tl-time">14:00</span><div class="g-tl-body"><strong><span class="lang-en">COEX Aquarium</span><span class="lang-zh">COEX 水族馆</span></strong><p><span class="lang-en">Two hours underground, good for a cold or rainy afternoon.</span><span class="lang-zh">地下两小时，冷天雨天的好选择。</span></p></div></li>
-        <li><span class="g-tl-time">16:00</span><div class="g-tl-body"><strong><span class="lang-en">Starfield Library & Bongeunsa</span><span class="lang-zh">星空图书馆与奉恩寺</span></strong><p><span class="lang-en">The library for the photo, the temple across the road for the quiet.</span><span class="lang-zh">图书馆拍照，马路对面的寺庙安静。</span></p></div></li>
-        <li><span class="g-tl-time">17:30</span><div class="g-tl-body"><strong><span class="lang-en">Seoul Sky, Lotte World Tower</span><span class="lang-zh">乐天世界塔 Seoul Sky</span></strong><p><span class="lang-en">Sunset in December is about 17:15 — go up at 16:40 to catch both light and night.</span><span class="lang-zh">12 月日落约 17:15 —— 16:40 上去，白天和夜景都能看到。</span></p></div></li>
-        <li><span class="g-tl-time">19:30</span><div class="g-tl-body"><strong><span class="lang-en">Dinner in Jamsil</span><span class="lang-zh">蚕室晚餐</span></strong><p><span class="lang-en">Then walk Seokchon Lake, ten minutes from the tower.</span><span class="lang-zh">饭后绕石村湖走一圈，离塔十分钟。</span></p></div></li>
-        <li><span class="g-tl-time">21:00</span><div class="g-tl-body"><strong><span class="lang-en">Han River park</span><span class="lang-zh">汉江公园</span></strong><p><span class="lang-en">Convenience-store ramen by the water is a Seoul ritual, not a compromise.</span><span class="lang-zh">在江边吃便利店拉面是首尔仪式，不是将就。</span></p></div></li>
+        <li><span class="g-tl-time">14:00</span><div class="g-tl-body"><strong><span class="lang-en">COEX Aquarium</span><span class="lang-zh">COEX 水族馆</span></strong><p><span class="lang-en"><span class="sent">Two hours underground.</span><span class="sent">Good for a cold or rainy afternoon.</span></span><span class="lang-zh"><span class="sent">地下两小时。</span><span class="sent">冷天雨天的好选择。</span></span></p></div></li>
+        <li><span class="g-tl-time">16:00</span><div class="g-tl-body"><strong><span class="lang-en">Starfield Library & Bongeunsa</span><span class="lang-zh">星空图书馆与奉恩寺</span></strong><p><span class="lang-en"><span class="sent">The library for the photo.</span><span class="sent">The temple across the road for the quiet.</span></span><span class="lang-zh"><span class="sent">图书馆拍照。</span><span class="sent">马路对面的寺庙安静。</span></span></p></div></li>
+        <li><span class="g-tl-time">17:30</span><div class="g-tl-body"><strong><span class="lang-en">Seoul Sky, Lotte World Tower</span><span class="lang-zh">乐天世界塔 Seoul Sky</span></strong><p><span class="lang-en"><span class="sent">Sunset in December is about 17:15.</span><span class="sent">Go up at 16:40 to catch both light and night.</span></span><span class="lang-zh"><span class="sent">12 月日落约 17:15。</span><span class="sent">16:40 上去，白天和夜景都能看到。</span></span></p></div></li>
+        <li><span class="g-tl-time">19:30</span><div class="g-tl-body"><strong><span class="lang-en">Dinner in Jamsil</span><span class="lang-zh">蚕室晚餐</span></strong><p><span class="lang-en"><span class="sent">Then walk Seokchon Lake.</span><span class="sent">Ten minutes from the tower.</span></span><span class="lang-zh"><span class="sent">饭后绕石村湖走一圈。</span><span class="sent">离塔十分钟。</span></span></p></div></li>
+        <li><span class="g-tl-time">21:00</span><div class="g-tl-body"><strong><span class="lang-en">Han River park</span><span class="lang-zh">汉江公园</span></strong><p><span class="lang-en"><span class="sent">Convenience-store ramen by the water is a Seoul ritual,</span><span class="sent">not a compromise.</span></span><span class="lang-zh"><span class="sent">在江边吃便利店拉面是首尔仪式，</span><span class="sent">不是将就。</span></span></p></div></li>
     </ol>
   <div class="g-picks">
     <div class="g-picks-head"><h3><span class="lang-en">Book for Day 2</span><span class="lang-zh">第 2 天预订</span></h3><span>Creatrip · Klook · Trip.com</span></div>
@@ -2774,16 +2794,16 @@
   <section class="g-day" id="day-3">
     <span class="g-day-label"><span class="lang-en">Day 3</span><span class="lang-zh">第 3 天</span></span>
     <h2><span class="lang-en">Hongdae, Seongsu, and a show</span><span class="lang-zh">弘大、圣水，加一场演出</span></h2>
-    <p class="g-day-sub"><span class="lang-en">Hongdae–Seongsu–Dongdaemun · 10:00–22:30 · Line 2 to Hongdae, Line 2 to Seongsu</span><span class="lang-zh">弘大–圣水–东大门 · 10:00–22:30 · 2 号线到弘大，2 号线到圣水</span></p>
-    <div class="g-callout"><p><span class="lang-en">Leave the last afternoon light for Seongsu’s brick alleys; the cafés there close around 21:00.</span><span class="lang-zh">把下午最后的光留给圣水的红砖小巷；那里的咖啡店大约 21:00 关门。</span></p></div>
+    <p class="g-day-sub"><span class="lang-en"><span class="sent">Hongdae–Seongsu–Dongdaemun</span><span class="sent">10:00–22:30</span><span class="sent">Line 2 to Hongdae, Line 2 to Seongsu</span></span><span class="lang-zh"><span class="sent">弘大–圣水–东大门</span><span class="sent">10:00–22:30</span><span class="sent">2 号线到弘大，2 号线到圣水</span></span></p>
+    <div class="g-callout"><p><span class="lang-en"><span class="sent">Leave the last afternoon light for Seongsu’s brick alleys.</span><span class="sent">The cafés there close around 21:00.</span></span><span class="lang-zh"><span class="sent">把下午最后的光留给圣水的红砖小巷。</span><span class="sent">那里的咖啡店大约 21:00 关门。</span></span></p></div>
     <ol class="g-tl">
-        <li><span class="g-tl-time">10:00</span><div class="g-tl-body"><strong><span class="lang-en">Hair or personal colour in Hongdae</span><span class="lang-zh">弘大做头发或个人色彩</span></strong><p><span class="lang-en">About two hours, appointment only; English-speaking desks on most streets.</span><span class="lang-zh">大约两小时，需预约；多数店有英语服务台。</span></p></div></li>
-        <li><span class="g-tl-time">12:30</span><div class="g-tl-body"><strong><span class="lang-en">Brunch in Yeonnam-dong</span><span class="lang-zh">延南洞早午餐</span></strong><p><span class="lang-en">The alley behind Hongdae station, where the queues are for a reason.</span><span class="lang-zh">弘大站后的小巷，排队的店都有理由。</span></p></div></li>
-        <li><span class="g-tl-time">14:00</span><div class="g-tl-body"><strong><span class="lang-en">Seongsu: perfume class</span><span class="lang-zh">圣水：调香课</span></strong><p><span class="lang-en">Make a 30 ml bottle, take it home, 90 minutes.</span><span class="lang-zh">调一瓶 30 毫升香水带走，90 分钟。</span></p></div></li>
-        <li><span class="g-tl-time">16:00</span><div class="g-tl-body"><strong><span class="lang-en">Seongsu cafés and brick alleys</span><span class="lang-zh">圣水咖啡与红砖巷</span></strong><p><span class="lang-en">WHIPPED HOUSE for the cake, then walk the old shoe-factory streets.</span><span class="lang-zh">WHIPPED HOUSE 吃蛋糕，再逛旧鞋厂街区。</span></p></div></li>
-        <li><span class="g-tl-time">17:30</span><div class="g-tl-body"><strong><span class="lang-en">Dongdaemun or more shopping</span><span class="lang-zh">东大门或继续购物</span></strong><p><span class="lang-en">The Yellow Balloon city bus loops the design district if your feet are done.</span><span class="lang-zh">走不动了就坐黄色气球城市巴士绕设计区一圈。</span></p></div></li>
-        <li><span class="g-tl-time">19:30</span><div class="g-tl-body"><strong><span class="lang-en">Nanta or The Painters</span><span class="lang-zh">乱打秀或 The Painters</span></strong><p><span class="lang-en">Non-verbal, so no language problem; book the 20:00 slot.</span><span class="lang-zh">无台词，没有语言问题；订 20:00 场。</span></p></div></li>
-        <li><span class="g-tl-time">21:30</span><div class="g-tl-body"><strong><span class="lang-en">Last chicken and beer</span><span class="lang-zh">最后一顿炸鸡啤酒</span></strong><p><span class="lang-en">Then check the last train — see the guide below.</span><span class="lang-zh">然后看末班车 —— 见下方攻略。</span></p></div></li>
+        <li><span class="g-tl-time">10:00</span><div class="g-tl-body"><strong><span class="lang-en">Hair or personal colour in Hongdae</span><span class="lang-zh">弘大做头发或个人色彩</span></strong><p><span class="lang-en"><span class="sent">About two hours, appointment only.</span><span class="sent">English-speaking desks on most streets.</span></span><span class="lang-zh"><span class="sent">大约两小时，需预约。</span><span class="sent">多数店有英语服务台。</span></span></p></div></li>
+        <li><span class="g-tl-time">12:30</span><div class="g-tl-body"><strong><span class="lang-en">Brunch in Yeonnam-dong</span><span class="lang-zh">延南洞早午餐</span></strong><p><span class="lang-en"><span class="sent">The alley behind Hongdae station,</span><span class="sent">where the queues are for a reason.</span></span><span class="lang-zh"><span class="sent">弘大站后的小巷，</span><span class="sent">排队的店都有理由。</span></span></p></div></li>
+        <li><span class="g-tl-time">14:00</span><div class="g-tl-body"><strong><span class="lang-en">Seongsu: perfume class</span><span class="lang-zh">圣水：调香课</span></strong><p><span class="lang-en"><span class="sent">Make a 30 ml bottle, take it home.</span><span class="sent">90 minutes.</span></span><span class="lang-zh"><span class="sent">调一瓶 30 毫升香水带走。</span><span class="sent">90 分钟。</span></span></p></div></li>
+        <li><span class="g-tl-time">16:00</span><div class="g-tl-body"><strong><span class="lang-en">Seongsu cafés and brick alleys</span><span class="lang-zh">圣水咖啡与红砖巷</span></strong><p><span class="lang-en"><span class="sent">WHIPPED HOUSE for the cake.</span><span class="sent">Then walk the old shoe-factory streets.</span></span><span class="lang-zh"><span class="sent">WHIPPED HOUSE 吃蛋糕。</span><span class="sent">再逛旧鞋厂街区。</span></span></p></div></li>
+        <li><span class="g-tl-time">17:30</span><div class="g-tl-body"><strong><span class="lang-en">Dongdaemun or more shopping</span><span class="lang-zh">东大门或继续购物</span></strong><p><span class="lang-en"><span class="sent">The Yellow Balloon city bus loops the design district.</span><span class="sent">Take it if your feet are done.</span></span><span class="lang-zh">走不动了，就坐黄色气球城市巴士绕设计区一圈。</span></p></div></li>
+        <li><span class="g-tl-time">19:30</span><div class="g-tl-body"><strong><span class="lang-en">Nanta or The Painters</span><span class="lang-zh">乱打秀或 The Painters</span></strong><p><span class="lang-en"><span class="sent">Non-verbal, so no language problem.</span><span class="sent">Book the 20:00 slot.</span></span><span class="lang-zh"><span class="sent">无台词，没有语言问题。</span><span class="sent">订 20:00 场。</span></span></p></div></li>
+        <li><span class="g-tl-time">21:30</span><div class="g-tl-body"><strong><span class="lang-en">Last chicken and beer</span><span class="lang-zh">最后一顿炸鸡啤酒</span></strong><p><span class="lang-en"><span class="sent">Then check the last train.</span><span class="sent">See the guide below.</span></span><span class="lang-zh"><span class="sent">然后看末班车。</span><span class="sent">见下方攻略。</span></span></p></div></li>
     </ol>
   <div class="g-picks">
     <div class="g-picks-head"><h3><span class="lang-en">Book for Day 3</span><span class="lang-zh">第 3 天预订</span></h3><span>Creatrip · Klook · Trip.com</span></div>
@@ -2966,7 +2986,7 @@
       <div class="g-related">
         <span class="eyebrow"><span class="lang-en">Keep going</span><span class="lang-zh">继续看</span></span>
         <h2 id="sleep"><span class="lang-en">Where to sleep</span><span class="lang-zh">住哪里</span></h2>
-        <p><span class="lang-en">A base between Jongno and Myeongdong puts Day 1 on foot. Hanok stays in Bukchon are atmospheric and quiet after 22:00; Gangnam hotels suit Day 2 better but add 30 minutes to every palace morning.</span><span class="lang-zh">住在钟路到明洞之间，第 1 天可以全程步行。北村韩屋氛围好，22:00 后很安静；江南的酒店更适合第 2 天，但每个去宫殿的早晨都要多花 30 分钟。</span></p>
+        <p><span class="lang-en"><span class="sent">A base between Jongno and Myeongdong puts Day 1 on foot.</span><span class="sent">Hanok stays in Bukchon are atmospheric and quiet after 22:00.</span><span class="sent">Gangnam hotels suit Day 2 better, but add 30 minutes to every palace morning.</span></span><span class="lang-zh"><span class="sent">住在钟路到明洞之间，第 1 天可以全程步行。</span><span class="sent">北村韩屋氛围好，22:00 后很安静。</span><span class="sent">江南的酒店更适合第 2 天，但每个去宫殿的早晨都要多花 30 分钟。</span></span></p>
         <div class="g-catlinks">      <a class="g-catlink" href="/guides/palace-hours/"><span class="lang-en">Palace hours & closing days</span><span class="lang-zh">宫殿时间与休日</span> <span aria-hidden="true">→</span></a>
       <a class="g-catlink" href="/guides/last-train/"><span class="lang-en">Last train & night buses</span><span class="lang-zh">末班车与夜间巴士</span> <span aria-hidden="true">→</span></a>
       <a class="g-catlink" href="/guides/tax-refund/"><span class="lang-en">Tax refund</span><span class="lang-zh">退税</span> <span aria-hidden="true">→</span></a>

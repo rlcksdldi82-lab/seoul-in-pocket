@@ -2270,35 +2270,49 @@
 
     .g-wrap { max-width: 760px; margin: 0 auto; padding: 4px var(--pad) 34px; }
     .g-meta {
-      font-size: .6rem; line-height: 1.5; letter-spacing: .1em; text-transform: uppercase;
-      color: var(--faint); border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 22px;
+      font-size: .6rem; line-height: 1.62; letter-spacing: .09em; text-transform: uppercase;
+      color: var(--faint); border-bottom: 1px solid var(--line); padding-bottom: 14px; margin-bottom: 24px;
     }
+    .g-meta .sent { display: block; }
+    .g-meta .sent + .sent { margin-top: 4px; }
     .g-wrap h2 {
-      font-family: var(--font-serif); font-weight: 400; font-size: 1.52rem; line-height: 1.14;
-      letter-spacing: -.01em; margin: 30px 0 10px;
+      font-family: var(--font-serif); font-weight: 400; font-size: 1.52rem; line-height: 1.2;
+      letter-spacing: -.01em; margin: 32px 0 12px;
     }
     .g-wrap h3 { font-family: var(--font-serif); font-weight: 400; font-size: 1.12rem; margin: 0; }
-    .g-wrap p, .g-wrap li { font-size: .9rem; line-height: 1.72; color: var(--ink-soft); }
-    .g-wrap p { margin-bottom: 12px; }
-    .g-wrap ul, .g-wrap ol { margin: 0 0 16px; padding-left: 20px; }
-    .g-wrap li { margin-bottom: 6px; }
+    .g-wrap p, .g-wrap li { font-size: .9rem; line-height: 1.62; color: var(--ink-soft); }
+    .g-wrap p { margin-bottom: 14px; }
+    .g-wrap ul, .g-wrap ol { margin: 0 0 18px; padding-left: 20px; }
+    .g-wrap li { margin-bottom: 8px; }
+    /* One idea per line: each .sent is its own block, with a few px between ideas. */
+    .sent { display: block; }
+    .sent + .sent { margin-top: 5px; }
+    .g-wrap p .sent + .sent, .g-wrap li .sent + .sent { margin-top: 5px; }
     .g-wrap strong { color: var(--ink); font-weight: 600; }
     .g-wrap a { color: var(--accent); text-underline-offset: 2px; }
     .g-wrap .eyebrow { display: block; margin-bottom: 6px; }
 
+    /* The hero lede on guide pages is set the same way, with a little more air
+       between the units than the body copy. */
+    body.guide .hero p { line-height: 1.62; }
+    body.guide .hero p .sent + .sent { margin-top: 5px; }
+    body.guide .hero-cta { margin-top: 18px; }
+
     .g-callout {
       border-left: 2px solid var(--accent); background: var(--accent-soft);
-      padding: 11px 14px; margin: 16px 0 20px;
+      padding: 13px 15px; margin: 18px 0 22px;
     }
-    .g-callout p { font-size: .84rem; line-height: 1.65; margin: 0; color: var(--ink); }
+    .g-callout p { font-size: .84rem; line-height: 1.62; margin: 0; color: var(--ink); }
+    .g-callout p .sent + .sent { margin-top: 5px; }
 
-    .g-facts { border-top: 1px solid var(--ink); margin: 6px 0 20px; }
-    .g-fact { display: block; padding: 9px 0; border-bottom: 1px solid var(--line); }
+    .g-facts { border-top: 1px solid var(--ink); margin: 6px 0 22px; }
+    .g-fact { display: block; padding: 11px 0; border-bottom: 1px solid var(--line); }
     .g-fact dt {
       font-size: .62rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
-      color: var(--muted); margin-bottom: 2px;
+      color: var(--muted); margin-bottom: 3px;
     }
-    .g-fact dd { font-size: .84rem; line-height: 1.6; color: var(--ink); }
+    .g-fact dd { font-size: .84rem; line-height: 1.62; color: var(--ink); }
+    .g-fact dd .sent + .sent { margin-top: 3px; }
     @media (min-width: 620px) {
       .g-fact { display: flex; gap: 16px; align-items: baseline; }
       .g-fact dt { flex: 0 0 34%; margin-bottom: 0; }
@@ -2347,7 +2361,7 @@
     .g-list { border-top: 1px solid var(--ink); }
     .g-row {
       display: flex; gap: 14px; align-items: flex-start;
-      padding: 16px 0; border-bottom: 1px solid var(--line);
+      padding: 18px 0; border-bottom: 1px solid var(--line);
       text-decoration: none; color: inherit;
     }
     .g-row:hover .g-row-title { color: var(--accent); }
@@ -2357,31 +2371,37 @@
     }
     .g-row-body { flex: 1 1 auto; display: block; }
     .g-row-title {
-      display: block; font-family: var(--font-serif); font-size: 1.24rem; line-height: 1.16;
+      display: block; font-family: var(--font-serif); font-size: 1.24rem; line-height: 1.22;
       color: var(--ink); transition: color .18s ease;
     }
-    .g-row-sub { display: block; font-size: .74rem; line-height: 1.55; color: var(--muted); margin-top: 4px; }
+    .g-row-sub { display: block; font-size: .74rem; line-height: 1.62; color: var(--muted); margin-top: 6px; }
     .g-row-arrow { flex: 0 0 auto; color: var(--faint); font-size: .9rem; padding-top: 4px; }
 
     /* itinerary */
     .g-day { padding-top: 6px; }
-    .g-day + .g-day { border-top: 1px solid var(--ink); margin-top: 30px; padding-top: 22px; }
+    .g-day + .g-day { border-top: 1px solid var(--ink); margin-top: 34px; padding-top: 24px; }
     .g-day-label {
       display: inline-block; font-size: .58rem; font-weight: 700; letter-spacing: .16em;
-      text-transform: uppercase; color: var(--accent); margin-bottom: 4px;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 5px;
     }
-    .g-day h2 { margin: 2px 0 6px; }
-    .g-day-sub { font-size: .7rem; letter-spacing: .04em; color: var(--muted); margin-bottom: 12px; }
+    .g-day h2 { margin: 2px 0 8px; }
+    .g-day-sub {
+      font-size: .7rem; line-height: 1.62; letter-spacing: .04em; color: var(--muted); margin-bottom: 14px;
+    }
+    .g-day-sub .sent + .sent { margin-top: 2px; }
     .g-tl { list-style: none; padding-left: 0; margin: 4px 0 0; border-top: 1px solid var(--line); }
-    .g-tl li { display: flex; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line-soft); margin: 0; }
+    .g-tl li { display: flex; gap: 13px; padding: 14px 0; border-bottom: 1px solid var(--line-soft); margin: 0; }
     .g-tl-time {
       flex: 0 0 46px; font-size: .68rem; font-weight: 700; letter-spacing: .02em;
       color: var(--accent); padding-top: 2px;
     }
     .g-tl-body { flex: 1 1 auto; }
-    .g-tl-body strong { display: block; font-size: .86rem; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
-    .g-tl-body p { font-size: .78rem; line-height: 1.6; color: var(--muted); margin: 0; }
-    .g-jump { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
+    .g-tl-body strong {
+      display: block; font-size: .86rem; font-weight: 600; line-height: 1.32; color: var(--ink); margin-bottom: 5px;
+    }
+    .g-tl-body p { font-size: .78rem; line-height: 1.62; color: var(--muted); margin: 0; }
+    .g-tl-body p .sent + .sent { margin-top: 4px; }
+    .g-jump { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 10px; }
 
     /* Holiday skin on a guide: the chips bar here has no stats strip above it,
        so the seasonal santa and reindeer get a rule of their own to sit on. The
@@ -2436,13 +2456,13 @@
   <section class="hero" id="top">
     <span class="hero-badge"><span class="lang-en">Guide 03 · Palaces</span><span class="lang-zh">攻略 03 · 宫殿</span></span>
     <h1><span class="lang-en">The palace is <em>closed today</em>.</span><span class="lang-zh">今天，宫殿<em>关门</em>。</span></h1>
-    <p><span class="lang-en">Seoul’s palaces split their days off: three shut on Monday, two on Tuesday. Turn up on the wrong day and you walk forty minutes to a locked gate. Here are the hours, the prices and the two bookings that need planning.</span><span class="lang-zh">首尔的宫殿休日分成两拨：三座周一休，两座周二休。走错一天，你会走四十分钟到一扇锁着的门前。下面是开放时间、门票价格，以及两项需要提前规划的预约。</span></p>
+    <p><span class="lang-en"><span class="sent">Seoul’s palaces split their days off: three shut on Monday, two on Tuesday.</span><span class="sent">Turn up on the wrong day and you walk forty minutes to a locked gate.</span><span class="sent">Here are the hours, the prices and the two bookings that need planning.</span></span><span class="lang-zh"><span class="sent">首尔的宫殿休日分成两拨：三座周一休，两座周二休。</span><span class="sent">走错一天，你会走四十分钟到一扇锁着的门前。</span><span class="sent">下面是开放时间、门票价格，以及两项需要提前规划的预约。</span></span></p>
     <div class="hero-cta"><a class="btn-hero btn-hero--solid" href="#picks"><span class="lang-en">The picks</span><span class="lang-zh">相关推荐</span></a>
       <a class="btn-hero" href="#map"><span class="lang-en">Free 4K map</span><span class="lang-zh">免费 4K 地图</span></a></div>
   </section>
 
   <article class="g-wrap">
-  <p class="g-meta"><span class="lang-en">Checked 10 December 2026 · 국가유산청 궁능유적본부 (Royal Palaces and Tombs Center) official hours and fees</span><span class="lang-zh">核对日期：2026 年 12 月 10 日 · 依据韩国国家遗产厅宫陵遗址本部官方时间与票价</span></p>
+  <p class="g-meta"><span class="lang-en"><span class="sent">Checked 10 December 2026</span><span class="sent">국가유산청 궁능유적본부 (Royal Palaces and Tombs Center) official hours and fees</span></span><span class="lang-zh"><span class="sent">核对日期：2026 年 12 月 10 日</span><span class="sent">依据韩国国家遗产厅宫陵遗址本部官方时间与票价</span></span></p>
 
   <h2><span class="lang-en">Which day each palace closes</span><span class="lang-zh">哪座宫哪天休息</span></h2>
 
@@ -2452,19 +2472,19 @@
     <div class="g-fact"><dt><span class="lang-en">If a holiday lands on it</span><span class="lang-zh">若遇公休日</span></dt><dd><span class="lang-en">The palace opens that day and closes on the next non-holiday day instead</span><span class="lang-zh">当天照常开放，改为下一个非公休日休息</span></dd></div>
   </dl>
 
-  <div class="g-callout"><p><span class="lang-en">The practical rule: Monday is Gyeongbokgung day, Tuesday is Changdeokgung day. If your only full day in Seoul is a Monday, go to Gyeongbokgung and Bukchon; on a Tuesday, go to Changdeokgung and Insadong.</span><span class="lang-zh">实用规则：周一去景福宫，周二去昌德宫。如果你在首尔只有一天完整时间 —— 周一就去景福宫和北村，周二就去昌德宫和仁寺洞。</span></p></div>
+  <div class="g-callout"><p><span class="lang-en"><span class="sent">The practical rule: Monday is Gyeongbokgung day, Tuesday is Changdeokgung day.</span><span class="sent">If your only full day in Seoul is a Monday, go to Gyeongbokgung and Bukchon; on a Tuesday, go to Changdeokgung and Insadong.</span></span><span class="lang-zh"><span class="sent">实用规则：周一去景福宫，周二去昌德宫。</span><span class="sent">如果你在首尔只有一天完整时间 —— 周一就去景福宫和北村，周二就去昌德宫和仁寺洞。</span></span></p></div>
 
   <h2><span class="lang-en">Hours, palace by palace</span><span class="lang-zh">各宫开放时间</span></h2>
 
   <dl class="g-facts">
-    <div class="g-fact"><dt><span class="lang-en">Gyeongbokgung</span><span class="lang-zh">景福宫</span></dt><dd><span class="lang-en">Nov–Feb 09:00–17:00 (last entry 16:00) · Mar–May & Sep–Oct 09:00–18:00 · Jun–Aug 09:00–18:30</span><span class="lang-zh">11–2 月 09:00–17:00（16:00 停止入场）· 3–5 月、9–10 月 09:00–18:00 · 6–8 月 09:00–18:30</span></dd></div>
-    <div class="g-fact"><dt><span class="lang-en">Changdeokgung</span><span class="lang-zh">昌德宫</span></dt><dd><span class="lang-en">Nov–Jan 09:00–17:30 (last entry 16:30) · Feb–May & Sep–Oct 09:00–18:00 · Jun–Aug 09:00–18:30</span><span class="lang-zh">11–1 月 09:00–17:30（16:30 停止入场）· 2–5 月、9–10 月 09:00–18:00 · 6–8 月 09:00–18:30</span></dd></div>
+    <div class="g-fact"><dt><span class="lang-en">Gyeongbokgung</span><span class="lang-zh">景福宫</span></dt><dd><span class="lang-en"><span class="sent">Nov–Feb 09:00–17:00 (last entry 16:00)</span><span class="sent">Mar–May & Sep–Oct 09:00–18:00</span><span class="sent">Jun–Aug 09:00–18:30</span></span><span class="lang-zh"><span class="sent">11–2 月 09:00–17:00（16:00 停止入场）</span><span class="sent">3–5 月、9–10 月 09:00–18:00</span><span class="sent">6–8 月 09:00–18:30</span></span></dd></div>
+    <div class="g-fact"><dt><span class="lang-en">Changdeokgung</span><span class="lang-zh">昌德宫</span></dt><dd><span class="lang-en"><span class="sent">Nov–Jan 09:00–17:30 (last entry 16:30)</span><span class="sent">Feb–May & Sep–Oct 09:00–18:00</span><span class="sent">Jun–Aug 09:00–18:30</span></span><span class="lang-zh"><span class="sent">11–1 月 09:00–17:30（16:30 停止入场）</span><span class="sent">2–5 月、9–10 月 09:00–18:00</span><span class="sent">6–8 月 09:00–18:30</span></span></dd></div>
     <div class="g-fact"><dt><span class="lang-en">Changgyeonggung</span><span class="lang-zh">昌庆宫</span></dt><dd><span class="lang-en">09:00–21:00 all year (last entry 20:00)</span><span class="lang-zh">全年 09:00–21:00（20:00 停止入场）</span></dd></div>
     <div class="g-fact"><dt><span class="lang-en">Deoksugung</span><span class="lang-zh">德寿宫</span></dt><dd><span class="lang-en">09:00–21:00 all year (last entry 20:00)</span><span class="lang-zh">全年 09:00–21:00（20:00 停止入场）</span></dd></div>
-    <div class="g-fact"><dt><span class="lang-en">Jongmyo</span><span class="lang-zh">宗庙</span></dt><dd><span class="lang-en">Nov–Jan 09:00–17:30 · Feb–May & Sep–Oct 09:00–18:00 · Jun–Aug 09:00–18:30 (free walking on Sat, Sun, holidays and Wednesdays; guided slots only on Mon, Thu, Fri)</span><span class="lang-zh">11–1 月 09:00–17:30 · 2–5 月、9–10 月 09:00–18:00 · 6–8 月 09:00–18:30（周六、周日、公休日与周三可自由参观；周一、周四、周五仅限定时解说参观）</span></dd></div>
+    <div class="g-fact"><dt><span class="lang-en">Jongmyo</span><span class="lang-zh">宗庙</span></dt><dd><span class="lang-en"><span class="sent">Nov–Jan 09:00–17:30</span><span class="sent">Feb–May & Sep–Oct 09:00–18:00</span><span class="sent">Jun–Aug 09:00–18:30 (free walking on Sat, Sun, holidays and Wednesdays; guided slots only on Mon, Thu, Fri)</span></span><span class="lang-zh"><span class="sent">11–1 月 09:00–17:30</span><span class="sent">2–5 月、9–10 月 09:00–18:00</span><span class="sent">6–8 月 09:00–18:30（周六、周日、公休日与周三可自由参观；周一、周四、周五仅限定时解说参观）</span></span></dd></div>
   </dl>
 
-  <p><span class="lang-en">Closing time is not the last useful hour. Staff start moving people out 30 minutes before closing, and last entry is a full hour before that. In December the sun is down by 17:20, so the good light on Gyeongbokgung’s Gyeonghoeru pavilion is between 14:00 and 16:00.</span><span class="lang-zh">闭园时间不等于还能好好看的时间。闭园前 30 分钟开始清场，而停止入场还要再早一小时。12 月大约 17:20 就天黑，景福宫庆会楼最好的光在 14:00 到 16:00 之间。</span></p>
+  <p><span class="lang-en"><span class="sent">Closing time is not the last useful hour.</span><span class="sent">Staff start moving people out 30 minutes before closing, and last entry is a full hour before that.</span><span class="sent">In December the sun is down by 17:20, so the good light on Gyeongbokgung’s Gyeonghoeru pavilion is between 14:00 and 16:00.</span></span><span class="lang-zh"><span class="sent">闭园时间不等于还能好好看的时间。</span><span class="sent">闭园前 30 分钟开始清场，而停止入场还要再早一小时。</span><span class="sent">12 月大约 17:20 就天黑，景福宫庆会楼最好的光在 14:00 到 16:00 之间。</span></span></p>
 
   <h2><span class="lang-en">Tickets</span><span class="lang-zh">门票</span></h2>
 
@@ -2476,21 +2496,21 @@
     <div class="g-fact"><dt><span class="lang-en">Free entry</span><span class="lang-zh">免费入场</span></dt><dd><span class="lang-en">Under 19 and 65+ (ID), anyone wearing hanbok, and every Wednesday except Gyeongbokgung and the Secret Garden</span><span class="lang-zh">18 岁及以下、65 岁以上（需证件）、穿韩服者，以及每周三（景福宫与后苑除外）</span></dd></div>
   </dl>
 
-  <p><span class="lang-en">The ₩6,000 combined ticket pays for itself at the third palace and is sold at any of the five ticket offices. It is also the cheapest way to see two palaces in one day — Gyeongbokgung in the morning, Changdeokgung after lunch, a 20-minute walk between them.</span><span class="lang-zh">6,000 韩元的通票看到第三座宫就回本，五个售票处都能买。它也是一天看两座宫最便宜的方式 —— 上午景福宫、午后昌德宫，两处步行约 20 分钟。</span></p>
+  <p><span class="lang-en"><span class="sent">The ₩6,000 combined ticket pays for itself at the third palace and is sold at any of the five ticket offices.</span><span class="sent">It is also the cheapest way to see two palaces in one day — Gyeongbokgung in the morning, Changdeokgung after lunch, a 20-minute walk between them.</span></span><span class="lang-zh"><span class="sent">6,000 韩元的通票看到第三座宫就回本，五个售票处都能买。</span><span class="sent">它也是一天看两座宫最便宜的方式 —— 上午景福宫、午后昌德宫，两处步行约 20 分钟。</span></span></p>
 
   <h2><span class="lang-en">Hanbok: wear it and the gate is free</span><span class="lang-zh">韩服：穿上就免门票</span></h2>
 
-  <p><span class="lang-en">Anyone in hanbok enters free, whatever their nationality — that is the actual rule, not a tourist promotion. Rental shops cluster around Gyeongbokgung station and the west gate; a basic two-hour rental starts around ₩10,000, and ₩25,000–35,000 buys hair styling and a bag. Shops open at 09:00 and the good ones are booked out on weekends.</span><span class="lang-zh">穿韩服者不分国籍一律免费 —— 这是正式规定，不是旅游促销。租借店集中在景福宫站和西门一带；基本两小时约 1 万韩元起，2.5–3.5 万韩元可含发型和手袋。店家 09:00 开门，周末好店会被订满。</span></p>
+  <p><span class="lang-en"><span class="sent">Anyone in hanbok enters free, whatever their nationality — that is the actual rule, not a tourist promotion.</span><span class="sent">Rental shops cluster around Gyeongbokgung station and the west gate; a basic two-hour rental starts around ₩10,000, and ₩25,000–35,000 buys hair styling and a bag.</span><span class="sent">Shops open at 09:00 and the good ones are booked out on weekends.</span></span><span class="lang-zh"><span class="sent">穿韩服者不分国籍一律免费 —— 这是正式规定，不是旅游促销。</span><span class="sent">租借店集中在景福宫站和西门一带；基本两小时约 1 万韩元起，2.5–3.5 万韩元可含发型和手袋。</span><span class="sent">店家 09:00 开门，周末好店会被订满。</span></span></p>
 
   <p><span class="lang-en">Two things nobody tells you: the palace stone paths are uneven, so bring flat shoes; and in winter the hanbok skirt is warmer than it looks, but the walk between Gyeongbokgung and Bukchon is uphill in places.</span><span class="lang-zh">两个没人提醒的细节：宫内石板路不平，请穿平底鞋；冬天韩服裙子比看起来暖和，但从景福宫走到北村有几段上坡。</span></p>
 
   <h2><span class="lang-en">The one booking that sells out</span><span class="lang-zh">唯一会卖完的预约</span></h2>
 
-  <p><span class="lang-en">Changdeokgung’s Secret Garden (Huwon) is a separate, timed, guided walk — not part of the palace ticket. In December and January the English tour leaves at 10:30, 11:30 and 14:30, and each slot is capped. Online booking opens six days ahead at 10:00; the rest is sold at the gate from 09:00. Spring and autumn sell out within minutes.</span><span class="lang-zh">昌德宫后苑（秘苑）是单独收费、定时、需随解说员进入的路线，不含在宫殿门票里。12–1 月的英语场次为 10:30、11:30、14:30，每场限人数。网上预约在参观日前 6 天 10:00 开放，其余名额当天 09:00 起现场发售。春秋两季几分钟内售完。</span></p>
+  <p><span class="lang-en"><span class="sent">Changdeokgung’s Secret Garden (Huwon) is a separate, timed, guided walk — not part of the palace ticket.</span><span class="sent">In December and January the English tour leaves at 10:30, 11:30 and 14:30, and each slot is capped.</span><span class="sent">Online booking opens six days ahead at 10:00; the rest is sold at the gate from 09:00.</span><span class="sent">Spring and autumn sell out within minutes.</span></span><span class="lang-zh"><span class="sent">昌德宫后苑（秘苑）是单独收费、定时、需随解说员进入的路线，不含在宫殿门票里。</span><span class="sent">12–1 月的英语场次为 10:30、11:30、14:30，每场限人数。</span><span class="sent">网上预约在参观日前 6 天 10:00 开放，其余名额当天 09:00 起现场发售。</span><span class="sent">春秋两季几分钟内售完。</span></span></p>
 
   <h2><span class="lang-en">The guard ceremony, and the evening openers</span><span class="lang-zh">换岗仪式与夜间开放</span></h2>
 
-  <p><span class="lang-en">Gyeongbokgung’s royal guard changing ceremony runs at 10:00 and 14:00 at Gwanghwamun, about 20 minutes, free, and not on Tuesdays. The 09:35 public training just inside the gate is the quieter photo. For an evening palace, Deoksugung and Changgyeonggung stay open until 21:00 all year; Gyeongbokgung’s night opening is a separate seasonal programme with its own booking, not a year-round late closing.</span><span class="lang-zh">景福宫守门将换岗仪式在光化门 10:00 与 14:00 各一场，约 20 分钟，免费，周二不举行。门前 09:35 的公开训练人更少，更好拍照。想看夜间的宫殿，德寿宫与昌庆宫全年开放到 21:00；景福宫夜间开放是另行预约的季节性项目，不是全年延时。</span></p>
+  <p><span class="lang-en"><span class="sent">Gyeongbokgung’s royal guard changing ceremony runs at 10:00 and 14:00 at Gwanghwamun, about 20 minutes, free, and not on Tuesdays.</span><span class="sent">The 09:35 public training just inside the gate is the quieter photo.</span><span class="sent">For an evening palace, Deoksugung and Changgyeonggung stay open until 21:00 all year;</span><span class="sent">Gyeongbokgung’s night opening is a separate seasonal programme with its own booking, not a year-round late closing.</span></span><span class="lang-zh"><span class="sent">景福宫守门将换岗仪式在光化门 10:00 与 14:00 各一场，约 20 分钟，免费，周二不举行。</span><span class="sent">门前 09:35 的公开训练人更少，更好拍照。</span><span class="sent">想看夜间的宫殿，德寿宫与昌庆宫全年开放到 21:00；景福宫夜间开放是另行预约的季节性项目，不是全年延时。</span></span></p>
 
   <div class="g-picks" id="picks">
     <div class="g-picks-head"><h3><span class="lang-en">Book the palace day</span><span class="lang-zh">订好这一天的宫殿行程</span></h3><span>Creatrip · Klook · Trip.com</span></div>
@@ -2667,9 +2687,9 @@
   </div>
 
 
-  <p><span class="lang-en">The gate ticket is ₩3,000; the cards below are the online versions and tours, which cost a little more and save you the ticket queue. If you plan four or more paid attractions, the Discover Seoul Pass usually works out cheaper than buying each one.</span><span class="lang-zh">现场门票 3,000 韩元；下面这些卡片是在线票和含导览的产品，价格略高但省去排队。如果你打算去四个以上收费景点，Discover Seoul Pass 通常比单买便宜。</span></p>
+  <p><span class="lang-en"><span class="sent">The gate ticket is ₩3,000; the cards below are the online versions and tours, which cost a little more and save you the ticket queue.</span><span class="sent">If you plan four or more paid attractions, the Discover Seoul Pass usually works out cheaper than buying each one.</span></span><span class="lang-zh"><span class="sent">现场门票 3,000 韩元；下面这些卡片是在线票和含导览的产品，价格略高但省去排队。</span><span class="sent">如果你打算去四个以上收费景点，Discover Seoul Pass 通常比单买便宜。</span></span></p>
 
-  <p><span class="lang-en">More tickets — the airport train, theme parks, DMZ — sit on the <a href="/tickets/">Tickets &amp; Tours shelf</a>, and the hanbok shops that photograph best are on the <a href="/kpop/">K-Pop shelf</a>.</span><span class="lang-zh">机场铁路、主题乐园、DMZ 等更多门票在<a href="/tickets/">门票与一日游页</a>，最好拍的韩服店在<a href="/kpop/">K-Pop 打卡页</a>。</span></p>
+  <p><span class="lang-en"><span class="sent">More tickets — the airport train, theme parks, DMZ — sit on the <a href="/tickets/">Tickets &amp;</span><span class="sent">Tours shelf</a>, and the hanbok shops that photograph best are on the <a href="/kpop/">K-Pop shelf</a>.</span></span><span class="lang-zh">机场铁路、主题乐园、DMZ 等更多门票在<a href="/tickets/">门票与一日游页</a>，最好拍的韩服店在<a href="/kpop/">K-Pop 打卡页</a>。</span></p>
   </article>
 
   <section class="g-end" id="map">
