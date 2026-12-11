@@ -2377,7 +2377,7 @@
         <span>SEOUL</span> IN POCKET
       </a>
       <div class="header-actions">
-        <span class="head-note">Issue 01 · Winter 2026</span>
+        <span class="head-note" data-en="Issue 01 · Winter 2026" data-zh="第 01 期 · 2026 冬季">Issue 01 · Winter 2026</span>
         <button class="bgm-btn" id="bgmBtn" type="button" onclick="toggleBgm()" title="Play or pause the background music" aria-label="Play or pause the background music">
           <span class="bgm-icon" id="bgmIcon">♪</span>
         </button>
@@ -3307,12 +3307,12 @@
   <div class="modal-sheet" onclick="event.stopPropagation()">
     <div class="modal-handle"></div>
     <div class="modal-header">
-      <div class="modal-title">Seoul Picks</div>
+      <div class="modal-title" data-en="Seoul Picks" data-zh="首尔精选">Seoul Picks</div>
       <button class="modal-close" type="button" onclick="closeModal('vipModal')" aria-label="Close">✕</button>
     </div>
-    <div class="modal-desc">New openings, seasonal picks and partner deals — one email a month, nothing else.</div>
-    <input type="email" class="modal-input" id="vipEmail" placeholder="Your email" autocomplete="email">
-    <button class="btn-redirect" type="button" onclick="submitVipPass()">Subscribe</button>
+    <div class="modal-desc" data-en="New openings, seasonal picks and partner deals — one email a month, nothing else." data-zh="新店开张、当季推荐与合作方优惠 —— 每月一封邮件，不多打扰。">New openings, seasonal picks and partner deals — one email a month, nothing else.</div>
+    <input type="email" class="modal-input" id="vipEmail" placeholder="Your email" data-ph-en="Your email" data-ph-zh="你的邮箱" autocomplete="email">
+    <button class="btn-redirect" type="button" onclick="submitVipPass()" data-en="Subscribe" data-zh="订阅">Subscribe</button>
   </div>
 </div>
 
@@ -3321,13 +3321,13 @@
   <div class="modal-sheet" onclick="event.stopPropagation()">
     <div class="modal-handle"></div>
     <div class="modal-header">
-      <div class="modal-title">Partner with Seoul in Pocket</div>
+      <div class="modal-title" data-en="Partner with Seoul in Pocket" data-zh="与首尔口袋指南合作">Partner with Seoul in Pocket</div>
       <button class="modal-close" type="button" onclick="closeModal('partnerModal')" aria-label="Close">✕</button>
     </div>
-    <div class="modal-desc">Tell us the place and the best way to reach you. We answer within a day.</div>
-    <input type="text" class="modal-input" id="partnerShop" placeholder="Business name (e.g. 성수 베이커리)">
-    <input type="text" class="modal-input" id="partnerContact" placeholder="KakaoTalk / WhatsApp / email">
-    <button class="btn-redirect" type="button" onclick="submitPartnerInquiry()">Send inquiry</button>
+    <div class="modal-desc" data-en="Tell us the place and the best way to reach you. We answer within a day." data-zh="告诉我们店名与最方便的联系方式，我们一天内回复。">Tell us the place and the best way to reach you. We answer within a day.</div>
+    <input type="text" class="modal-input" id="partnerShop" placeholder="Business name (e.g. 성수 베이커리)" data-ph-en="Business name (e.g. 성수 베이커리)" data-ph-zh="店名（例：圣水面包店）">
+    <input type="text" class="modal-input" id="partnerContact" placeholder="KakaoTalk / WhatsApp / email" data-ph-en="KakaoTalk / WhatsApp / email" data-ph-zh="KakaoTalk / WhatsApp / 邮箱">
+    <button class="btn-redirect" type="button" onclick="submitPartnerInquiry()" data-en="Send inquiry" data-zh="发送咨询">Send inquiry</button>
   </div>
 </div>
 
@@ -3962,13 +3962,13 @@
   function submitVipPass() {
     const email = document.getElementById('vipEmail').value.trim();
     if (!email) {
-      showToast('Please enter your email.');
+      showToast(isChinese ? '请填写邮箱。' : 'Please enter your email.');
       return;
     }
     if (typeof window.sipTrack === 'function') {
       window.sipTrack('newsletter_signup', { method: 'email', form: 'seoul_picks_modal' });
     }
-    showToast('Thanks — you are on the list.');
+    showToast(isChinese ? '谢谢 —— 已经加入。' : 'Thanks — you are on the list.');
     closeModal('vipModal');
     document.getElementById('vipEmail').value = '';
   }
@@ -3977,10 +3977,10 @@
     const shop = document.getElementById('partnerShop').value.trim();
     const contact = document.getElementById('partnerContact').value.trim();
     if (!shop || !contact) {
-      showToast('Please fill in the shop name and contact.');
+      showToast(isChinese ? '请填写店名与联系方式。' : 'Please fill in the shop name and contact.');
       return;
     }
-    showToast('Inquiry received. We will reply within a day.');
+    showToast(isChinese ? '收到了，我们一天内回复。' : 'Inquiry received. We will reply within a day.');
     closeModal('partnerModal');
     document.getElementById('partnerShop').value = '';
     document.getElementById('partnerContact').value = '';
@@ -4059,6 +4059,11 @@
     document.querySelectorAll('[data-aria-zh]').forEach(el => {
       const v = el.getAttribute(zh ? 'data-aria-zh' : 'data-aria-en');
       if (v) el.setAttribute('aria-label', v);
+    });
+    // Input placeholders cannot hold a text node, so they switch here too.
+    document.querySelectorAll('[data-ph-zh]').forEach(el => {
+      const v = el.getAttribute(zh ? 'data-ph-zh' : 'data-ph-en');
+      if (v) el.placeholder = v;
     });
   }
 
