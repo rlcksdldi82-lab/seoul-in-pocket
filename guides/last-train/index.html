@@ -2403,6 +2403,36 @@
     .g-tl-body p .sent + .sent { margin-top: 4px; }
     .g-jump { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 10px; }
 
+    /* ── Phones: a hair more room per line ──────────────────────────────────
+       Prose is set one idea per line, so a sentence that misses the measure by a
+       word or two drops that word onto a line of its own. On phones the body copy
+       goes down by 0.4px and the tracking tightens by a hundredth of an em, which
+       is invisible at reading size but buys about 5% more characters per line.
+       Cards keep their own sizes; only the running text moves. */
+    @media (max-width: 640px) {
+      .g-wrap p, .g-wrap li, .g-wrap .g-callout p, .g-wrap .g-fact dd, .g-wrap .g-tl-body p,
+      .g-wrap .g-day-sub, .g-wrap .g-row-sub, .g-wrap .g-credit,
+      body.guide .hero p {
+        letter-spacing: -.006em;
+      }
+      .g-wrap p, .g-wrap li, body.guide .hero p { font-size: .875rem; }
+      .g-wrap .g-callout p, .g-wrap .g-fact dd { font-size: .82rem; }
+      .g-wrap .g-tl-body p { font-size: .765rem; }
+      .g-wrap .g-row-sub { font-size: .725rem; }
+      /* A heading that needs two lines splits them evenly instead of hanging one
+         word. Supported in current Safari, Chrome and Firefox; older browsers get
+         the plain wrap they had before. */
+      .g-wrap h2 { text-wrap: balance; }
+      .g-picks .spot-title { text-wrap: balance; }
+      /* The card description under a pick is running text too, but only inside
+         the guide pages — index.html keeps its own size. */
+      .g-picks .spot-desc { font-size: .785rem; letter-spacing: -.006em; }
+    }
+
+    /* A phone break inside a sentence: it holds at 640px and below, and closes up
+       on a wider screen, where the column wraps the sentence by itself. */
+    @media (min-width: 641px) { br.mb { display: none; } }
+
     /* Holiday skin on a guide: the chips bar here has no stats strip above it,
        so the seasonal santa and reindeer get a rule of their own to sit on. The
        36px gap is the pair's height (34px) plus the two pixels that cross the
@@ -2456,7 +2486,7 @@
   <section class="hero" id="top">
     <span class="hero-badge"><span class="lang-en">Guide 04 · After midnight</span><span class="lang-zh">攻略 04 · 午夜之后</span></span>
     <h1><span class="lang-en">The last train is <em>earlier than you think</em>.</span><span class="lang-zh">末班车，<em>比你以为的早</em>。</span></h1>
-    <p><span class="lang-en"><span class="sent">Seoul’s subway does not run all night.</span><span class="sent">Miss the last train and the city offers three fallbacks: an owl bus, a taxi with a surcharge, or a café until 05:30.</span><span class="sent">Here are the real numbers, and how to read a Korean last-train board.</span></span><span class="lang-zh"><span class="sent">首尔地铁不通宵。</span><span class="sent">错过末班车，城市还有三种补救：猫头鹰巴士、加价的出租车，或者在咖啡店等到 5:30。</span><span class="sent">下面是真实数字，以及怎么看懂韩国的末班车时刻表。</span></span></p>
+    <p><span class="lang-en"><span class="sent">Seoul’s subway does not run all night.</span><span class="sent">Miss the last train and the city offers three fallbacks: an owl bus, a taxi with a surcharge, or a café until 05:30.</span><span class="sent">Here are the real numbers,<br class="mb"> and how to read a Korean last-train board.</span></span><span class="lang-zh"><span class="sent">首尔地铁不通宵。</span><span class="sent">错过末班车，城市还有三种补救：<br class="mb"> 猫头鹰巴士、加价的出租车，<br class="mb"> 或者在咖啡店等到 5:30。</span><span class="sent">下面是真实数字，以及怎么看懂韩国的末班车时刻表。</span></span></p>
     <div class="hero-cta"><a class="btn-hero btn-hero--solid" href="#picks"><span class="lang-en">The picks</span><span class="lang-zh">相关推荐</span></a>
       <a class="btn-hero" href="#map"><span class="lang-en">Free 4K map</span><span class="lang-zh">免费 4K 地图</span></a></div>
   </section>
@@ -2468,9 +2498,9 @@
 
   <dl class="g-facts">
     <div class="g-fact"><dt><span class="lang-en">Subway, first train</span><span class="lang-zh">地铁首班</span></dt><dd><span class="lang-en">About 05:00–05:40 from the ends of each line; central stations fill in after that</span><span class="lang-zh">各线两端约 05:00–05:40 发出，市中心车站再晚一些</span></dd></div>
-    <div class="g-fact"><dt><span class="lang-en">Subway, last train</span><span class="lang-zh">地铁末班</span></dt><dd><span class="lang-en">Central stations roughly 23:30–00:30; the very last departures from line termini are around 00:30–01:00</span><span class="lang-zh">市中心车站约 23:30–00:30；各线终点站最晚约 00:30–01:00 发出</span></dd></div>
+    <div class="g-fact"><dt><span class="lang-en">Subway, last train</span><span class="lang-zh">地铁末班</span></dt><dd><span class="lang-en">Central stations roughly 23:30–00:30; the very last departures from line termini are around 00:30–01:00</span><span class="lang-zh"><span class="sent">市中心车站约 23:30–00:30；<br class="mb"> 各线终点站最晚约 00:30–01:00 发出</span></span></dd></div>
     <div class="g-fact"><dt><span class="lang-en">AREX, airport → Seoul</span><span class="lang-zh">机场铁路 机场→首尔</span></dt><dd><span class="lang-en">Last train to Seoul Station: T2 23:32, T1 23:38. Later trains (23:50 / 23:56) stop at Digital Media City</span><span class="lang-zh">到首尔站末班：T2 23:32、T1 23:38。更晚的 23:50 / 23:56 只到数码媒体城</span></dd></div>
-    <div class="g-fact"><dt><span class="lang-en">AREX, Seoul → airport</span><span class="lang-zh">机场铁路 首尔→机场</span></dt><dd><span class="lang-en">Last all-stops train from Seoul Station 23:40; last non-stop express 23:00</span><span class="lang-zh">首尔站普通车末班 23:40；直达车末班 23:00</span></dd></div>
+    <div class="g-fact"><dt><span class="lang-en">AREX, Seoul → airport</span><span class="lang-zh">机场铁路 首尔→机场</span></dt><dd><span class="lang-en"><span class="sent">Last all-stops train from Seoul Station 23:40;<br class="mb"> last non-stop express 23:00</span></span><span class="lang-zh">首尔站普通车末班 23:40；直达车末班 23:00</span></dd></div>
     <div class="g-fact"><dt><span class="lang-en">Owl buses</span><span class="lang-zh">深夜巴士</span></dt><dd><span class="lang-en">14 routes, about 23:00–06:00, ₩2,500 with a card</span><span class="lang-zh">14 条线路，约 23:00–06:00，刷卡 2,500 韩元</span></dd></div>
     <div class="g-fact"><dt><span class="lang-en">Taxi</span><span class="lang-zh">出租车</span></dt><dd><span class="lang-en">Base ₩4,800; night surcharge 20% (22:00–23:00, 02:00–04:00) and 40% (23:00–02:00)</span><span class="lang-zh">起步 4,800 韩元；夜间加价 20%（22–23 时、02–04 时）与 40%（23–02 时）</span></dd></div>
   </dl>
@@ -2484,8 +2514,8 @@
   <h2><span class="lang-en">If you miss it: four ways home</span><span class="lang-zh">错过了：四种回家方式</span></h2>
 
   <ol class="g-steps">
-    <li><span class="lang-en"><span class="sent"><strong>Owl bus.</strong></span><span class="sent">Routes are numbered N13–N75 and cross the city end to end.</span><span class="sent">₩2,500 flat with a card, about every 10–40 minutes depending on the route.</span><span class="sent">Transfers count for 60 minutes between 21:00 and 07:00.</span></span><span class="lang-zh"><span class="sent"><strong>深夜巴士。</strong>线路编号 N13–N75，横穿全城。</span><span class="sent">刷卡一口价 2,500 韩元，视线路每 10–40 分钟一班。</span><span class="sent">21:00 至次日 07:00 之间换乘按 60 分钟计算。</span></span></li>
-    <li><span class="lang-en"><span class="sent"><strong>Taxi.</strong></span><span class="sent">Base ₩4,800, then 131 m per ₩100.</span><span class="sent">Between 23:00 and 02:00 the meter adds 40%, so a ₩15,000 daytime ride becomes ₩21,000.</span><span class="sent">Kakao T needs a Kakao account; the taxi rank at Seoul Station or Gangnam Station is the fallback, and drivers take cards.</span></span><span class="lang-zh"><span class="sent"><strong>出租车。</strong>起步 4,800 韩元，之后每 131 米 100 韩元。</span><span class="sent">23:00 至 02:00 加价 40%，白天 1.5 万韩元的路程会变成 2.1 万。</span><span class="sent">Kakao T 需要 Kakao 账号；备选是首尔站或江南站的出租车候车点，司机都收卡。</span></span></li>
+    <li><span class="lang-en"><span class="sent"><strong>Owl bus.</strong></span><span class="sent">Routes are numbered N13–N75 and cross the city end to end.</span><span class="sent">₩2,500 flat with a card, about every 10–40 minutes depending on the route.</span><span class="sent">Transfers count for 60 minutes<br class="mb"> between 21:00 and 07:00.</span></span><span class="lang-zh"><span class="sent"><strong>深夜巴士。</strong>线路编号 N13–N75，横穿全城。</span><span class="sent">刷卡一口价 2,500 韩元，视线路每 10–40 分钟一班。</span><span class="sent">21:00 至次日 07:00 之间换乘按 60 分钟计算。</span></span></li>
+    <li><span class="lang-en"><span class="sent"><strong>Taxi.</strong></span><span class="sent">Base ₩4,800, then 131 m per ₩100.</span><span class="sent">Between 23:00 and 02:00 the meter adds 40%, so a ₩15,000 ride becomes ₩21,000.</span><span class="sent">Kakao T needs a Kakao account; the taxi rank at Seoul Station or Gangnam Station is the fallback, and drivers take cards.</span></span><span class="lang-zh"><span class="sent"><strong>出租车。</strong>起步 4,800 韩元，之后每 131 米 100 韩元。</span><span class="sent">23:00 至 02:00 加价 40%，<br class="mb"> 白天 1.5 万韩元的路程会变成 2.1 万。</span><span class="sent">Kakao T 需要 Kakao 账号；备选是首尔站或江南站的出租车候车点，司机都收卡。</span></span></li>
     <li><span class="lang-en"><span class="sent"><strong>Late AREX plus a taxi.</strong></span><span class="sent">If you are coming from the airport after 23:40, the trains still reach Digital Media City until about 00:30 — a taxi from there into the centre is much cheaper than from Incheon.</span></span><span class="lang-zh"><strong>机场铁路 + 出租车。</strong>23:40 之后从机场出发，列车仍会到数码媒体城（约到 00:30）—— 从那里打车进城比从仁川打车便宜得多。</span></li>
     <li><span class="lang-en"><span class="sent"><strong>Stay out.</strong></span><span class="sent">Convenience stores, 24-hour cafés and jjimjilbang saunas (₩15,000–20,000) are open; the first train is only a few hours away.</span></span><span class="lang-zh"><strong>先别回家。</strong>便利店、24 小时咖啡店、汗蒸房（1.5–2 万韩元）都开着，首班车只剩几个小时。</span></li>
   </ol>
@@ -2499,13 +2529,13 @@
     <div class="g-fact"><dt><span class="lang-en">N62</span><span class="lang-zh">N62</span></dt><dd><span class="lang-en">Sinjeong ↔ Myeonmok, 23:40–03:10, every 15–20 min</span><span class="lang-zh">新亭 ↔ 面牧，23:40–03:10，15–20 分钟一班</span></dd></div>
   </dl>
 
-  <div class="g-callout"><p><span class="lang-en"><span class="sent">Times above are departures from the route’s starting point, so your stop is later.</span><span class="sent">The last bus leaves the start at 03:10–04:10 depending on the route — after that it is taxis until 05:30.</span></span><span class="lang-zh"><span class="sent">上表是各线路起点发车时间，你所在站点会更晚。</span><span class="sent">末班车按线路不同在 03:10–04:10 从起点发出 —— 之后再想走就只有出租车，直到 5:30。</span></span></p></div>
+  <div class="g-callout"><p><span class="lang-en"><span class="sent">Times above are departures from the route’s starting point, so your stop is later.</span><span class="sent">The last bus leaves the start at 03:10–04:10 depending on the route —<br class="mb"> after that it is taxis until 05:30.</span></span><span class="lang-zh"><span class="sent">上表是各线路起点发车时间，你所在站点会更晚。</span><span class="sent">末班车按线路不同在 03:10–04:10 从起点发出 ——<br class="mb"> 之后再想走就只有出租车，直到 5:30。</span></span></p></div>
 
   <h2><span class="lang-en">Late flights into Incheon</span><span class="lang-zh">深夜抵达仁川的航班</span></h2>
 
   <p><span class="lang-en"><span class="sent">If you land after 23:40 the airport train is gone.</span><span class="sent">The night limousine buses (N6000-series and N6701/N6703) run to Seoul Station, Jongno and Gangnam for ₩18,000.</span><span class="sent">The taxi rank outside arrivals runs all night — budget ₩70,000–80,000 to the city centre including the night surcharge and the toll.</span></span><span class="lang-zh"><span class="sent">23:40 之后落地，机场铁路已经停了。</span><span class="sent">夜间机场大巴（N6000 系列与 N6701/N6703）开往首尔站、钟路、江南，票价 18,000 韩元。</span><span class="sent">到达层外的出租车候车点通宵运营 —— 到市中心含夜间加价和过路费预算 7–8 万韩元。</span></span></p>
 
-  <p><span class="lang-en"><span class="sent">The 4K map marks the stations where the night buses stop, so you can plan the walk home before you go out.</span><span class="sent">Download it in the tool card below, or open the saved Google map.</span></span><span class="lang-zh"><span class="sent">4K 地图上标了深夜巴士的停靠站，出门前就能想好下车后怎么走。</span><span class="sent">可以在下面的工具卡里下载，或打开收藏的谷歌地图。</span></span></p>
+  <p><span class="lang-en"><span class="sent">The 4K map marks the stations<br class="mb"> where the night buses stop,<br class="mb"> so you can plan the walk home before you go out.</span><span class="sent">Download it in the tool card below,<br class="mb"> or open the saved Google map.</span></span><span class="lang-zh"><span class="sent">4K 地图上标了深夜巴士的停靠站，出门前就能想好下车后怎么走。</span><span class="sent">可以在下面的工具卡里下载，或打开收藏的谷歌地图。</span></span></p>
 
   <div class="g-picks" id="picks">
     <div class="g-picks-head"><h3><span class="lang-en">Get there and back</span><span class="lang-zh">往返交通</span></h3><span>Creatrip · Klook · Trip.com</span></div>
@@ -2523,7 +2553,7 @@
           <span class="rating" data-en="★ 4.8 (81.9K reviews)" data-zh="★ 4.8（81.9K 条评价）">★ 4.8 (81.9K reviews)</span>
         </div>
         <h3 class="spot-title" data-en="AREX Incheon Airport Express Voucher" data-zh="仁川机场快线 AREX 直达列车票">AREX Incheon Airport Express Voucher</h3>
-        <p class="spot-desc" data-en="Non-stop between Incheon Airport and Seoul Station in 43 minutes, departing every 20–40 minutes. Activate the ticket in the Klook app and skip the counter queue." data-zh="仁川机场与首尔站之间直达 43 分钟，每 20–40 分钟一班。在 Klook App 直接启用车票，免去现场排队换票。">Non-stop between Incheon Airport and Seoul Station in 43 minutes, departing every 20–40 minutes. Activate the ticket in the Klook app and skip the counter queue.</p>
+        <p class="spot-desc" data-en="Non-stop Incheon Airport to Seoul Station in 43 minutes, every 20–40 minutes. Activate it in the Klook app and skip the queue." data-zh="仁川机场与首尔站之间直达 43 分钟，每 20–40 分钟一班。在 Klook App 直接启用车票，免去现场排队换票。">Non-stop Incheon Airport to Seoul Station in 43 minutes, every 20–40 minutes. Activate it in the Klook app and skip the queue.</p>
         <div class="spot-features">
           <span class="feat-tag" data-en="43 Minutes" data-zh="43 分钟">43 Minutes</span> <span class="feat-tag" data-en="Every 20–40 Min" data-zh="每 20–40 分一班">Every 20–40 Min</span> <span class="feat-tag" data-en="App Activation" data-zh="App 启用">App Activation</span>
         </div>
@@ -2577,7 +2607,7 @@
           <span class="rating" data-en="★ 4.5 (30 reviews)" data-zh="★ 4.5（30 条评价）">★ 4.5 (30 reviews)</span>
         </div>
         <h3 class="spot-title" data-en="T-money Card, Ready at Incheon Airport" data-zh="仁川机场领取 T-money 交通卡">T-money Card, Ready at Incheon Airport</h3>
-        <p class="spot-desc" data-en="A physical T-money card waiting at the airport counter — empty, or loaded with ₩10,000 — so the first subway ride and the convenience-store run are already covered." data-zh="在机场柜台领取实体 T-money 卡，可选空卡或已充值 ₩10,000，落地第一次搭地铁、进便利店都不用再排队买卡。">A physical T-money card waiting at the airport counter — empty, or loaded with ₩10,000 — so the first subway ride and the convenience-store run are already covered.</p>
+        <p class="spot-desc" data-en="A T-money card waiting at the airport counter, empty or loaded with ₩10,000, so the first subway ride and the convenience-store run are covered." data-zh="在机场柜台领取实体 T-money 卡，可选空卡或已充值 ₩10,000，落地第一次搭地铁、进便利店都不用再排队买卡。">A T-money card waiting at the airport counter, empty or loaded with ₩10,000, so the first subway ride and the convenience-store run are covered.</p>
         <div class="spot-features">
           <span class="feat-tag" data-en="Airport Pickup" data-zh="机场领取">Airport Pickup</span>
           <span class="feat-tag" data-en="Empty or ₩10,000" data-zh="空卡或 ₩10,000">Empty or ₩10,000</span>
@@ -2610,7 +2640,7 @@
         <div class="spot-features">
           <span class="feat-tag" data-en="QR Delivery" data-zh="QR 开通">QR Delivery</span> <span class="feat-tag" data-en="TikTok &amp; AI Apps" data-zh="TikTok 与 AI App">TikTok &amp; AI Apps</span> <span class="feat-tag" data-en="24/7 Support" data-zh="24/7 客服">24/7 Support</span>
         </div>
-        <p class="spot-note" data-en="Cheapest plan, per SIM. Price rises with days and data." data-zh="最便宜的方案，按张 SIM 计；天数与流量越多价格越高。">Cheapest plan, per SIM. Price rises with days and data.</p>
+        <p class="spot-note" data-en="The cheapest data plan we found per SIM — the price goes up with days and data." data-zh="最便宜的方案，按张 SIM 计；天数与流量越多价格越高。">The cheapest data plan we found per SIM — the price goes up with days and data.</p>
         <div class="spot-action">
           <div class="price-wrap">
             <span class="price-label" data-en="From" data-zh="起">From</span>

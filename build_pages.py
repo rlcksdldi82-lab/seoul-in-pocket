@@ -448,10 +448,16 @@ MISSING_CARDS = []
 
 # ── One idea per line ──────────────────────────────────────────────────────
 # Mobile reads best when a paragraph is set as short blocks instead of one wall of
-# text. Every prose string is cut at an explicit \n, at a sentence end (. ! ? for
-# English, 。！？ for Chinese) and, for meta / opening-hour strings, at the '·'
-# separator. Each unit becomes <span class="sent">, which GUIDE_CSS stacks as a
-# block with a few pixels of air — the line break plus a small gap between ideas.
+# text. Every prose string is cut at a sentence end (. ! ? for English, 。！？ for
+# Chinese) and, for meta / opening-hour strings, at the '·' separator. Each unit
+# becomes <span class="sent">, which GUIDE_CSS stacks as a block with a few pixels
+# of air — the line break plus a small gap between ideas.
+#
+# An explicit \n is a phone break. Where it falls mid-sentence (the last chunk does
+# not end on a full stop) the join is kept as <br class="mb">, which only breaks at
+# 640px and below: the phone gets the shorter line it needs, and the desktop column
+# still reads as one sentence. A \n after a full stop is a new idea, so it stays a
+# block at every width.
 SENT_ZH = re.compile(r'(?<=[。！？])(?!</)')
 SENT_EN = re.compile(r'(?<=[.!?])\s+(?=<(?!/)|[A-Z0-9\u201c\u2018"₩])', re.U)
 # A semicolon between two full clauses is a break too; a list's "x; y" stays.
@@ -466,23 +472,40 @@ ENTITIES = (('&amp;', '\x01'), ('&#39;', '\x02'), ('&quot;', '\x03'), ('&nbsp;',
 
 
 def _units(s, dots=False):
+    """Prose string -> [(text, joins_previous)]. `joins_previous` is True for a
+    break that only holds on a phone (a \n that falls mid-sentence)."""
     out = []
     for k, v in ENTITIES:
         s = s.replace(k, v)
-    for chunk in s.split('\n'):
+    for c_i, chunk in enumerate(s.split('\n')):
         chunk = chunk.strip()
         if not chunk:
             continue
         if dots:
-            out.extend(p.strip() for p in DOT.split(chunk) if p.strip())
+            for i, p in enumerate(x.strip() for x in DOT.split(chunk)):
+                if not p:
+                    continue
+                soft = False
+                if i == 0 and c_i > 0 and out:
+                    soft = not re.search(r'[.!?。！？]$', out[-1][0])
+                out.append((p, soft))
             continue
         parts = SENT_ZH.sub(MARK, chunk)
         parts = SENT_EN.sub(MARK, parts)
-        parts = SEMI_EN.sub('\x00', parts)
+        parts = SEMI_EN.sub(MARK, parts)
         parts = TAG_END.sub(MARK, parts)
-        out.extend(p.strip() for p in parts.split(MARK) if p.strip())
+        first = True
+        for p in parts.split(MARK):
+            p = p.strip()
+            if not p:
+                continue
+            soft = False
+            if first and c_i > 0 and out:
+                soft = not re.search(r'[.!?。！？]$', out[-1][0])
+            out.append((p, soft))
+            first = False
     for k, v in ENTITIES:
-        out = [u.replace(v, k) for u in out]
+        out = [(u.replace(v, k), soft) for u, soft in out]
     return out
 
 
@@ -490,7 +513,18 @@ def _prose(s, dots=False):
     units = _units(s, dots)
     if len(units) < 2:
         return s
-    return ''.join('<span class="sent">%s</span>' % u for u in units)
+    html, open_span = [], False
+    for text, soft in units:
+        if soft and open_span:
+            html.append('<br class="mb"> ' + text)
+            continue
+        if open_span:
+            html.append('</span>')
+        html.append('<span class="sent">' + text)
+        open_span = True
+    if open_span:
+        html.append('</span>')
+    return ''.join(html)
 
 
 def _prose_html(s):
@@ -703,6 +737,36 @@ GUIDE_CSS = '''
     .g-tl-body p { font-size: .78rem; line-height: 1.62; color: var(--muted); margin: 0; }
     .g-tl-body p .sent + .sent { margin-top: 4px; }
     .g-jump { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 10px; }
+
+    /* ── Phones: a hair more room per line ──────────────────────────────────
+       Prose is set one idea per line, so a sentence that misses the measure by a
+       word or two drops that word onto a line of its own. On phones the body copy
+       goes down by 0.4px and the tracking tightens by a hundredth of an em, which
+       is invisible at reading size but buys about 5% more characters per line.
+       Cards keep their own sizes; only the running text moves. */
+    @media (max-width: 640px) {
+      .g-wrap p, .g-wrap li, .g-wrap .g-callout p, .g-wrap .g-fact dd, .g-wrap .g-tl-body p,
+      .g-wrap .g-day-sub, .g-wrap .g-row-sub, .g-wrap .g-credit,
+      body.guide .hero p {
+        letter-spacing: -.006em;
+      }
+      .g-wrap p, .g-wrap li, body.guide .hero p { font-size: .875rem; }
+      .g-wrap .g-callout p, .g-wrap .g-fact dd { font-size: .82rem; }
+      .g-wrap .g-tl-body p { font-size: .765rem; }
+      .g-wrap .g-row-sub { font-size: .725rem; }
+      /* A heading that needs two lines splits them evenly instead of hanging one
+         word. Supported in current Safari, Chrome and Firefox; older browsers get
+         the plain wrap they had before. */
+      .g-wrap h2 { text-wrap: balance; }
+      .g-picks .spot-title { text-wrap: balance; }
+      /* The card description under a pick is running text too, but only inside
+         the guide pages — index.html keeps its own size. */
+      .g-picks .spot-desc { font-size: .785rem; letter-spacing: -.006em; }
+    }
+
+    /* A phone break inside a sentence: it holds at 640px and below, and closes up
+       on a wider screen, where the column wraps the sentence by itself. */
+    @media (min-width: 641px) { br.mb { display: none; } }
 
     /* Holiday skin on a guide: the chips bar here has no stats strip above it,
        so the seasonal santa and reindeer get a rule of their own to sit on. The
@@ -928,9 +992,11 @@ def build_guides():
         '  </section>\n'
     ) % (
         _lang(it['meta_en'], it['meta_zh'], dots=True),
-        _lang('Run it as written if your first full day is Wednesday to Sunday.\n'
+        _lang('Run it as written if your first full day\n'
+              'is Wednesday to Sunday.\n'
               'On a Monday, start with Day 2.\n'
-              'On a Tuesday, Day 1 loses Gyeongbokgung but keeps Changdeokgung.',
+              'On a Tuesday, Day 1 loses Gyeongbokgung\n'
+              'but keeps Changdeokgung.',
               '如果第一天完整日是周三到周日，就照这个顺序走。\n'
               '第一天是周一，先从第 2 天开始。\n'
               '是周二，第 1 天去掉景福宫、改去昌德宫。',
@@ -943,8 +1009,9 @@ def build_guides():
         ''.join('      <a class="g-catlink" href="%s">%s <span aria-hidden="true">→</span></a>\n'
                 % (href, _lang(en, zh)) for href, en, zh in it['related']),
         stay,
-        _lang('Let’s see what you find—send us the good ones on Instagram @seoulinpocket.',
-              '发现了好地方，就在 Instagram @seoulinpocket 告诉我们。'))
+        _lang('Let’s see what you find—send us the good ones\n'
+              'on Instagram @seoulinpocket.',
+              '发现了好地方，\n就在 Instagram @seoulinpocket 告诉我们。', prose=True))
     seo = seo_block(it['title'], it['desc'], url)
     cta = ('<a class="btn-hero btn-hero--solid" href="#day-1">%s</a>\n'
            '      <a class="btn-hero" href="#sleep">%s</a>'

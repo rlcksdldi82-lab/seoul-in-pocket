@@ -35,32 +35,32 @@ TAX_REFUND = dict(
     meta_en='Checked 10 December 2026 · Korea Customs Service · VAT special rules for foreign tourists',
     meta_zh='核对日期：2026 年 12 月 10 日 · 韩国关税厅指南 · 外国游客增值税特例规定',
     blocks=[
-        {'t': 'p', 'en': 'The short version: shop where you see a <strong>TAX FREE</strong> sign and hand over your passport at the till.\nThe cashier then takes the tax off the price before you pay. Anything the till cannot handle becomes a paper slip you claim before you fly.',
+        {'t': 'p', 'en': 'The short version: shop where you see a <strong>TAX FREE</strong> sign and hand over your passport at the till.\nThe cashier takes the tax off the price\nbefore you pay. Anything the till cannot handle becomes a paper slip you claim before you fly.',
          'zh': '一句话版本：在门口有 <strong>TAX FREE</strong> 标志的店，结账时出示护照。\n收银员会在你付款前直接扣掉税金。收银台处理不了的金额会给你一张退税单，离境前再办理。'},
         {'t': 'h2', 'en': 'Three ways to get the money', 'zh': '三种拿回钱的方式'},
         {'t': 'facts', 'rows': [
             ('At the till', '收银台即时退税', 'Before you pay — the tax is already off the price', '付款前直接少付，税金当场扣掉'),
-            ('In town', '市区退税', 'Before you fly, at a refund counter or kiosk with the shop’s slip', '离境前，用店里的退税单到市区退税点或机器办理'),
+            ('In town', '市区退税', 'Before you fly, with the shop’s slip\nat a refund counter or kiosk', '离境前，用店里的退税单到市区退税点或机器办理'),
             ('At the airport', '机场退税', 'On departure day, after the customs check', '离境当天，海关确认之后办理'),
         ]},
         {'t': 'facts', 'rows': [
             ('Minimum', '最低金额', '₩15,000 per receipt, tax included', '每张小票 1.5 万韩元（含税）'),
-            ('At the till', '收银台上限', 'One receipt under ₩1,000,000; ₩5,000,000 in total per trip', '单张小票低于 100 万韩元；每人每次入境合计 500 万韩元'),
+            ('At the till', '收银台上限', 'One receipt under ₩1,000,000;\n₩5,000,000 in total per trip', '单张小票低于 100 万韩元；每人每次入境合计 500 万韩元'),
             ('In town', '市区上限', 'One receipt up to ₩6,000,000', '单张小票最多 600 万韩元'),
-            ('Deadline', '期限', 'Leave Korea within 3 months of the purchase, goods unused', '购买后 3 个月内离境，商品未使用'),
+            ('Deadline', '期限', 'Leave Korea within 3 months\nof the purchase, goods unused', '购买后 3 个月内离境，商品未使用'),
         ]},
         {'t': 'callout',
          'en': 'The ₩15,000 floor has been the rule since 1 January 2024 — a lot of older blog posts still say '
                '₩30,000. The ₩1,000,000 and ₩5,000,000 ceilings came up to their current level on the same date.',
-         'zh': '1.5 万韩元的下限从 2024 年 1 月 1 日起就是规定 —— 很多旧攻略还写着 3 万韩元。'
+         'zh': '1.5 万韩元的下限从 2024 年 1 月 1 日起就是规定 ——\n很多旧攻略还写着 3 万韩元。'
                '100 万韩元和 500 万韩元的额度也是同一天调整到现在的水平。'},
         {'t': 'h2', 'en': 'Who can claim it', 'zh': '谁可以退'},
         {'t': 'html',
          'en': '<ul>'
                '<li>Foreign nationals staying in Korea for less than six months, not working or doing business here.</li>'
-               '<li>Overseas Koreans who have lived abroad for at least two years and are visiting for three months or less.</li>'
+               '<li>Overseas Koreans, two years abroad or more,\nvisiting for three months or less.</li>'
                '<li>Not eligible: diplomats, stationed military personnel, anyone on a longer stay, and purchases made in a company’s name or through an agent.</li>'
-               '<li>Bring the original passport — a photo of it on your phone is not enough, because the shop scans the document.</li>'
+               '<li>Bring the original passport —\na photo of it on your phone is not enough,\nbecause the shop scans the document.</li>'
                '</ul>',
          'zh': '<ul>'
                '<li>在韩国停留不满 6 个月、且不在韩国工作或经商的外国人。</li>'
@@ -72,16 +72,16 @@ TAX_REFUND = dict(
         {'t': 'steps',
          'en': ['Shop at a store with a TAX FREE / Tax Refund sticker, or ask at the counter before you pay.',
                 'Show your passport. The cashier scans it and checks your remaining allowance for this trip.',
-                'Keep one receipt under ₩1,000,000 including tax. At exactly ₩1,000,000 it stops being a till refund.',
+                'One receipt under ₩1,000,000, tax included.\nAt ₩1,000,000 exactly it is not a till refund.',
                 'Pay the reduced price and keep the refund slip — customs may want it on the way out.'],
          'zh': ['在有 TAX FREE / Tax Refund 标志的店购物，或在付款前先问收银台。',
                 '出示护照。收银员会扫描护照，并确认你本次入境的剩余额度。',
                 '单张小票含税金额须低于 100 万韩元。刚好 100 万韩元就不能在收银台退了。',
                 '按折后价付款，并保留退税单 —— 出境时海关可能会看。']},
         {'t': 'callout',
-         'en': 'One receipt, one calculation. Three ₩6,000 items paid separately get nothing; the same ₩18,000 '
-               'paid together is a refund. Never split one purchase into two receipts to slip under a limit — '
-               'shops can lose their tax-free licence for that.',
+         'en': 'One receipt, one calculation. Three ₩6,000 items paid separately get nothing; '
+               'the same ₩18,000 paid together is a refund.\nNever split one purchase into two receipts\n'
+               'to slip under a limit — shops can lose their tax-free licence for that.',
          'zh': '一张小票算一次。三件 6,000 韩元的商品分开付，一分钱都退不到；合成一张 18,000 韩元的就能退。'
                '千万不要为了压低金额而把一笔消费拆成两张小票 —— 店家可能因此被取消退税资格。'},
         {'t': 'h2', 'en': 'How much actually comes back', 'zh': '实际能退回多少'},
@@ -89,7 +89,7 @@ TAX_REFUND = dict(
                           'The refund operator keeps a fee, so you see roughly ₩6,000–7,500 of that. '
                           'Plan on about 5–8% of the receipt, and treat it as a discount rather than a windfall.',
          'zh': '韩国标价里的增值税约为价格的十一分之一 —— 10 万韩元的小票里有 9,090 韩元税。'
-               '退税公司会收一点手续费，所以你实际拿到大约 6,000–7,500 韩元。按小票金额的 5–8% 估算，'
+               '退税公司会收一点手续费，\n所以你实际拿到大约 6,000–7,500 韩元。按小票金额的 5–8% 估算，'
                '把它当作折扣，而不是意外之财。'},
         {'t': 'h2', 'en': 'At the airport: the order matters', 'zh': '机场退税：顺序很重要'},
         {'t': 'p', 'en': 'Incheon’s refund desks and kiosks are in the departure hall on level 3, before security. '
@@ -97,10 +97,10 @@ TAX_REFUND = dict(
          'zh': '仁川机场的退税柜台和退税机在 3 楼出发大厅、安检之前。最常见的失误是：把装着商品的行李先托运了，'
                '结果被要求出示商品。'},
         {'t': 'steps',
-         'en': ['Arrive three hours early if any single receipt is ₩1,000,000 or more — those need a customs stamp.',
+         'en': ['Arrive three hours early if any single receipt\nis ₩1,000,000 or more —\nthose need a customs stamp.',
                 'Do the refund step <strong>before</strong> you check the bag that holds the shopping.',
-                'At the kiosk, scan your passport and each refund slip. The screen shows the amount in won.',
-                'Choose cash (won, dollars, yen or yuan) or a card refund. Cash at the counter is instant; card refunds take a few weeks.',
+                'At the kiosk, scan your passport\nand each refund slip.\nThe screen shows the amount in won.',
+                'Choose cash (won, dollars, yen or yuan)\nor a card refund.\nCash at the counter is instant;\ncard refunds take a few weeks.',
                 'Then check in, go through security, and spend the won you just got.'],
          'zh': ['如果有一张 100 万韩元以上的小票，请提前 3 小时到机场 —— 这种需要海关盖章。',
                 '先办理退税，<strong>再</strong>托运装着商品的行李。',
@@ -108,8 +108,9 @@ TAX_REFUND = dict(
                 '选择现金（韩元、美元、日元、人民币）或退回银行卡。柜台现金当场拿到，退卡需要几周。',
                 '然后办登机、过安检，把刚拿到的韩元花掉。']},
         {'t': 'p', 'en': 'Goods have to be unused and packed so a customs officer can look at them. If you post the '
-                          'refund slip instead, or forget the customs step on a big-ticket receipt, the refund can be cancelled.',
-         'zh': '商品必须未使用、且方便海关查看。如果是邮寄退税单，或大额小票忘了海关确认，退税款可能被取消。'},
+                          'refund slip instead, or skip the customs step on a big-ticket receipt,\n'
+                          'the refund can be cancelled.',
+         'zh': '商品必须未使用、且方便海关查看。\n如果是邮寄退税单，\n或大额小票忘了海关确认，退税款可能被取消。'},
         {'t': 'h2', 'en': 'What stopped qualifying in 2026', 'zh': '2026 年起不再能退的项目'},
         {'t': 'p', 'en': 'The VAT refund on <strong>medical and cosmetic procedures</strong> — skin clinics, surgery, '
                           'non-surgical treatments — ended on 31 December 2025. A bill to bring it back has been '
@@ -145,7 +146,7 @@ TAX_REFUND = dict(
 
 # ── Guide 2 · airport money ─────────────────────────────────────────────────
 AIRPORT_MONEY = dict(
-    blurb_en='The 24-hour counters at T1 and T2, WOWPASS fees and limits.\nThen T-money, how much cash to carry, and where to change money in Myeongdong.',
+    blurb_en='The 24-hour counters at T1 and T2,\nWOWPASS fees and limits.\nThen T-money, how much cash to carry, and where to change money in Myeongdong.',
     blurb_zh='T1、T2 的 24 小时窗口、WOWPASS 的费用与额度。\n还有 T-money、该带多少现金，以及在明洞去哪里换钱。',
     num='02',
     slug='airport-exchange',
@@ -167,27 +168,26 @@ AIRPORT_MONEY = dict(
         {'t': 'h2', 'en': 'The first thirty minutes', 'zh': '落地后的三十分钟'},
         {'t': 'steps',
          'en': ['Walk out of arrivals and find a bank counter on the same floor. Incheon’s best ones are open 24 hours.',
-                'Change what you need for two days — ₩50,000 to ₩100,000 — not your whole budget.',
+                'Change what you need for two days —\n₩50,000 to ₩100,000 —\nnot your whole budget.',
                 'Buy a T-money card at the CU or GS25 and load ₩20,000–30,000 on it.',
-                'Take the AREX train or the limousine bus into town and keep the receipt for nothing in particular.'],
+                'Take the AREX or the limousine bus into town.\nKeep the receipt for nothing in particular.'],
          'zh': ['出关后就在同一层找银行窗口。仁川最好的几个窗口是 24 小时营业的。',
                 '只换两天的量 —— 5 万到 10 万韩元 —— 不要一次把预算全换掉。',
-                '在 CU 或 GS25 买一张 T-money 卡，并充值 2–3 万韩元。',
+                '在 CU 或 GS25 买一张 T-money 卡，\n并充值 2–3 万韩元。',
                 '坐机场铁路或机场大巴进城。']},
         {'t': 'facts', 'rows': [
             ('T1 arrivals', '第 1 航站楼到达层', '24h counters at exits 6 and 11 (Woori Bank); KB at exit 9 06:00–22:00; Hana at exit 4 06:00–22:00', '6 号与 11 号出口的友利银行 24 小时；9 号出口 KB 银行 06:00–22:00；4 号出口韩亚银行 06:00–22:00'),
             ('T2 arrivals', '第 2 航站楼到达层', '24h Woori counter at exit 7; KB between exits 1 and 2, Hana at exits 4 and 10 (06:00–22:00)', '7 号出口友利银行 24 小时；1–2 号出口之间 KB、4 号与 10 号出口韩亚银行（06:00–22:00）'),
-            ('ATMs', 'ATM', 'Global ATMs on the same floor, 24h; your bank’s foreign fee applies', '同一层有 24 小时环球 ATM，按你发卡行的境外手续费计算'),
+            ('ATMs', 'ATM', 'Global ATMs on the same floor, 24h · your bank’s foreign fee applies', '同一层有 24 小时环球 ATM，按你发卡行的境外手续费计算'),
         ]},
         {'t': 'p', 'en': 'Airport counters are convenient, not cheap: expect a spread of a few percent. If you are changing '
                           'a large amount in US dollars, the private booths around Myeongdong usually beat the airport by '
                           '1–3%. Change a little at the airport and the rest in town.',
-         'zh': '机场窗口方便，但不便宜：买卖差价通常有几个百分点。如果要换较大金额的美元，明洞一带的私人兑换所通常比机场好 1–3%。'
+         'zh': '机场窗口方便，但不便宜：买卖差价通常有几个百分点。\n如果要换较大金额的美元，\n明洞一带的私人兑换所通常比机场好 1–3%。'
                '机场少换一点，其余进城再换。'},
         {'t': 'callout',
-         'en': 'Do not buy won back at the airport on the way home. You lose the spread twice in one trip, and the '
-               'arrival counters are the busiest, worst-priced place to do it.',
-         'zh': '回程时不要在机场把韩元换回去。一趟旅程里会吃两次差价，而且到达层的窗口是价格最差、人最多的地方。'},
+         'en': 'Do not buy won back at the airport\non the way home.\nYou lose the spread twice in one trip,\nand the arrival counters are the busiest,\nworst-priced place to do it.',
+         'zh': '回程时不要在机场把韩元换回去。\n一趟旅程里会吃两次差价，\n而且到达层的窗口是价格最差、人最多的地方。'},
         {'t': 'h2', 'en': 'WOWPASS in 2026: what changed', 'zh': '2026 年的 WOWPASS 有什么变化'},
         {'t': 'p', 'en': 'WOWPASS is a prepaid won card for visitors.\nA machine scans your passport, you feed in foreign cash, and it comes out as a won balance you can tap anywhere cards work. There is no exchange fee on top of the rate, and the rate is usually better than the airport counter.',
          'zh': 'WOWPASS 是给游客用的韩元预付卡。\n机器扫描护照，你放入外币现金，换成可刷卡的韩元余额。汇率之外不收兑换手续费，汇率通常比机场窗口好。'},
@@ -199,17 +199,18 @@ AIRPORT_MONEY = dict(
             ('Withdrawal', '取现', '₩1,000 per withdrawal, up to ₩100,000 at a time', '每次手续费 1,000 韩元，单次最多 10 万韩元'),
         ]},
         {'t': 'callout',
-         'en': 'The WOWPASS machines inside Incheon T1 and T2 are in the CU convenience stores and take <strong>won cash '
-               'only</strong> — they will not exchange your dollars. Change money at a bank counter first, or use a machine '
-               'in Seoul (Gimpo Airport’s machine does everything).',
+         'en': 'The WOWPASS machines inside Incheon T1 and T2\nare in the CU convenience stores\nand take <strong>won cash '
+               'only</strong> —\nthey will not exchange your dollars.\nChange money at a bank counter first,\n'
+               'or use a machine in Seoul\n'
+               '(Gimpo Airport’s machine does everything).',
          'zh': '仁川 T1、T2 的 WOWPASS 机器设在 CU 便利店里，<strong>只收韩元现金</strong>，不能把美元换进去。'
                '先在银行窗口换钱，或到首尔再找机器（金浦机场的机器功能齐全）。'},
         {'t': 'h2', 'en': 'T-money: the card you will use every day', 'zh': 'T-money：每天都会用的那张卡'},
-        {'t': 'p', 'en': 'A T-money card costs ₩2,500 at any convenience store (some tourist designs are ₩4,000).\nYou load it with cash at the counter or at a station machine. It pays for the subway, city buses, the airport train and most taxis, and it is the difference between ₩1,550 and ₩1,650 on every subway ride.',
+        {'t': 'p', 'en': 'A T-money card costs ₩2,500 at any convenience store (some tourist designs are ₩4,000).\nYou load it with cash at the counter\nor at a station machine. It pays for the subway, city buses, the airport train and most taxis, and it is the difference between ₩1,550 and ₩1,650 on every subway ride.',
          'zh': 'T-money 卡在任何便利店 2,500 韩元（部分观光设计款 4,000 韩元）。\n在柜台或地铁站机器用现金充值。可用于地铁、市内公交、机场铁路和大部分出租车；刷卡地铁每次 1,550 韩元，现金则要 1,650 韩元。'},
         {'t': 'facts', 'rows': [
             ('Subway', '地铁', '₩1,550 with a card, ₩1,650 in cash (10 km base)', '刷卡 1,550 韩元，现金 1,650 韩元（10 公里内）'),
-            ('Transfers', '换乘', 'Bus ↔ subway free within 30 minutes — 60 minutes between 21:00 and 07:00', '公交与地铁 30 分钟内换乘免费 —— 21:00 至次日 07:00 为 60 分钟'),
+            ('Transfers', '换乘', 'Bus ↔ subway free within 30 minutes — 60 minutes between 21:00 and 07:00', '公交与地铁 30 分钟内换乘免费 ——\n21:00 至次日 07:00 为 60 分钟'),
             ('Refund', '退卡', 'Return the card at a convenience store before you fly: balance back minus ₩500, in cash', '回国前在便利店退卡：余额扣除 500 韩元后以现金退还'),
         ]},
         {'t': 'p', 'en': 'Some souvenir T-money cards cannot be refunded — check before you pick the pretty one. And a '
@@ -222,7 +223,7 @@ AIRPORT_MONEY = dict(
          'zh': '韩国几乎无现金化：出租车、咖啡店、市场、大多数小店都能刷卡。真正需要现金的是路边摊、部分传统市场、'
                '寺庙功德箱，以及少数不收外国卡的店。三天行程带 5–10 万韩元现金，其余刷卡即可。'},
         {'t': 'h2', 'en': 'Changing money in Myeongdong', 'zh': '在明洞换钱'},
-        {'t': 'p', 'en': 'The private exchange booths around Myeongdong Station and the Chinese embassy building generally beat bank and airport rates on US dollars.\nThey give the best rate on clean $100 notes. Bring unmarked, untorn notes; a passport is sometimes asked for, and the booths close in the evening.',
+        {'t': 'p', 'en': 'The private exchange booths around Myeongdong Station and the Chinese embassy building generally beat bank and airport rates on US dollars.\nThey give the best rate on clean $100 notes. Bring unmarked, untorn notes;\na passport is sometimes asked for,\nand the booths close in the evening.',
          'zh': '明洞站与中国大使馆一带的私人兑换所，美元汇率通常好于银行和机场。\n干净的 100 美元纸币汇率最好。请带无涂写、无破损的纸币；偶尔会被要求出示护照；这些兑换所晚上会关门。'},
         {'t': 'picks', 'en': 'Book before you land', 'zh': '落地前先订好',
          'items': ['WOWPASS: Prepaid Card for Cashless Payment in Korea',
@@ -238,7 +239,7 @@ AIRPORT_MONEY = dict(
 
 # ── Guide 3 · palace hours ─────────────────────────────────────────────────
 PALACE_HOURS = dict(
-    blurb_en='Three palaces close Monday, two close Tuesday.\nWinter hours, ₩6,000 combined ticket, free entry in hanbok.',
+    blurb_en='Three palaces close Monday, two close Tuesday.\nWinter hours, ₩6,000 combined ticket,\nfree entry in hanbok.',
     blurb_zh='三座宫周一休、两座周二休。\n冬季时间、6,000 韩元通票、穿韩服免费入场。',
     num='03',
     slug='palace-hours',
@@ -254,14 +255,14 @@ PALACE_HOURS = dict(
             'you walk forty minutes to a locked gate. Here are the hours, the prices and the two bookings that need planning.',
     lede_zh='首尔的宫殿休日分成两拨：三座周一休，两座周二休。走错一天，你会走四十分钟到一扇锁着的门前。'
             '下面是开放时间、门票价格，以及两项需要提前规划的预约。',
-    meta_en='Checked 10 December 2026 · 국가유산청 궁능유적본부 · Royal Palaces and Tombs Center hours and fees',
+    meta_en='Checked 10 December 2026 · 국가유산청 궁능유적본부 · Royal Palaces and Tombs Center',
     meta_zh='核对日期：2026 年 12 月 10 日 · 国家遗产厅宫陵遗址本部 · 官方时间与票价',
     blocks=[
         {'t': 'h2', 'en': 'Which day each palace closes', 'zh': '哪座宫哪天休息'},
         {'t': 'facts', 'rows': [
             ('Mondays', '周一休', 'Changdeokgung, Changgyeonggung, Deoksugung, the royal tombs, Sungnyemun (Namdaemun)', '昌德宫、昌庆宫、德寿宫、朝鲜王陵、崇礼门（南大门）'),
             ('Tuesdays', '周二休', 'Gyeongbokgung, Jongmyo, Chilgung', '景福宫、宗庙、七宫'),
-            ('If a holiday lands on it', '若遇公休日', 'The palace opens that day and closes on the next non-holiday day instead', '当天照常开放，改为下一个非公休日休息'),
+            ('If a holiday lands on it', '若遇公休日', 'The palace opens that day and closes\non the next non-holiday day instead', '当天照常开放，改为下一个非公休日休息'),
         ]},
         {'t': 'callout',
          'en': 'The practical rule: Monday is Gyeongbokgung day, Tuesday is Changdeokgung day. If your only full day in '
@@ -287,20 +288,18 @@ PALACE_HOURS = dict(
             ('Changdeokgung', '昌德宫', '₩3,000; Secret Garden (Huwon) ₩5,000 extra and needs a palace ticket too', '3,000 韩元；后苑另收 5,000 韩元，且需同时持有宫殿门票'),
             ('Changgyeonggung · Deoksugung · Jongmyo', '昌庆宫·德寿宫·宗庙', '₩1,000 each', '各 1,000 韩元'),
             ('Combined ticket', '通票', '₩6,000 for the four palaces plus Jongmyo, one visit each, valid six months', '6,000 韩元，四大宫加宗庙各一次，六个月内有效'),
-            ('Free entry', '免费入场', 'Under 19 and 65+ (ID), anyone wearing hanbok, and every Wednesday except Gyeongbokgung and the Secret Garden', '18 岁及以下、65 岁以上（需证件）、穿韩服者，以及每周三（景福宫与后苑除外）'),
+            ('Free entry', '免费入场', 'Under 19 and 65+ (ID), anyone in hanbok,\nand every Wednesday except Gyeongbokgung\nand the Secret Garden', '18 岁及以下、65 岁以上（需证件）、穿韩服者，\n以及每周三（景福宫与后苑除外）'),
         ]},
         {'t': 'p', 'en': 'The ₩6,000 combined ticket pays for itself at the third palace and is sold at any of the five ticket '
-                          'offices. It is also the cheapest way to see two palaces in one day — Gyeongbokgung in the morning, '
-                          'Changdeokgung after lunch, a 20-minute walk between them.',
-         'zh': '6,000 韩元的通票看到第三座宫就回本，五个售票处都能买。它也是一天看两座宫最便宜的方式 —— '
-               '上午景福宫、午后昌德宫，两处步行约 20 分钟。'},
+                          'offices. It is also the cheapest way\nto see two palaces in one day:\nGyeongbokgung in the morning,\nChangdeokgung after lunch,\na 20-minute walk between them.',
+         'zh': '6,000 韩元的通票看到第三座宫就回本，五个售票处都能买。\n它也是一天看两座宫最便宜的方式 ——\n上午景福宫、午后昌德宫，\n两处步行约 20 分钟。'},
         {'t': 'h2', 'en': 'Hanbok: wear it and the gate is free', 'zh': '韩服：穿上就免门票'},
-        {'t': 'p', 'en': 'Anyone in hanbok enters free, whatever their nationality — that is the actual rule, not a tourist promotion.\nRental shops cluster around Gyeongbokgung station and the west gate. A basic two-hour rental starts around ₩10,000; ₩25,000–35,000 buys hair styling and a bag. Shops open at 09:00 and the good ones are booked out on weekends.',
-         'zh': '穿韩服者不分国籍一律免费 —— 这是正式规定，不是旅游促销。\n租借店集中在景福宫站和西门一带。基本两小时约 1 万韩元起；2.5–3.5 万韩元可含发型和手袋。店家 09:00 开门，周末好店会被订满。'},
+        {'t': 'p', 'en': 'Anyone in hanbok enters free,\nwhatever their nationality —\nthat is the actual rule, not a tourist promotion.\nRental shops cluster around Gyeongbokgung station and the west gate. A basic two-hour rental starts around ₩10,000; ₩25,000–35,000 buys hair styling and a bag. Shops open at 09:00 and the good ones are booked out on weekends.',
+         'zh': '穿韩服者不分国籍一律免费 ——\n这是正式规定，不是旅游促销。\n租借店集中在景福宫站和西门一带。基本两小时约 1 万韩元起；2.5–3.5 万韩元可含发型和手袋。店家 09:00 开门，周末好店会被订满。'},
         {'t': 'p', 'en': 'Two things nobody tells you.\nThe palace stone paths are uneven, so bring flat shoes.\nIn winter the hanbok skirt is warmer than it looks, but the walk between Gyeongbokgung and Bukchon is uphill in places.',
          'zh': '两个没人提醒的细节。\n宫内石板路不平，请穿平底鞋。\n冬天韩服裙子比看起来暖和，但从景福宫走到北村有几段上坡。'},
         {'t': 'h2', 'en': 'The one booking that sells out', 'zh': '唯一会卖完的预约'},
-        {'t': 'p', 'en': 'Changdeokgung’s Secret Garden (Huwon) is a separate, timed, guided walk — not part of the palace '
+        {'t': 'p', 'en': 'Changdeokgung’s Secret Garden (Huwon)\nis a separate, timed, guided walk —\nnot part of the palace '
                           'ticket. In December and January the English tour leaves at 10:30, 11:30 and 14:30, and each slot '
                           'is capped. Online booking opens six days ahead at 10:00; the rest is sold at the gate from 09:00. '
                           'Spring and autumn sell out within minutes.',
@@ -308,9 +307,9 @@ PALACE_HOURS = dict(
                '每场限人数。网上预约在参观日前 6 天 10:00 开放，其余名额当天 09:00 起现场发售。春秋两季几分钟内售完。'},
         {'t': 'h2', 'en': 'The guard ceremony, and the evening openers', 'zh': '换岗仪式与夜间开放'},
         {'t': 'p', 'en': 'Gyeongbokgung’s royal guard changing ceremony runs at 10:00 and 14:00 at Gwanghwamun, about 20 '
-                          'minutes, free, and not on Tuesdays. The 09:35 public training just inside the gate is the quieter '
+                          'minutes, free, and not on Tuesdays. The 09:35 public training inside the gate\nis the quieter '
                           'photo. For an evening palace, Deoksugung and Changgyeonggung stay open until 21:00 all year; '
-                          'Gyeongbokgung’s night opening is a separate seasonal programme with its own booking, not a '
+                          'Gyeongbokgung’s night opening is a separate\nseasonal programme with its own booking,\nnot a '
                           'year-round late closing.',
          'zh': '景福宫守门将换岗仪式在光化门 10:00 与 14:00 各一场，约 20 分钟，免费，周二不举行。'
                '门前 09:35 的公开训练人更少，更好拍照。想看夜间的宫殿，德寿宫与昌庆宫全年开放到 21:00；'
@@ -323,12 +322,12 @@ PALACE_HOURS = dict(
                    'Royal Palace & Seoul City Small-Group Tour',
                    'Discover Seoul Pass (eSIM included)']},
         {'t': 'p', 'en': 'The gate ticket is ₩3,000; the cards below are the online versions and tours, which cost a little '
-                          'more and save you the ticket queue. If you plan four or more paid attractions, the Discover Seoul '
-                          'Pass usually works out cheaper than buying each one.',
+                          'more and save you the ticket queue. If you plan four or more paid attractions,\n'
+                          'the Discover Seoul Pass usually works out\ncheaper than buying each one.',
          'zh': '现场门票 3,000 韩元；下面这些卡片是在线票和含导览的产品，价格略高但省去排队。'
                '如果你打算去四个以上收费景点，Discover Seoul Pass 通常比单买便宜。'},
-        {'t': 'p', 'en': 'More tickets — the airport train, theme parks, DMZ — sit on the <a href="/tickets/">Tickets &amp; Tours shelf</a>.\nThe hanbok shops that photograph best are on the <a href="/kpop/">K-Pop shelf</a>.',
-         'zh': '机场铁路、主题乐园、DMZ 等更多门票在<a href="/tickets/">门票与一日游页</a>。\n最好拍的韩服店在<a href="/kpop/">K-Pop 打卡页</a>。'},
+        {'t': 'p', 'en': 'More tickets — the airport train, theme parks, DMZ — sit on the <a href="/tickets/">Tickets &amp; Tours shelf</a>.\nThe hanbok shops that photograph best\nare on the <a href="/kpop/">K-Pop shelf</a>.',
+         'zh': '机场铁路、主题乐园、DMZ 等门票\n在<a href="/tickets/">门票与一日游页</a>。\n最好拍的韩服店在<a href="/kpop/">K-Pop 打卡页</a>。'},
     ],
     related=[('/tickets/', 'Tickets & tours', '门票与一日游'), ('/kpop/', 'K-Pop & hanbok', 'K-Pop 打卡'),
              ('/itinerary/3-days/', 'The 3-day plan', '三日路线')],
@@ -336,7 +335,7 @@ PALACE_HOURS = dict(
 
 # ── Guide 4 · last train ───────────────────────────────────────────────────
 LAST_TRAIN = dict(
-    blurb_en='When the subway stops, the last AREX to and from the airport.\nThe 14 owl buses, and what a late taxi costs.',
+    blurb_en='When the subway stops,\nthe last AREX to and from the airport.\nThe 14 owl buses, and what a late taxi costs.',
     blurb_zh='地铁几点停、机场铁路往返末班。\n14 条深夜巴士，以及深夜出租车要多少钱。',
     num='04',
     slug='last-train',
@@ -348,8 +347,11 @@ LAST_TRAIN = dict(
     h1_en='The last train is <em>earlier than you think</em>.',
     h1_zh='末班车，<em>比你以为的早</em>。',
     lede_en='Seoul’s subway does not run all night. Miss the last train and the city offers three fallbacks: an owl bus, '
-            'a taxi with a surcharge, or a café until 05:30. Here are the real numbers, and how to read a Korean last-train board.',
-    lede_zh='首尔地铁不通宵。错过末班车，城市还有三种补救：猫头鹰巴士、加价的出租车，或者在咖啡店等到 5:30。'
+            'a taxi with a surcharge, or a café until 05:30. Here are the real numbers,\n'
+            'and how to read a Korean last-train board.',
+    lede_zh='首尔地铁不通宵。错过末班车，城市还有三种补救：\n'
+            '猫头鹰巴士、加价的出租车，\n'
+            '或者在咖啡店等到 5:30。\n'
             '下面是真实数字，以及怎么看懂韩国的末班车时刻表。',
     meta_en='Checked 10 December 2026 · AREX timetable · Night-bus table (Mar 2026) · Seoul fares',
     meta_zh='核对日期：2026 年 12 月 10 日 · 机场铁路时刻表 · 深夜巴士表（2026 年 3 月）· 首尔运费',
@@ -358,9 +360,9 @@ LAST_TRAIN = dict(
          },
         {'t': 'facts', 'rows': [
             ('Subway, first train', '地铁首班', 'About 05:00–05:40 from the ends of each line; central stations fill in after that', '各线两端约 05:00–05:40 发出，市中心车站再晚一些'),
-            ('Subway, last train', '地铁末班', 'Central stations roughly 23:30–00:30; the very last departures from line termini are around 00:30–01:00', '市中心车站约 23:30–00:30；各线终点站最晚约 00:30–01:00 发出'),
+            ('Subway, last train', '地铁末班', 'Central stations roughly 23:30–00:30; the very last departures from line termini are around 00:30–01:00', '市中心车站约 23:30–00:30；\n各线终点站最晚约 00:30–01:00 发出'),
             ('AREX, airport → Seoul', '机场铁路 机场→首尔', 'Last train to Seoul Station: T2 23:32, T1 23:38. Later trains (23:50 / 23:56) stop at Digital Media City', '到首尔站末班：T2 23:32、T1 23:38。更晚的 23:50 / 23:56 只到数码媒体城'),
-            ('AREX, Seoul → airport', '机场铁路 首尔→机场', 'Last all-stops train from Seoul Station 23:40; last non-stop express 23:00', '首尔站普通车末班 23:40；直达车末班 23:00'),
+            ('AREX, Seoul → airport', '机场铁路 首尔→机场', 'Last all-stops train from Seoul Station 23:40;\nlast non-stop express 23:00', '首尔站普通车末班 23:40；直达车末班 23:00'),
             ('Owl buses', '深夜巴士', '14 routes, about 23:00–06:00, ₩2,500 with a card', '14 条线路，约 23:00–06:00，刷卡 2,500 韩元'),
             ('Taxi', '出租车', 'Base ₩4,800; night surcharge 20% (22:00–23:00, 02:00–04:00) and 40% (23:00–02:00)', '起步 4,800 韩元；夜间加价 20%（22–23 时、02–04 时）与 40%（23–02 时）'),
         ]},
@@ -375,9 +377,9 @@ LAST_TRAIN = dict(
         {'t': 'h2', 'en': 'If you miss it: four ways home', 'zh': '错过了：四种回家方式'},
         {'t': 'steps',
          'en': ['<strong>Owl bus.</strong> Routes are numbered N13–N75 and cross the city end to end. ₩2,500 flat with a card, '
-                'about every 10–40 minutes depending on the route. Transfers count for 60 minutes between 21:00 and 07:00.',
-                '<strong>Taxi.</strong> Base ₩4,800, then 131 m per ₩100. Between 23:00 and 02:00 the meter adds 40%, so a '
-                '₩15,000 daytime ride becomes ₩21,000. Kakao T needs a Kakao account; the taxi rank at Seoul Station or '
+                'about every 10–40 minutes depending on the route. Transfers count for 60 minutes\nbetween 21:00 and 07:00.',
+                '<strong>Taxi.</strong> Base ₩4,800, then 131 m per ₩100.\nBetween 23:00 and 02:00 the meter adds 40%, so a '
+                '₩15,000 ride becomes ₩21,000. Kakao T needs a Kakao account; the taxi rank at Seoul Station or '
                 'Gangnam Station is the fallback, and drivers take cards.',
                 '<strong>Late AREX plus a taxi.</strong> If you are coming from the airport after 23:40, the trains still '
                 'reach Digital Media City until about 00:30 — a taxi from there into the centre is much cheaper than from Incheon.',
@@ -385,7 +387,7 @@ LAST_TRAIN = dict(
                 'the first train is only a few hours away.'],
          'zh': ['<strong>深夜巴士。</strong>线路编号 N13–N75，横穿全城。刷卡一口价 2,500 韩元，视线路每 10–40 分钟一班。'
                 '21:00 至次日 07:00 之间换乘按 60 分钟计算。',
-                '<strong>出租车。</strong>起步 4,800 韩元，之后每 131 米 100 韩元。23:00 至 02:00 加价 40%，'
+                '<strong>出租车。</strong>起步 4,800 韩元，之后每 131 米 100 韩元。23:00 至 02:00 加价 40%，\n'
                 '白天 1.5 万韩元的路程会变成 2.1 万。Kakao T 需要 Kakao 账号；备选是首尔站或江南站的出租车候车点，司机都收卡。',
                 '<strong>机场铁路 + 出租车。</strong>23:40 之后从机场出发，列车仍会到数码媒体城（约到 00:30）—— '
                 '从那里打车进城比从仁川打车便宜得多。',
@@ -399,13 +401,14 @@ LAST_TRAIN = dict(
         ]},
         {'t': 'callout',
          'en': 'Times above are departures from the route’s starting point, so your stop is later. The last bus leaves the '
-               'start at 03:10–04:10 depending on the route — after that it is taxis until 05:30.',
-         'zh': '上表是各线路起点发车时间，你所在站点会更晚。末班车按线路不同在 03:10–04:10 从起点发出 —— 之后再想走就只有出租车，直到 5:30。'},
+               'start at 03:10–04:10 depending on the route —\n'
+               'after that it is taxis until 05:30.',
+         'zh': '上表是各线路起点发车时间，你所在站点会更晚。\n末班车按线路不同在 03:10–04:10 从起点发出 ——\n之后再想走就只有出租车，直到 5:30。'},
         {'t': 'h2', 'en': 'Late flights into Incheon', 'zh': '深夜抵达仁川的航班'},
         {'t': 'p', 'en': 'If you land after 23:40 the airport train is gone.\nThe night limousine buses (N6000-series and N6701/N6703) run to Seoul Station, Jongno and Gangnam for ₩18,000.\nThe taxi rank outside arrivals runs all night — budget ₩70,000–80,000 to the city centre including the night surcharge and the toll.',
          'zh': '23:40 之后落地，机场铁路已经停了。\n夜间机场大巴（N6000 系列与 N6701/N6703）开往首尔站、钟路、江南，票价 18,000 韩元。\n到达层外的出租车候车点通宵运营 —— 到市中心含夜间加价和过路费预算 7–8 万韩元。'},
-        {'t': 'p', 'en': 'The 4K map marks the stations where the night buses stop, so you can plan the walk home before you '
-                          'go out. Download it in the tool card below, or open the saved Google map.',
+        {'t': 'p', 'en': 'The 4K map marks the stations\nwhere the night buses stop,\nso you can plan the walk home before you '
+                          'go out. Download it in the tool card below,\nor open the saved Google map.',
          'zh': '4K 地图上标了深夜巴士的停靠站，出门前就能想好下车后怎么走。可以在下面的工具卡里下载，或打开收藏的谷歌地图。'},
         {'t': 'picks', 'en': 'Get there and back', 'zh': '往返交通',
          'items': ['AREX Incheon Airport Express Voucher',
@@ -430,13 +433,14 @@ ITINERARY = dict(
          'the river on day two, Hongdae and Seongsu on day three — with the ticket and booking for every stop.',
     badge_en='Itinerary · 3 days', badge_zh='行程 · 三天',
     h1_en='Three days, <em>no wasted mornings</em>.',
-    h1_zh='三天，<em>一个上午都不浪费</em>。',
-    lede_en='A first-trip order that respects the things that break plans:\n'
+    h1_zh='三天，<em>不浪费一个上午</em>。',
+    lede_en='A first-trip order that respects\nthe things that break plans:\n'
             'Monday and Tuesday palace closures,\n'
             'the 10:00 guard ceremony,\n'
             'sunset at 17:15 in December,\n'
             'and the last train.\n'
-            'Each stop that needs a ticket has the booking next to it.',
+            'Each stop that needs a ticket\n'
+            'has the booking next to it.',
     lede_zh='这套顺序专为容易打乱计划的事而排：\n'
             '周一与周二的宫殿休日、\n'
             '10:00 的换岗仪式、\n'
@@ -449,7 +453,7 @@ ITINERARY = dict(
         dict(
             label_en='Day 1', label_zh='第 1 天',
             title_en='The old city: palace, hanbok, tea', title_zh='老城：宫殿、韩服、茶',
-            sub_en='Jongno–Myeongdong · 08:30–21:30 · Line 3 to Gyeongbokgung, then everything on foot',
+            sub_en='Jongno–Myeongdong · 08:30–21:30 · Line 3 to Gyeongbokgung, then on foot',
             sub_zh='钟路–明洞 · 08:30–21:30 · 3 号线到景福宫，之后全程步行',
             note_en='Works Wednesday to Sunday.\n'
                     'Gyeongbokgung is closed on Tuesdays and Changdeokgung on Mondays.\n'
@@ -463,7 +467,7 @@ ITINERARY = dict(
                  'Geunjeongjeon, Gyeonghoeru and the pond before the crowds.\nEntry until 16:00 in winter.',
                  '景福宫', '人少时先看勤政殿、庆会楼与池塘。\n冬季 16:00 停止入场。'),
                 ('10:00', 'Royal guard changing at Gwanghwamun',
-                 'Twenty minutes, free, twice a day (10:00 and 14:00).\nNever on Tuesdays.',
+                 'Twenty minutes, free, at 10:00 and 14:00.\nNever on Tuesdays.',
                  '光化门换岗仪式', '20 分钟，免费，每天两场（10:00、14:00）。\n周二不举行。'),
                 ('11:30', 'Bukchon Hanok Village',
                  'Uphill lanes of 100-year-old houses.\nKeep your voice down — people live here.',
@@ -505,7 +509,7 @@ ITINERARY = dict(
             note_zh='这一天几乎都在室内或有遮挡。\n下雨或宿醉的日子就排它。',
             stops=[
                 ('09:30', 'K-pop dance class in Gangnam',
-                 'A class with a video at the end.\nNo experience needed, and the teachers work in English.',
+                 'A class with a video at the end.\nNo experience needed,\nand the teachers work in English.',
                  '江南 K-pop 舞蹈课', '下课后会拿到视频。\n零基础可上，老师用英语带课。'),
                 ('12:00', 'Lunch around Samseong',
                  'Department-store basements are the safest bet for a group with different tastes.',
@@ -523,8 +527,8 @@ ITINERARY = dict(
                  'Then walk Seokchon Lake.\nTen minutes from the tower.',
                  '蚕室晚餐', '饭后绕石村湖走一圈。\n离塔十分钟。'),
                 ('21:00', 'Han River park',
-                 'Convenience-store ramen by the water is a Seoul ritual,\nnot a compromise.',
-                 '汉江公园', '在江边吃便利店拉面是首尔仪式，\n不是将就。'),
+                 'Convenience-store ramen by the water\nis a Seoul ritual, not a compromise.',
+                 '汉江公园', '在江边吃便利店拉面\n是首尔仪式，不是将就。'),
             ],
             picks_en='Book for Day 2', picks_zh='第 2 天预订',
             items=['Kpop Dance Class in Gangnam (incl. Video)',
@@ -537,7 +541,7 @@ ITINERARY = dict(
             title_en='Hongdae, Seongsu, and a show', title_zh='弘大、圣水，加一场演出',
             sub_en='Hongdae–Seongsu–Dongdaemun · 10:00–22:30 · Line 2 to Hongdae, Line 2 to Seongsu',
             sub_zh='弘大–圣水–东大门 · 10:00–22:30 · 2 号线到弘大，2 号线到圣水',
-            note_en='Leave the last afternoon light for Seongsu’s brick alleys.\n'
+            note_en='Leave the last afternoon light\nfor Seongsu’s brick alleys.\n'
                     'The cafés there close around 21:00.',
             note_zh='把下午最后的光留给圣水的红砖小巷。\n那里的咖啡店大约 21:00 关门。',
             stops=[
@@ -554,8 +558,8 @@ ITINERARY = dict(
                  'WHIPPED HOUSE for the cake.\nThen walk the old shoe-factory streets.',
                  '圣水咖啡与红砖巷', 'WHIPPED HOUSE 吃蛋糕。\n再逛旧鞋厂街区。'),
                 ('17:30', 'Dongdaemun or more shopping',
-                 'The Yellow Balloon city bus loops the design district.\nTake it if your feet are done.',
-                 '东大门或继续购物', '走不动了，就坐黄色气球城市巴士绕设计区一圈。'),
+                 'The Yellow Balloon bus\nloops the design district.\nTake it if your feet are done.',
+                 '东大门或继续购物', '走不动了，\n就坐黄色气球城市巴士绕设计区一圈。'),
                 ('19:30', 'Nanta or The Painters',
                  'Non-verbal, so no language problem.\nBook the 20:00 slot.',
                  '乱打秀或 The Painters', '无台词，没有语言问题。\n订 20:00 场。'),
@@ -573,12 +577,15 @@ ITINERARY = dict(
         ),
     ],
     stay_en='Where to sleep', stay_zh='住哪里',
-    stay_note_en='A base between Jongno and Myeongdong puts Day 1 on foot.\n'
-                 'Hanok stays in Bukchon are atmospheric and quiet after 22:00.\n'
+    stay_note_en='A base between Jongno and Myeongdong\n'
+                 'puts Day 1 on foot.\n'
+                 'Hanok stays in Bukchon are atmospheric\n'
+                 'and quiet after 22:00.\n'
                  'Gangnam hotels suit Day 2 better, but add 30 minutes to every palace morning.',
     stay_note_zh='住在钟路到明洞之间，第 1 天可以全程步行。\n'
                  '北村韩屋氛围好，22:00 后很安静。\n'
-                 '江南的酒店更适合第 2 天，但每个去宫殿的早晨都要多花 30 分钟。',
+                 '江南的酒店更适合第 2 天，\n'
+                 '但每个去宫殿的早晨都要多花 30 分钟。',
     stay_items=['Four Seasons Hotel Seoul', 'The Westin Chosun Seoul', 'Bukchon Sohyeondang Hanok Stay',
                 'Bukchon Yeonwoo Hanok Stay'],
     related=[('/guides/palace-hours/', 'Palace hours & closing days', '宫殿时间与休日'),
