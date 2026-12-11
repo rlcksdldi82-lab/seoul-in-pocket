@@ -2087,11 +2087,11 @@
 
        What it is: warm paper, ink text, deep forest where the site used to be
        black, burgundy as the one accent, gold only as hairlines and one small
-       masthead rule. No new fonts, no particle or snow effects, no layout,
-       size or spacing change — so the 393px first screen and every link behave
-       exactly as before. The only exception is the guide pages, where the chips
-       rail moves down 24px so the seasonal pair has a rule to sit on (see the
-       three points below).
+       masthead rule. No new fonts, no particle or snow effects, no new copy and
+       no change to what any link does. Two small pieces of room are given to the
+       three points: the stats row on the home and category pages, and the chips
+       rail on the guide pages, where the rail moves down 36px so the seasonal
+       pair has a rule of its own to sit on (see the three points below).
        ══════════════════════════════════════════════════════════════════════ */
     html[data-season="holiday"] {
       --bg: #FAF8F1;                 /* warm paper */
@@ -2127,17 +2127,17 @@
       content: "Holiday in Seoul · Dec 2026";
       display: block;
       margin-bottom: .7rem;
-      padding-left: 33px;
+      padding-left: 44px;
       font-size: .55rem;
       font-weight: 700;
       letter-spacing: .29em;
-      line-height: 18px;
-      min-height: 18px;
+      line-height: 26px;      /* the 25px tree sets the line's height, centred */
+      min-height: 26px;
       text-transform: uppercase;
       color: var(--holly);
       background:
         linear-gradient(var(--gold), var(--gold)) 0 50% / 7px 1px no-repeat,
-        url("/images/brand/holiday-tree.svg") 10px 50% / 18px 18px no-repeat;
+        url("/images/brand/holiday-tree.svg") 11px 50% / 25px 25px no-repeat;
     }
     @media (min-width: 768px) {
       html[data-season="holiday"] .hero::before,
@@ -2163,7 +2163,11 @@
     /* (2) Santa and the reindeer perched on the rule above the category bar.
        The rail is the chips scroller's box outside, so the pair is never
        clipped by overflow-x and never sits inside the tap area. Two or three
-       pixels of each sprite cross the rule, so they read as sitting on it. */
+       pixels of each sprite cross the rule, so they read as sitting on it.
+       At 34px the pair needs the strip above it a little deeper, so the stats
+       row gains 10px of foot room in season; the heads then stop well inside
+       the gold top rule instead of crossing it, and the pair stands to the
+       right of the last stats word with its feet on the hairline. */
     html[data-season="holiday"] .chips-rail {
       position: relative;
       max-width: var(--maxw);   /* the rule it sits on is this wide */
@@ -2180,36 +2184,48 @@
       pointer-events: none;      /* the chips under them stay tappable */
       user-select: none;
     }
+    html[data-season="holiday"] .quick-stats { padding-bottom: 16px; }
     html[data-season="holiday"] .chips-rail::before {
-      right: calc(var(--pad) + 22px);
-      width: 20px;
-      height: 20px;
+      right: calc(var(--pad) + 40px);
+      width: 34px;
+      height: 34px;
       background-image: url("/images/brand/holiday-santa.svg");
       transform: translateY(calc(-100% + 2px));
     }
     html[data-season="holiday"] .chips-rail::after {
       right: var(--pad);
-      width: 20px;
-      height: 20px;
+      width: 34px;
+      height: 34px;
       background-image: url("/images/brand/holiday-reindeer.svg");
       transform: translateY(calc(-100% + 2px));
     }
-    /* Under 360px the stats line reaches the right edge, so the pair would sit on
-       the language button. Leave those phones the tree and the gift. */
+    /* A 360px phone leaves 66px between the last stats word and the margin: the
+       pair drops to 30px there, still clear of the word by 4px. Under 360px the
+       stats line reaches the right edge, so leave those phones the tree and the
+       gift. */
+    @media (max-width: 369px) {
+      html[data-season="holiday"] .chips-rail::before {
+        right: calc(var(--pad) + 32px);
+        width: 30px;
+        height: 30px;
+      }
+      html[data-season="holiday"] .chips-rail::after { width: 30px; height: 30px; }
+    }
     @media (max-width: 359px) {
       html[data-season="holiday"] .chips-rail::before,
       html[data-season="holiday"] .chips-rail::after { display: none; }
+      html[data-season="holiday"] .quick-stats { padding-bottom: 6px; }  /* no pair, no foot room */
     }
 
     /* (3) One little gift beside the list heading. */
     html[data-season="holiday"] .list-head h2::before {
       content: "";
       display: inline-block;
-      width: 16px;
-      height: 16px;
-      margin-right: .34em;
+      width: 23px;
+      height: 23px;
+      margin-right: .28em;
       background: url("/images/brand/holiday-gift.svg") center / contain no-repeat;
-      vertical-align: -.14em;
+      vertical-align: -.2em;
     }
 
     /* Gold hairlines wherever the eye meets a dark band or a rule. */
@@ -2368,10 +2384,16 @@
     .g-jump { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
 
     /* Holiday skin on a guide: the chips bar here has no stats strip above it,
-       so the seasonal santa and reindeer get a rule of their own to sit on. */
+       so the seasonal santa and reindeer get a rule of their own to sit on. The
+       36px gap is the pair's height (34px) plus the two pixels that cross the
+       rule, so the antlers and the pom stay clear of the header above. */
     html[data-season="holiday"] body.guide .chips-rail {
-      margin-top: 24px;
+      margin-top: 36px;
       border-top: 1px solid var(--line);
+    }
+    /* No pair under 360px, so the rail keeps its old 12px of air. */
+    @media (max-width: 359px) {
+      html[data-season="holiday"] body.guide .chips-rail { margin-top: 12px; }
     }
 
   </style>

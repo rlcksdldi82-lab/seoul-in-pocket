@@ -6,3 +6,5 @@ revert_check.py
 live_check.py
 event_check.py
 liveshot.py
+measure.py
+band_shots.py

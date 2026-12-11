@@ -629,10 +629,16 @@ GUIDE_CSS = '''
     .g-jump { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 8px; }
 
     /* Holiday skin on a guide: the chips bar here has no stats strip above it,
-       so the seasonal santa and reindeer get a rule of their own to sit on. */
+       so the seasonal santa and reindeer get a rule of their own to sit on. The
+       36px gap is the pair's height (34px) plus the two pixels that cross the
+       rule, so the antlers and the pom stay clear of the header above. */
     html[data-season="holiday"] body.guide .chips-rail {
-      margin-top: 24px;
+      margin-top: 36px;
       border-top: 1px solid var(--line);
+    }
+    /* No pair under 360px, so the rail keeps its old 12px of air. */
+    @media (max-width: 359px) {
+      html[data-season="holiday"] body.guide .chips-rail { margin-top: 12px; }
     }
 '''
 
